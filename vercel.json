@@ -1,10 +1,27 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["fra1"],
+  "framework": "nextjs",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "regions": [
+    "fra1"
+  ],
   "crons": [
-    { "path": "/api/cron/reconcile", "schedule": "30 3 * * *" },
-    { "path": "/api/cron/resend", "schedule": "0 4 * * *" },
-    { "path": "/api/cron/reminders", "schedule": "0 9 * * *" },
-    { "path": "/api/cron/weekly", "schedule": "0 8 * * 1" }
+    {
+      "path": "/api/cron/reconcile",
+      "schedule": "30 3 * * *"
+    },
+    {
+      "path": "/api/cron/resend",
+      "schedule": "0 4 * * *"
+    },
+    {
+      "path": "/api/cron/reminders",
+      "schedule": "0 9 * * *"
+    },
+    {
+      "path": "/api/cron/weekly",
+      "schedule": "0 8 * * 1"
+    }
   ]
 }

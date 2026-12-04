@@ -47,6 +47,18 @@
   --chart-4: var(--warn);
   --chart-5: #f778ba;
 
+  /* Color por métrica (landing + widgets). Mantener en sync con METRIC_COLORS en lib/charts/theme.ts */
+  --m-recovery: #3ddbb8;
+  --m-sleep: #8b7cf6;
+  --m-deep: #5b6cff;
+  --m-light: #6ea8ff;
+  --m-rem: #c084fc;
+  --m-awake: #f5b454;
+  --m-hrv: #f778ba;
+  --m-heart: #ff6b6b;
+  --m-activity: #ff9f43;
+  --m-energy: #ffd166;
+
   --sidebar: var(--surface);
   --sidebar-foreground: var(--text);
   --sidebar-border: var(--border);
@@ -85,6 +97,16 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-m-recovery: var(--m-recovery);
+  --color-m-sleep: var(--m-sleep);
+  --color-m-deep: var(--m-deep);
+  --color-m-light: var(--m-light);
+  --color-m-rem: var(--m-rem);
+  --color-m-awake: var(--m-awake);
+  --color-m-hrv: var(--m-hrv);
+  --color-m-heart: var(--m-heart);
+  --color-m-activity: var(--m-activity);
+  --color-m-energy: var(--m-energy);
 
   --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 4px);

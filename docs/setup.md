@@ -91,7 +91,7 @@ Dalas de alta en Vercel → Project → Settings → Environment Variables. En *
 
 ## 5. Vercel
 
-1. Importa el repositorio de GitHub. Framework Next.js; build `pnpm build`; instalación `pnpm install`.
+1. Importa el repositorio de GitHub. `vercel.json` fija el framework (Next.js), la instalación y el build: en Settings → Build & Deployment, deja **Output Directory** y **Root Directory** sin override. Si el preset no es Next.js, Vercel despliega solo `middleware.ts` como «Routing Middleware» y todo da 500 `MIDDLEWARE_INVOCATION_FAILED` o 404.
 2. Añade las variables de la sección 3 (Production y Preview).
 3. Los crons de `vercel.json` se activan solos en producción. Todos llevan `Authorization: Bearer $CRON_SECRET`.
 

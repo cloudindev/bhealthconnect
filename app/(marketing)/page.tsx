@@ -29,7 +29,6 @@ export default async function LandingPage() {
       </Suspense>
       <Hero
         copy={{
-          eyebrow: t("hero.eyebrow"),
           title: t("hero.title"),
           subtitle: t("hero.subtitle"),
           ctaPrimary: t("hero.ctaPrimary"),

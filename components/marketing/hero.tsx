@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { m, useScroll, useTransform } from "motion/react";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, Footprints, HeartPulse, Moon, ShieldCheck, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PulseOrb } from "@/components/visuals";
-import { DashboardMockup } from "./dashboard-mockup";
+import { BiowOutline, PulseOrb } from "@/components/visuals";
+import { WatchMockup } from "./watch-mockup";
 
-type Copy = { eyebrow: string; title: string; subtitle: string; ctaPrimary: string; ctaSecondary: string; trust: string };
+type Copy = { title: string; subtitle: string; ctaPrimary: string; ctaSecondary: string; trust: string };
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -21,15 +21,6 @@ export function Hero({ copy }: { copy: Copy }) {
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_70%_30%,color-mix(in_oklab,var(--brand)_10%,transparent),transparent)]" />
       <div className="container-site grid items-center gap-12 pb-20 pt-16 md:grid-cols-12 md:pb-28 md:pt-24">
         <div className="md:col-span-6 lg:col-span-6">
-          <m.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border bg-surface px-3 py-1 text-xs text-muted-foreground"
-          >
-            <span className="size-1.5 animate-pulse-dot rounded-full bg-brand" />
-            {copy.eyebrow}
-          </m.p>
           <h1
             className="text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-7xl"
           >
@@ -56,23 +47,77 @@ export function Hero({ copy }: { copy: Copy }) {
           </p>
         </div>
 
-        <div className="relative md:col-span-6">
-          <m.div style={{ y: orbY }} className="mx-auto max-w-[340px] sm:max-w-[520px]">
-            <PulseOrb />
+        <div className="relative isolate md:col-span-6">
+          <m.div style={{ y: orbY }} className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
+            <PulseOrb className="w-[120%] max-w-[600px] opacity-70" />
           </m.div>
           <m.div
             style={{ y: cardY }}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.5, ease }}
-            className="relative mx-auto -mt-20 w-fit sm:absolute sm:-bottom-6 sm:right-0 sm:mt-0 md:-right-4"
+            initial={{ opacity: 0, y: 40, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 1.1, delay: 0.3, ease }}
+            className="relative z-10 mx-auto w-fit py-4"
           >
             <div className="loop loop-float">
-              <DashboardMockup />
+              <WatchMockup />
             </div>
+
+            {/* chips de sincronización flotando alrededor del reloj */}
+            <MetricChip Icon={Moon} color="var(--m-sleep)" label="Sueño" detail="7h 42m" className="-left-24 top-[9%] hidden xl:flex" delay={1.1} />
+            <MetricChip Icon={HeartPulse} color="var(--m-hrv)" label="HRV" detail="64 ms" className="-right-32 top-[42%] hidden xl:flex" delay={1.35} />
+            <MetricChip Icon={Footprints} color="var(--m-activity)" label="Pasos" detail="7.912" className="-left-20 bottom-[9%] hidden xl:flex" delay={1.6} />
           </m.div>
         </div>
       </div>
+
+      {/* silueta del dispositivo biow: abajo a la derecha, cortada por el borde inferior del hero */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden md:block" aria-hidden>
+        <div className="container-site relative">
+          <div className="absolute -bottom-3 right-0 w-[150px] lg:w-[165px] xl:-right-16 xl:w-[220px]">
+            <BiowOutline delay={1.4} />
+          </div>
+        </div>
+      </div>
     </section>
+  );
+}
+
+function MetricChip({
+  Icon,
+  color,
+  label,
+  detail,
+  className,
+  delay,
+}: {
+  Icon: LucideIcon;
+  color: string;
+  label: string;
+  detail: string;
+  className?: string;
+  delay: number;
+}) {
+  return (
+    <m.div
+      aria-hidden
+      initial={{ opacity: 0, y: 10, scale: 0.95 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.7, delay, ease }}
+      className={`glass absolute z-20 items-center gap-3 rounded-2xl border py-2 pl-2 pr-4 ${className ?? ""}`}
+      style={{ boxShadow: `0 0 0 1px color-mix(in oklab, ${color} 22%, transparent), 0 20px 50px -20px color-mix(in oklab, ${color} 45%, transparent)` }}
+    >
+      <span
+        className="flex size-9 items-center justify-center rounded-xl"
+        style={{ background: `color-mix(in oklab, ${color} 18%, transparent)`, color }}
+      >
+        <Icon className="size-[18px]" strokeWidth={2.2} />
+      </span>
+      <div className="leading-tight">
+        <p className="text-[11px] text-muted-foreground">{label}</p>
+        <p className="font-mono text-sm font-medium tabular" style={{ color }}>
+          {detail}
+        </p>
+      </div>
+    </m.div>
   );
 }

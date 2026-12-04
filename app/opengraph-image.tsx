@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { MARK_RINGS, MARK_STROKE, arcPath } from "@/components/brand/mark";
 
 export const alt = "biow Health Connect — Tus datos de salud, en un solo lugar";
 export const size = { width: 1200, height: 630 };
@@ -26,7 +27,14 @@ export default function OgImage() {
         </svg>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, width: 720 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 32, fontWeight: 600 }}>
-            <svg width="30" height="30" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="none" stroke="#3DDBB8" strokeOpacity="0.4" /><path d="M3 12h4l2-4 3 9 2.5-6 1.5 1h5" fill="none" stroke="#3DDBB8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg> biow
+            <svg width="34" height="34" viewBox="0 0 24 24">
+              {MARK_RINGS.map((ring) => (
+                <g key={ring.r} fill="none" strokeWidth={MARK_STROKE} strokeLinecap="round">
+                  <circle cx="12" cy="12" r={ring.r} stroke={ring.color} strokeOpacity="0.16" />
+                  <path d={arcPath(12, 12, ring.r, ring.frac)} stroke={ring.color} />
+                </g>
+              ))}
+            </svg> biow
             <span style={{ fontSize: 20, color: "#8B949E", fontWeight: 400 }}>Health Connect</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>

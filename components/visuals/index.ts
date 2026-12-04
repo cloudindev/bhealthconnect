@@ -7,3 +7,4 @@ export { SleepArc, HeartLine, StepRings, SuccessCheck } from "./micro";
 export { CursorGlow } from "./cursor-glow";
 export { Reveal, staggerParent, staggerChild } from "./reveal";
 export { WatchIcon, RingIcon, BandIcon, PhoneIcon, DashboardIcon } from "./device-icons";
+export { BiowOutline } from "./biow-outline";
