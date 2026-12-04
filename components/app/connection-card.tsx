@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Check, Loader2, MoreHorizontal, Pencil, Star, Unplug } from "lucide-react";
+import { Check, Loader2, MoreHorizontal, Pencil, Star, Trash2, Unplug } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,8 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { DeviceGlyph } from "@/components/connect/device-glyph";
-import { disconnectAction, renameConnectionAction, setPrimaryAction } from "@/app/app/(main)/dispositivos/actions";
+import { disconnectAction, removeConnectionAction, renameConnectionAction, setPrimaryAction } from "@/app/app/(main)/dispositivos/actions";
+import { callAction } from "@/lib/actions/call";
 import type { DeviceInfo } from "@/lib/devices";
 import { cn } from "@/lib/utils";
 
@@ -44,7 +45,7 @@ function relative(iso: string | null): string {
 
 export function ConnectionCard({ c, reconnect }: { c: ConnectionView; reconnect: React.ReactNode }) {
   const [renaming, setRenaming] = useState(false);
-  const [confirm, setConfirm] = useState(false);
+  const [confirm, setConfirm] = useState<null | "disconnect" | "remove">(null);
   const [name, setName] = useState(c.nickname ?? "");
   const [pending, start] = useTransition();
   const s = STATUS[c.status] ?? STATUS.DISCONNECTED;
@@ -52,7 +53,7 @@ export function ConnectionCard({ c, reconnect }: { c: ConnectionView; reconnect:
 
   const run = (fn: () => Promise<{ ok: boolean; error?: string }>, ok: string) =>
     start(async () => {
-      const r = await fn();
+      const r = await callAction(fn);
       if (r.ok) toast.success(ok);
       else toast.error(r.error ?? "Algo ha fallado");
     });
@@ -99,14 +100,15 @@ export function ConnectionCard({ c, reconnect }: { c: ConnectionView; reconnect:
                 <Star className="size-4" /> Marcar como principal
               </DropdownMenuItem>
             )}
+            <DropdownMenuSeparator />
             {c.status !== "DISCONNECTED" && (
-              <>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem variant="destructive" onSelect={() => setConfirm(true)}>
-                  <Unplug className="size-4" /> Desconectar
-                </DropdownMenuItem>
-              </>
+              <DropdownMenuItem onSelect={() => setConfirm("disconnect")}>
+                <Unplug className="size-4" /> Desconectar
+              </DropdownMenuItem>
             )}
+            <DropdownMenuItem variant="destructive" onSelect={() => setConfirm("remove")}>
+              <Trash2 className="size-4" /> Eliminar
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -128,24 +130,32 @@ export function ConnectionCard({ c, reconnect }: { c: ConnectionView; reconnect:
       </div>
       {c.lastError && c.status !== "CONNECTED" && <p className="mt-3 text-xs text-muted-foreground">{c.lastError}</p>}
 
-      <Dialog open={confirm} onOpenChange={setConfirm}>
+      <Dialog open={confirm !== null} onOpenChange={(o) => !o && setConfirm(null)}>
         <DialogContent className="rounded-3xl">
           <DialogHeader>
-            <DialogTitle>¿Desconectar {c.dataSource}?</DialogTitle>
-            <DialogDescription>Dejaremos de recibir datos nuevos y revocaremos el acceso. Tu histórico se conserva. Puedes volver a conectarlo cuando quieras.</DialogDescription>
+            <DialogTitle>
+              {confirm === "remove" ? "¿Eliminar" : "¿Desconectar"} {c.dataSource}?
+            </DialogTitle>
+            <DialogDescription>
+              {confirm === "remove"
+                ? "Revocaremos el acceso, quitaremos el dispositivo de tu cuenta y borraremos todos sus datos. No se puede deshacer."
+                : "Dejaremos de recibir datos nuevos y revocaremos el acceso. Tu histórico se conserva. Puedes volver a conectarlo cuando quieras."}
+            </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setConfirm(false)}>
+            <Button variant="outline" onClick={() => setConfirm(null)}>
               Cancelar
             </Button>
             <Button
               variant="destructive"
               onClick={() => {
-                setConfirm(false);
-                run(() => disconnectAction(c.id), `${c.dataSource} desconectado`);
+                const action = confirm;
+                setConfirm(null);
+                if (action === "remove") run(() => removeConnectionAction(c.id), `${c.dataSource} eliminado`);
+                else run(() => disconnectAction(c.id), `${c.dataSource} desconectado`);
               }}
             >
-              Desconectar
+              {confirm === "remove" ? "Eliminar" : "Desconectar"}
             </Button>
           </DialogFooter>
         </DialogContent>

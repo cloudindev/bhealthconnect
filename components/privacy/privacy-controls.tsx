@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { deleteAccountAction, setConsentScopeAction } from "@/app/app/(main)/privacidad/actions";
+import { callAction } from "@/lib/actions/call";
 
 export function ConsentToggle({ scope, label, description, enabled, required }: { scope: string; label: string; description: string; enabled: boolean; required: boolean }) {
   const [on, setOn] = useState(enabled);
@@ -16,7 +17,7 @@ export function ConsentToggle({ scope, label, description, enabled, required }: 
   const [pending, start] = useTransition();
   const apply = (value: boolean) =>
     start(async () => {
-      const r = await setConsentScopeAction(scope, value);
+      const r = await callAction(() => setConsentScopeAction(scope, value));
       if (r.ok) {
         setOn(value);
         toast.success(r.message ?? "Guardado");
@@ -97,7 +98,7 @@ export function DeleteAccount() {
               onClick={() =>
                 start(async () => {
                   setError(null);
-                  const r = await deleteAccountAction(text);
+                  const r = await callAction(() => deleteAccountAction(text));
                   if (r && !r.ok) setError(r.error ?? "Algo ha fallado");
                 })
               }

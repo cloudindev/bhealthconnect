@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { callAction } from "@/lib/actions/call";
 import {
   adminDeleteAccountAction,
   reprocessRawAction,
@@ -52,7 +53,7 @@ export function AdminAction({ action, children, variant = "outline" }: { action:
       disabled={pending}
       onClick={() =>
         start(async () => {
-          const r = await run(action);
+          const r = await callAction(() => run(action));
           if (r.ok) toast.success(r.message ?? "Hecho");
           else toast.error(r.error ?? "Algo ha fallado");
         })
@@ -89,7 +90,7 @@ export function AdminDeleteUser({ id, email }: { id: string; email: string }) {
               disabled={pending || text.trim().toLowerCase() !== email}
               onClick={() =>
                 start(async () => {
-                  const r = await adminDeleteAccountAction(id, text);
+                  const r = await callAction(() => adminDeleteAccountAction(id, text));
                   if (r.ok) {
                     toast.success(r.message ?? "Eliminada");
                     window.location.assign("/admin/usuarios");

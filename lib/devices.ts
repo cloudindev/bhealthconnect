@@ -151,9 +151,19 @@ export const SOURCE_PRIORITY = [
 export const API_SOURCES = DEVICES.filter((d) => d.method === "api").map((d) => d.dataSource);
 export const APP_SOURCES = DEVICES.filter((d) => d.method === "app").map((d) => d.dataSource);
 
+/** "Apple Health", "apple_health", "apple-health" → "applehealth". */
+const sourceKey = (s: string) => s.toLowerCase().replace(/[\s_-]+/g, "");
+
 export function deviceBySource(dataSource: string): DeviceInfo | undefined {
-  const k = dataSource.toLowerCase();
-  return DEVICES.find((d) => d.dataSource.toLowerCase() === k || d.id === k);
+  const k = sourceKey(dataSource);
+  return DEVICES.find((d) => sourceKey(d.dataSource) === k || sourceKey(d.id) === k);
+}
+
+/** Formas en que una fuente puede aparecer guardada (nombre de ROOK, id, snake_case). */
+export function sourceVariants(dataSource: string): string[] {
+  const dev = deviceBySource(dataSource);
+  const base = [dataSource, dev?.dataSource, dev?.id].filter((x): x is string => Boolean(x));
+  return [...new Set(base.flatMap((s) => [s, s.toLowerCase(), s.toLowerCase().replace(/[\s-]+/g, "_")]))];
 }
 
 /** Dispositivos visibles según los feature flags activos. */

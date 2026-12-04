@@ -11,6 +11,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { BiowDevice } from "@/components/visuals/biow-device";
 import { unlinkBiowAction } from "@/app/app/biow/actions";
 import { BiowForm } from "./biow-form";
+import { callAction } from "@/lib/actions/call";
 
 export type BiowView = {
   id: string;
@@ -136,7 +137,7 @@ export function BiowCard({ d }: { d: BiowView }) {
               disabled={pending}
               onClick={() =>
                 start(async () => {
-                  const r = await unlinkBiowAction(d.id);
+                  const r = await callAction(() => unlinkBiowAction(d.id));
                   setConfirm(false);
                   if (r.ok) toast.success("biow desvinculado");
                   else toast.error(r.error ?? "Algo ha fallado");

@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { reviewBiowAction } from "@/app/admin/biow/actions";
+import { callAction } from "@/lib/actions/call";
 
 export function BiowReview({ id, serial, status }: { id: string; serial: string; status: string }) {
   const [pending, start] = useTransition();
@@ -15,7 +16,7 @@ export function BiowReview({ id, serial, status }: { id: string; serial: string;
   const [reason, setReason] = useState("");
   const run = (decision: "verify" | "reject") =>
     start(async () => {
-      const r = await reviewBiowAction(id, decision, decision === "reject" ? reason : undefined);
+      const r = await callAction(() => reviewBiowAction(id, decision, decision === "reject" ? reason : undefined));
       setOpen(false);
       if (r.ok) toast.success(decision === "verify" ? `${serial} verificado` : `${serial} rechazado`);
       else toast.error(r.error ?? "Algo ha fallado");

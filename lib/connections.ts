@@ -2,7 +2,7 @@ import "server-only";
 import type { Connection, ConnectionStatus, Profile } from "@prisma/client";
 import { db } from "@/lib/db";
 import { appUrl } from "@/lib/env";
-import { APP_SOURCES, deviceBySource, enabledDevices } from "@/lib/devices";
+import { APP_SOURCES, deviceBySource, enabledDevices, sourceVariants } from "@/lib/devices";
 import { createAppBinding, getAuthorizedSources, getAuthorizer, revokeSource } from "@/lib/rook/client";
 import { isAuthorizerSource } from "@/lib/rook/config";
 import type { BindingResponse } from "@/lib/rook/schemas";
@@ -108,6 +108,26 @@ export async function disconnect(profile: Pick<Profile, "id" | "rookUserId">, co
   if (isAuthorizerSource(c.dataSource) || APP_SOURCES.includes(c.dataSource)) await revokeSource(profile.rookUserId, c.dataSource);
   await db.connection.update({ where: { id: c.id }, data: { status: "DISCONNECTED", isPrimary: false, lastError: null } });
   await db.auditLog.create({ data: { actorId: profile.id, action: "connection.disconnected", target: c.id, meta: { source: c.dataSource } } });
+}
+
+/**
+ * Elimina un dispositivo de la cuenta: revoca en ROOK (idempotente) y borra la conexión
+ * junto con sus datos (métricas, eventos, raws e incidencias de esa fuente).
+ */
+export async function removeConnection(profile: Pick<Profile, "id" | "rookUserId">, connectionId: string) {
+  const c = await ownedConnection(profile.id, connectionId);
+  if (isAuthorizerSource(c.dataSource) || APP_SOURCES.includes(c.dataSource)) await revokeSource(profile.rookUserId, c.dataSource);
+  const source = { in: sourceVariants(c.dataSource) };
+  const [metrics, events, raws] = await db.$transaction([
+    db.dailyMetric.deleteMany({ where: { profileId: profile.id, source } }),
+    db.healthEvent.deleteMany({ where: { profileId: profile.id, source } }),
+    db.rawPayload.deleteMany({ where: { profileId: profile.id, source } }),
+    db.incident.deleteMany({ where: { profileId: profile.id, dataSource: source } }),
+    db.connection.delete({ where: { id: c.id } }),
+  ]);
+  await db.auditLog.create({
+    data: { actorId: profile.id, action: "connection.removed", target: c.id, meta: { source: c.dataSource, metrics: metrics.count, events: events.count, raws: raws.count } },
+  });
 }
 
 export async function renameConnection(profileId: string, connectionId: string, nickname: string) {

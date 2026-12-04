@@ -48,7 +48,13 @@ export function BindingDialog({ source, token, open, onOpenChange }: { source: s
   useEffect(() => {
     if (!open) return;
     setState({});
-    start(async () => setState(await startBindingAction(source, token)));
+    start(async () => {
+      try {
+        setState(await startBindingAction(source, token));
+      } catch {
+        setState({ error: "No se ha podido preparar la conexión. Recarga la página e inténtalo de nuevo." });
+      }
+    });
   }, [open, source, token]);
 
   const steps = onRightPhone
