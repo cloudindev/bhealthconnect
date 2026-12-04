@@ -11,6 +11,11 @@ import { signOutAction } from "@/lib/auth/actions";
 import { cn } from "@/lib/utils";
 import type { NavItem } from "./nav";
 import { APP_NAV } from "./nav";
+import { ADMIN_NAV } from "@/components/admin/nav";
+
+// Los iconos son componentes: no pueden cruzar la frontera servidor→cliente, así que
+// el layout elige la navegación por clave.
+const NAVS = { app: APP_NAV, admin: ADMIN_NAV } as const;
 
 type User = { name: string; email: string; isAdmin: boolean };
 
@@ -94,19 +99,20 @@ function UserBlock({ user, collapsed, switchHref, switchLabel }: { user: User; c
 /** Sidebar colapsable (desktop) + menú lateral (móvil). Reutilizada por app y admin. */
 export function Sidebar({
   user,
-  items = APP_NAV,
+  nav = "app",
   root = "/app",
   switchHref,
   switchLabel,
   badge,
 }: {
   user: User;
-  items?: NavItem[];
+  nav?: keyof typeof NAVS;
   root?: string;
   switchHref?: string;
   switchLabel?: string;
   badge?: string;
 }) {
+  const items: NavItem[] = NAVS[nav];
   const [collapsed, setCollapsed] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {

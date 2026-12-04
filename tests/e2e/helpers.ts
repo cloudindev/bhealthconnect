@@ -26,11 +26,22 @@ export async function createTestUser(tag: string, opts: { onboarded?: boolean; r
   return { id: data.user.id, email, password };
 }
 
+/** Borra los ficheros del usuario en el bucket privado de pruebas de compra. */
+async function removeUserFiles(userId: string) {
+  const bucket = admin().storage.from("biow-proofs");
+  const { data: dirs } = await bucket.list(userId);
+  for (const d of dirs ?? []) {
+    const { data: files } = await bucket.list(`${userId}/${d.name}`);
+    if (files?.length) await bucket.remove(files.map((f) => `${userId}/${d.name}/${f.name}`));
+  }
+}
+
 /** Borra los usuarios de prueba (cascada a perfil y datos). */
 export async function cleanupTestUsers() {
   const { data } = await admin().auth.admin.listUsers({ perPage: 1000 });
   for (const u of data.users.filter((u) => u.email?.endsWith(`@${E2E_DOMAIN}`))) {
     await db().invite.deleteMany({ where: { profileId: u.id } });
+    await removeUserFiles(u.id);
     await admin().auth.admin.deleteUser(u.id);
   }
   await db().invite.deleteMany({ where: { email: { endsWith: `@${E2E_DOMAIN}` } } });

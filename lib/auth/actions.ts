@@ -23,8 +23,9 @@ function fieldErrors(err: z.ZodError): Record<string, string> {
   return out;
 }
 
-async function limited(name: string, limit = 10): Promise<AuthState | null> {
-  const rl = await rateLimit(`auth:${name}`, await clientIp(), limit, "10 m");
+async function limited(name: string, limit = 10, subject?: string): Promise<AuthState | null> {
+  const ip = await clientIp();
+  const rl = await rateLimit(`auth:${name}`, subject ? `${ip}:${subject}` : ip, limit, "10 m");
   return rl.success ? null : { error: "Demasiados intentos. Espera unos minutos y vuelve a probar." };
 }
 
@@ -64,7 +65,8 @@ export async function signUpAction(_prev: AuthState, form: FormData): Promise<Au
 }
 
 export async function signInAction(_prev: AuthState, form: FormData): Promise<AuthState> {
-  const blocked = await limited("signin");
+  // Por IP+email (fuerza bruta sobre una cuenta) y, más laxo, por IP (oficinas/NAT compartidas)
+  const blocked = (await limited("signin-ip", 60)) ?? (await limited("signin", 10, String(form.get("email") ?? "").trim().toLowerCase()));
   if (blocked) return blocked;
   const parsed = z.object({ email, password: z.string().min(1, "Introduce tu contraseña") }).safeParse(Object.fromEntries(form));
   if (!parsed.success) return { fieldErrors: fieldErrors(parsed.error) };

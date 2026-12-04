@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { AppProviders } from "@/components/app-providers";
-import { ADMIN_NAV } from "@/components/admin/nav";
 import { Sidebar } from "@/components/app/sidebar";
 import { requireAdmin } from "@/lib/auth/guards";
 
@@ -13,7 +12,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <div className="lg:flex">
         <Sidebar
           user={{ name: admin.fullName ?? admin.email, email: admin.email, isAdmin: true }}
-          items={ADMIN_NAV}
+          nav="admin"
           root="/admin"
           switchHref="/app"
           switchLabel="Mi panel"
