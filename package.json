@@ -35,11 +35,13 @@
     "motion": "^14.14.0",
     "next": "15.5.29",
     "next-intl": "^4.16.3",
+    "radix-ui": "^1.8.1",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "recharts": "^3.11.3",
     "resend": "^6.41.0",
     "server-only": "^0.0.1",
+    "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"
   },
