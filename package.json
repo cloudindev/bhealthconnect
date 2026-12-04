@@ -20,7 +20,8 @@
     "reprocess": "dotenv run -q -f .env.local -- tsx --tsconfig scripts/tsconfig.json scripts/reprocess.ts",
     "email:dev": "email dev --dir emails",
     "rook:check": "dotenv run -q -f .env.local -- tsx --tsconfig scripts/tsconfig.json scripts/rook-check.ts",
-    "email:supabase": "tsx --tsconfig scripts/tsconfig.json scripts/build-auth-emails.tsx"
+    "email:supabase": "tsx --tsconfig scripts/tsconfig.json scripts/build-auth-emails.tsx",
+    "rook:smoke": "dotenv run -q -f .env.local -- tsx --tsconfig scripts/tsconfig.json scripts/rook-smoke.ts"
   },
   "dependencies": {
     "@prisma/client": "6",

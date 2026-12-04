@@ -7,6 +7,7 @@ SaaS de biow.es para conectar wearables (vía [ROOK](https://tryrook.io)) y vinc
 - **ROOK:** ver [`docs/rook-portal.md`](docs/rook-portal.md).
 - **Decisiones:** ver [`docs/decisions.md`](docs/decisions.md).
 - **Cumplimiento (RGPD):** ver [`docs/compliance.md`](docs/compliance.md).
+- **Checklist final:** ver [`docs/checklist.md`](docs/checklist.md).
 
 ```bash
 pnpm install
@@ -27,3 +28,4 @@ Scripts útiles:
 | `pnpm rook:simulate [--user] [--source] [--days] [--bad]` | Envía webhooks de ROOK (firmados si hay `ROOK_WEBHOOK_SIGNING_KEY`): datos, duplicado, versión mayor y notificación |
 | `pnpm reprocess --user <id\|email> [--from YYYY-MM-DD]` | Regenera las tablas normalizadas desde `RawPayload` |
 | `pnpm rook:check` | Comprueba las credenciales de ROOK contra el entorno configurado |
+| `pnpm rook:smoke` | Prueba real de la API de ROOK (solo sandbox) con un usuario desechable |

@@ -52,7 +52,17 @@ export async function reconcileJob(now = new Date()) {
     }
   });
   stats.timedOut = r.timedOut;
-  return stats;
+  return { ...stats, purgedOrphanRaws: await purgeOrphanRaws(now) };
+}
+
+/** Retención de webhooks rechazados o de usuarios desconocidos (sin cuenta asociada). */
+export const ORPHAN_RAW_RETENTION_DAYS = 30;
+
+/** Borra los raws sin usuario (firma inválida, client_uuid ajeno, user_id desconocido) con más de 30 días. */
+export async function purgeOrphanRaws(now = new Date()): Promise<number> {
+  const before = new Date(now.getTime() - ORPHAN_RAW_RETENTION_DAYS * 86_400_000);
+  const { count } = await db.rawPayload.deleteMany({ where: { profileId: null, receivedAt: { lt: before } } });
+  return count;
 }
 
 /** 04:00 — Pide a ROOK reenviar las notificaciones rechazadas de las últimas 48 h. */

@@ -48,7 +48,14 @@ export async function setTimeZone(rookUserId: string, timeZone: string, offset: 
 
 export async function revokeSource(rookUserId: string, dataSource: string): Promise<void> {
   if (isMock()) return mockRook.revokeSource(rookUserId, dataSource);
-  await rookFetch(`/api/v1/user_id/${enc(rookUserId)}/data_sources/revoke_auth`, { method: "POST", body: { data_source: dataSource }, schema: messageResponse });
+  try {
+    await rookFetch(`/api/v1/user_id/${enc(rookUserId)}/data_sources/revoke_auth`, { method: "POST", body: { data_source: dataSource }, schema: messageResponse });
+  } catch (e) {
+    // 422 "The users permissions have been revoked or The user does not exist": ya no
+    // hay nada que revocar (probado en sandbox). Revocar es idempotente para nosotros.
+    if (e instanceof RookError && e.status === 422) return;
+    throw e;
+  }
 }
 
 /** Sal aleatoria de 4–6 caracteres alfanuméricos para el binding de la ROOK App. */
