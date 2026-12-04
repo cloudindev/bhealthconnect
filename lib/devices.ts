@@ -170,3 +170,27 @@ export function sourceVariants(dataSource: string): string[] {
 export function enabledDevices(flags: { FEATURE_WHOOP?: boolean; FEATURE_DEXCOM?: boolean }): DeviceInfo[] {
   return DEVICES.filter((d) => !d.flag || flags[d.flag]);
 }
+
+const KIND_LABEL: Record<DeviceInfo["kind"], string> = { watch: "Reloj", ring: "Anillo", band: "Pulsera", phone: "Móvil", scale: "Báscula", sensor: "Sensor" };
+
+/**
+ * Tipo de aparato de una conexión, para mostrarlo ("iPhone", "iPhone y Apple Watch",
+ * "Reloj"…). Se deduce del nombre que envía ROOK ("iPhone de Ana", "Apple Watch de Ana");
+ * si no hay nombre, del tipo de la fuente (Apple Health vive siempre en un iPhone).
+ */
+export function hardwareOf(dataSource: string, deviceNames: string[] = []): string {
+  const found = new Set<string>();
+  for (const n of deviceNames) {
+    if (/watch/i.test(n)) found.add("Apple Watch");
+    else if (/ipad/i.test(n)) found.add("iPad");
+    else if (/iphone/i.test(n)) found.add("iPhone");
+  }
+  const dev = deviceBySource(dataSource);
+  if (!found.size) {
+    if (dev?.id === "apple-health") found.add("iPhone");
+    else if (dev?.id === "health-connect") found.add("Móvil Android");
+    else if (dev) found.add(KIND_LABEL[dev.kind]);
+  }
+  const list = [...found];
+  return list.length > 1 ? `${list.slice(0, -1).join(", ")} y ${list.at(-1)}` : (list[0] ?? "");
+}

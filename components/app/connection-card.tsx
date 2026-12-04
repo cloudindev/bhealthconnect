@@ -26,6 +26,8 @@ export type ConnectionView = {
   kind: DeviceInfo["kind"];
   /** Aparatos que envían datos por esta conexión (p. ej. "iPhone de Ana") */
   deviceNames: string[];
+  /** Tipo de aparato: "iPhone", "iPhone y Apple Watch", "Reloj"… */
+  hardware: string;
 };
 
 const STATUS: Record<string, { label: string; dot: string; badge: "default" | "outline" | "destructive" | "secondary" }> = {
@@ -84,6 +86,8 @@ export function ConnectionCard({ c, reconnect }: { c: ConnectionView; reconnect:
           )}
           <p className="mt-0.5 text-sm text-muted-foreground">
             {c.nickname ? `${c.dataSource} · ` : ""}
+            {c.hardware && <span className="text-foreground/80">{c.hardware}</span>}
+            {c.hardware ? " · " : ""}
             {relative(c.lastDataAt)}
           </p>
           {c.deviceNames.length > 0 && (

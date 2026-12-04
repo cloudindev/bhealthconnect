@@ -26,3 +26,15 @@ describe("deviceNamesOf", () => {
     expect(deviceNamesOf({ data_structure: "sleep_summary" })).toEqual([]);
   });
 });
+
+describe("hardwareOf", () => {
+  it("deduce el tipo de aparato del nombre o de la fuente", async () => {
+    const { hardwareOf } = await import("@/lib/devices");
+    expect(hardwareOf("Apple Health", ["iPhone de Ana"])).toBe("iPhone");
+    expect(hardwareOf("Apple Health", ["iPhone de Ana", "Apple Watch de Ana"])).toBe("iPhone y Apple Watch");
+    expect(hardwareOf("Apple Health", [])).toBe("iPhone");
+    expect(hardwareOf("Health Connect")).toBe("Móvil Android");
+    expect(hardwareOf("Oura")).toBe("Anillo");
+    expect(hardwareOf("Garmin")).toBe("Reloj");
+  });
+});

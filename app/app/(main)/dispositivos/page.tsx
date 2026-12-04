@@ -7,7 +7,7 @@ import { BiowSection } from "@/components/biow/biow-section";
 import { requireUser } from "@/lib/auth/guards";
 import { profileHasScope } from "@/lib/consent";
 import { availableDevices, listConnections } from "@/lib/connections";
-import { APP_SOURCES, deviceBySource } from "@/lib/devices";
+import { APP_SOURCES, deviceBySource, hardwareOf } from "@/lib/devices";
 
 export const metadata: Metadata = { title: "Dispositivos" };
 
@@ -47,6 +47,7 @@ export default async function DevicesPage({ searchParams }: { searchParams: Prom
                   lastError: c.lastError,
                   kind: deviceBySource(c.dataSource)?.kind ?? "watch",
                   deviceNames: c.deviceNames,
+                  hardware: hardwareOf(c.dataSource, c.deviceNames),
                 }}
                 reconnect={APP_SOURCES.includes(c.dataSource) ? null : <ReconnectButton source={c.dataSource} />}
               />
