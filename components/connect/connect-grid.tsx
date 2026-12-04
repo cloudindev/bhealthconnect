@@ -90,15 +90,18 @@ export function ConnectGrid({
   token,
   returnTo,
   disabled,
+  columns = 2,
 }: {
   devices: GridDevice[];
   statuses: Record<string, string>;
   token?: string;
   returnTo: string;
   disabled?: boolean;
+  /** 1 = una columna (p. ej. en columnas estrechas como el onboarding) */
+  columns?: 1 | 2;
 }) {
   return (
-    <m.ul variants={staggerParent} initial="hidden" animate="show" className={cn("grid gap-3 sm:grid-cols-2", disabled && "pointer-events-none opacity-50")} aria-disabled={disabled}>
+    <m.ul variants={staggerParent} initial="hidden" animate="show" className={cn("grid gap-3", columns === 2 && "sm:grid-cols-2", disabled && "pointer-events-none opacity-50")} aria-disabled={disabled}>
       {devices.map((d) => (
         <m.li key={d.id} variants={staggerChild}>
           {d.method === "api" ? (

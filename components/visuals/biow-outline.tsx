@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { m, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -29,16 +30,18 @@ const PATHS = [
 /** `stroke`: grosor de línea en unidades del dibujo (súbelo para usarlo como icono pequeño). */
 export function BiowOutline({ className, delay = 0, stroke = 1.4 }: { className?: string; delay?: number; stroke?: number }) {
   const reduce = useReducedMotion();
+  // id único: si hay otra copia oculta (display:none), su degradado no se pinta
+  const gid = `bo-stroke-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   return (
     <svg viewBox="0 0 240 320" className={cn("h-auto w-full", className)} role="img" aria-label="Dispositivo biow">
       <defs>
-        <linearGradient id="bo-stroke" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="var(--brand)" />
           <stop offset="100%" stopColor="var(--brand-2)" stopOpacity="0.5" />
         </linearGradient>
       </defs>
 
-      <g fill="none" stroke="url(#bo-stroke)" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round">
+      <g fill="none" stroke={`url(#${gid})`} strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round">
         {PATHS.map((d, i) => (
           <m.path
             key={i}

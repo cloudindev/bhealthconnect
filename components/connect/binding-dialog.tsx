@@ -112,6 +112,12 @@ export function BindingDialog({ source, token, open, onOpenChange }: { source: s
           )}
         </div>
 
+        {source === "Apple Health" && (
+          <p className="rounded-xl border bg-card px-4 py-3 text-xs text-muted-foreground">
+            <span className="font-medium text-foreground">¿Apple Watch?</span> Hazlo desde el iPhone con el que está emparejado: los datos del reloj llegan a través de
+            él. No hay que instalar nada en el reloj.
+          </p>
+        )}
         <p className="text-xs text-muted-foreground">Cuando la app envíe los primeros datos, verás {source} como conectado aquí.</p>
       </DialogContent>
     </Dialog>

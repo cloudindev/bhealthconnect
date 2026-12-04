@@ -20,6 +20,7 @@ export async function saveProfileStep(_prev: StepState, form: FormData): Promise
       fullName: z.string().trim().min(1, "Indica tu nombre").max(120),
       timeZone: z.string().refine(isTimeZone, "Zona horaria no válida"),
       locale: z.enum(["es", "en"]),
+      bodyFigure: z.enum(["female", "male", ""]).optional().transform((v) => v || null),
     })
     .safeParse(Object.fromEntries(form));
   if (!parsed.success) {

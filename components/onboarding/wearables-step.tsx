@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Watch } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ConnectGrid } from "@/components/connect/connect-grid";
 import { availableDevices } from "@/lib/connections";
@@ -20,9 +21,16 @@ export async function WearablesStep({ canConnect, profileId }: { canConnect: boo
           </Link>
         </p>
       )}
-      <ConnectGrid devices={devices} statuses={statuses} returnTo="/app/onboarding?step=3" disabled={!canConnect} />
+      <ConnectGrid devices={devices} statuses={statuses} returnTo="/app/onboarding?step=3" disabled={!canConnect} columns={1} />
+      <p className="flex gap-3 rounded-2xl border bg-card/60 p-4 text-sm text-muted-foreground">
+        <Watch className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden />
+        <span>
+          <span className="font-medium text-foreground">¿Tienes Apple Watch?</span> Conecta Apple Health desde el iPhone con el que está emparejado: los datos del reloj
+          llegan a través de él, no hace falta instalar nada en el reloj.
+        </span>
+      </p>
       <div className="flex justify-end">
-        <Button asChild variant={any ? "default" : "outline"} className="rounded-full">
+        <Button asChild size="lg" variant={any ? "default" : "outline"} className="h-12 rounded-full px-7">
           <Link href="/app/onboarding?step=4">{any ? "Continuar" : "Saltar por ahora"}</Link>
         </Button>
       </div>

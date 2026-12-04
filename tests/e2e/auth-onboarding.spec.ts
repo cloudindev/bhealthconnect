@@ -23,13 +23,19 @@ test("login → onboarding completo → panel", async ({ page }) => {
   await login(page, u.email, u.password);
   await expect(page).toHaveURL(/\/app\/onboarding/);
 
-  // 1. Perfil
-  await page.getByLabel("Nombre").fill("Ana Prueba");
+  // 0. Bienvenida
+  await expect(page.getByRole("heading", { name: /Vamos a preparar tu panel/ })).toBeVisible();
+  await page.getByRole("link", { name: /Empezar/ }).click();
+
+  // 1. Perfil (con la figura del holograma)
+  await page.getByLabel("¿Cómo te llamas?").fill("Ana Prueba");
+  await page.getByRole("radio", { name: "Mujer" }).click();
+  await expect(page.getByRole("radio", { name: "Mujer" })).toHaveAttribute("aria-checked", "true");
   await page.getByLabel("Zona horaria").selectOption("Europe/Madrid");
   await page.getByRole("button", { name: "Continuar" }).click();
 
   // 2. Consentimiento: nada premarcado
-  await expect(page.getByRole("heading", { name: "Tu consentimiento" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tú decides qué hacemos con tus datos" })).toBeVisible();
   const boxes = page.getByRole("checkbox");
   await expect(boxes).toHaveCount(3);
   for (const b of await boxes.all()) await expect(b).not.toBeChecked();
@@ -46,6 +52,7 @@ test("login → onboarding completo → panel", async ({ page }) => {
   await page.getByRole("button", { name: "Lo haré más tarde" }).click();
 
   await expect(page.getByRole("heading", { name: /Todo listo, Ana/ })).toBeVisible();
+  await expect(page.getByText("Ningún wearable todavía")).toBeVisible();
   await page.getByRole("link", { name: "Ir a mi panel" }).click();
   await expect(page).toHaveURL(/\/app$/);
 
