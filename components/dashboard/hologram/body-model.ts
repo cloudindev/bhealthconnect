@@ -42,12 +42,12 @@ export function bodyModel(figure: Figure, bmi: number | null): BodyModel {
     w(P(0.105, 0.088), 0.4),
   ];
   const waist: V3 = [
-    w(P(0.138, 0.106), 0.9),
+    w(P(0.128, 0.106), 0.9),
     P(0.13, 0.12),
     w(P(0.09, 0.08), 1.1),
   ];
   const hip: V3 = [
-    w(P(0.142, 0.17), 0.45),
+    w(P(0.142, 0.162), 0.45),
     P(0.1, 0.105),
     w(P(0.095, 0.105), 0.5),
   ];
@@ -93,37 +93,18 @@ export function bodyModel(figure: Figure, bmi: number | null): BodyModel {
     {
       kind: "ell",
       c: [0, 1.31, 0],
-      r: [chest[0], chest[1] * 1.15, chest[2]],
+      r: [chest[0], chest[1] * 1.08, chest[2]],
       torso: true,
     },
     {
       kind: "ell",
       c: [0, 1.13, 0.003],
-      r: [waist[0], waist[1] * 1.1, waist[2]],
+      // cintura alta: tiende un puente suave entre pecho y cadera
+      r: [waist[0], waist[1] * 1.35, waist[2]],
       torso: true,
     },
     { kind: "ell", c: [0, 0.96, -0.005], r: hip, torso: true },
   ];
-  // Dorsales: unen axila, cintura y cadera en una línea continua (forma de V en hombre)
-  for (const s of [-1, 1])
-    prims.push(
-      {
-        kind: "cone",
-        a: [s * chest[0] * 0.8, 1.35, -0.015],
-        b: [s * waist[0] * 0.78, 1.12, -0.005],
-        ra: P(0.058, 0.046),
-        rb: w(0.05, 0.5),
-        torso: true,
-      },
-      {
-        kind: "cone",
-        a: [s * waist[0] * 0.78, 1.12, -0.005],
-        b: [s * hip[0] * 0.72, 0.97, -0.008],
-        ra: w(0.05, 0.5),
-        rb: w(P(0.06, 0.068), 0.4),
-        torso: true,
-      },
-    );
   for (const s of [-1, 1]) {
     prims.push(
       // deltoide
@@ -235,7 +216,7 @@ function sdPrim(p: Prim, x: number, y: number, z: number): number {
 }
 
 const SMOOTH = 0.035;
-const TORSO_SMOOTH = 0.09;
+const TORSO_SMOOTH = 0.055;
 /** Lo máximo que la unión suave abomba la superficie hacia fuera. */
 const BULGE = TORSO_SMOOTH * 0.25 + 0.004;
 
