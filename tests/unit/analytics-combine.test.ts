@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import { combinedSeries, sourceOrder } from "@/lib/analytics/combine";
+import { weeklyKpis } from "@/lib/analytics/weekly";
+
+const rows = [
+  { date: "2026-11-01", source: "Garmin", metrics: { steps: 9000, hrvRmssd: 40 } },
+  { date: "2026-11-01", source: "Oura", metrics: { steps: 7000, hrvRmssd: 50 } },
+  { date: "2026-11-02", source: "Garmin", metrics: { steps: 10000 } },
+];
+
+describe("combine", () => {
+  it("orders by per-metric preference, then primary, then SOURCE_PRIORITY", () => {
+    expect(sourceOrder("steps", ["Garmin", "Oura", "Zeta"])).toEqual(["Oura", "Garmin", "Zeta"]);
+    expect(sourceOrder("steps", ["Garmin", "Oura"], { primary: "Garmin" })).toEqual(["Garmin", "Oura"]);
+    expect(sourceOrder("steps", ["Garmin", "Oura"], { primary: "Oura", perMetric: { steps: "Garmin" } })).toEqual(["Garmin", "Oura"]);
+  });
+  it("picks one source per day and falls back when missing", () => {
+    expect(combinedSeries(rows, "steps")).toEqual([
+      { date: "2026-11-01", value: 7000, source: "Oura" },
+      { date: "2026-11-02", value: 10000, source: "Garmin" },
+    ]);
+    expect(combinedSeries(rows, "steps", { perMetric: { steps: "Garmin" } })[0].value).toBe(9000);
+    expect(combinedSeries(rows, "hrvRmssd", {}, "Garmin")).toEqual([{ date: "2026-11-01", value: 40, source: "Garmin" }]);
+  });
+  it("builds weekly KPIs with deltas", () => {
+    const r = [
+      { date: "2026-11-24", source: "Oura", metrics: { restingHr: 58, steps: 8000 } },
+      { date: "2026-12-01", source: "Oura", metrics: { restingHr: 55, steps: 9000 } },
+    ];
+    const k = weeklyKpis(r, "2026-12-01", "2026-12-07", "2026-11-24");
+    expect(k.find((x) => x.label === "FC en reposo")).toEqual({ label: "FC en reposo", value: "55 lpm", delta: "−3 lpm", good: true });
+    expect(k.find((x) => x.label === "Pasos al día")?.good).toBe(true);
+    expect(k.find((x) => x.label === "HRV")).toBeUndefined();
+  });
+});
