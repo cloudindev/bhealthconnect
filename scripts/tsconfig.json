@@ -2,6 +2,7 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "baseUrl": "..",
+    "jsx": "react-jsx",
     "paths": {
       "@/*": ["./*"],
       "server-only": ["./tests/unit/server-only-stub.ts"]

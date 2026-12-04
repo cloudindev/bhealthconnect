@@ -23,6 +23,7 @@ Scripts útiles:
 | `pnpm test` | Tests unitarios y de integración (estos usan la BD de `.env.local`; se saltan si no hay) |
 | `pnpm test:e2e` | Playwright contra `NEXT_PUBLIC_APP_URL` (o `E2E_START=1` para arrancar el servidor) |
 | `pnpm db:seed [--email] [--password] [--days 90] [--reset]` | Cuenta demo con 90 días de Oura, Garmin y Withings y un biow verificado |
+| `pnpm email:supabase` | Renderiza las plantillas de email de Supabase Auth a `supabase/templates/` |
 | `pnpm rook:simulate [--user] [--source] [--days] [--bad]` | Envía webhooks de ROOK (firmados si hay `ROOK_WEBHOOK_SIGNING_KEY`): datos, duplicado, versión mayor y notificación |
 | `pnpm reprocess --user <id\|email> [--from YYYY-MM-DD]` | Regenera las tablas normalizadas desde `RawPayload` |
 | `pnpm rook:check` | Comprueba las credenciales de ROOK contra el entorno configurado |

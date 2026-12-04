@@ -1,8 +1,10 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ArrowRight, Download, Lock, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BiowDevice, DeviceConstellation, Reveal, SignalWaves } from "@/components/visuals";
+import { AccountDeletedNotice } from "@/components/marketing/account-deleted-notice";
 import { Bento } from "@/components/marketing/bento";
 import { Faq } from "@/components/marketing/faq";
 import { Hero } from "@/components/marketing/hero";
@@ -22,6 +24,9 @@ export default async function LandingPage() {
 
   return (
     <>
+      <Suspense>
+        <AccountDeletedNotice />
+      </Suspense>
       <Hero
         copy={{
           eyebrow: t("hero.eyebrow"),
