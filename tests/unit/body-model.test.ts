@@ -24,12 +24,19 @@ describe("holograma: modelo 3D del cuerpo", () => {
   });
 
   it("el IMC ensancha la cintura y la figura cambia la cadera", () => {
+    // por detrás (z < 0), donde no llegan los brazos
     const width = (m: ReturnType<typeof bodyModel>, y: number) => {
       let x = 0;
-      while (sdBody(m, x, y, 0) < 0) x += 0.001;
+      while (sdBody(m, x, y, -0.065) < 0) x += 0.001;
       return x;
     };
-    expect(width(bodyModel("male", 32), 1.13)).toBeGreaterThan(width(bodyModel("male", 20), 1.13) + 0.03);
+    // la cintura se mide de frente (profundidad), lejos de los brazos
+    const depth = (m: ReturnType<typeof bodyModel>, y: number) => {
+      let z = 0;
+      while (sdBody(m, 0, y, z) < 0) z += 0.001;
+      return z;
+    };
+    expect(depth(bodyModel("male", 32), 1.13)).toBeGreaterThan(depth(bodyModel("male", 20), 1.13) + 0.03);
     expect(width(bodyModel("female", 22), 0.96)).toBeGreaterThan(width(bodyModel("male", 22), 0.96));
   });
 

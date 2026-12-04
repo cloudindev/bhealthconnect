@@ -10,9 +10,10 @@
 export type Figure = "female" | "male" | null;
 export type V3 = [number, number, number];
 
+/** `torso`: se funde con más suavidad (tronco continuo, sin "cintura de cacahuete"). */
 type Prim =
-  | { kind: "ell"; c: V3; r: V3 }
-  | { kind: "cone"; a: V3; b: V3; ra: number; rb: number };
+  | { kind: "ell"; c: V3; r: V3; torso?: boolean }
+  | { kind: "cone"; a: V3; b: V3; ra: number; rb: number; torso?: boolean };
 
 export type BodyModel = {
   prims: Prim[];
@@ -79,6 +80,7 @@ export function bodyModel(figure: Figure, bmi: number | null): BodyModel {
       b: [-(sh - 0.03), 1.405, -0.01],
       ra: 0.056,
       rb: 0.05,
+      torso: true,
     },
     {
       kind: "cone",
@@ -86,11 +88,42 @@ export function bodyModel(figure: Figure, bmi: number | null): BodyModel {
       b: [sh - 0.03, 1.405, -0.01],
       ra: 0.056,
       rb: 0.05,
+      torso: true,
     },
-    { kind: "ell", c: [0, 1.32, 0], r: chest },
-    { kind: "ell", c: [0, 1.13, 0.003], r: waist },
-    { kind: "ell", c: [0, 0.96, -0.005], r: hip },
+    {
+      kind: "ell",
+      c: [0, 1.31, 0],
+      r: [chest[0], chest[1] * 1.15, chest[2]],
+      torso: true,
+    },
+    {
+      kind: "ell",
+      c: [0, 1.13, 0.003],
+      r: [waist[0], waist[1] * 1.1, waist[2]],
+      torso: true,
+    },
+    { kind: "ell", c: [0, 0.96, -0.005], r: hip, torso: true },
   ];
+  // Dorsales: unen axila, cintura y cadera en una línea continua (forma de V en hombre)
+  for (const s of [-1, 1])
+    prims.push(
+      {
+        kind: "cone",
+        a: [s * chest[0] * 0.8, 1.35, -0.015],
+        b: [s * waist[0] * 0.78, 1.12, -0.005],
+        ra: P(0.058, 0.046),
+        rb: w(0.05, 0.5),
+        torso: true,
+      },
+      {
+        kind: "cone",
+        a: [s * waist[0] * 0.78, 1.12, -0.005],
+        b: [s * hip[0] * 0.72, 0.97, -0.008],
+        ra: w(0.05, 0.5),
+        rb: w(P(0.06, 0.068), 0.4),
+        torso: true,
+      },
+    );
   for (const s of [-1, 1]) {
     prims.push(
       // deltoide
@@ -103,20 +136,20 @@ export function bodyModel(figure: Figure, bmi: number | null): BodyModel {
       {
         kind: "cone",
         a: [s * (sh - 0.005), 1.38, 0],
-        b: [s * (sh + 0.012), 1.1, -0.015],
+        b: [s * (sh + 0.028), 1.1, -0.015],
         ra: armR,
         rb: elbowR,
       },
       {
         kind: "cone",
-        a: [s * (sh + 0.012), 1.1, -0.015],
-        b: [s * (sh + 0.032), 0.86, 0.015],
+        a: [s * (sh + 0.028), 1.1, -0.015],
+        b: [s * (sh + 0.056), 0.86, 0.015],
         ra: elbowR,
         rb: wristR,
       },
       {
         kind: "ell",
-        c: [s * (sh + 0.038), 0.775, 0.02],
+        c: [s * (sh + 0.063), 0.775, 0.02],
         r: [0.022, 0.068, 0.04],
       },
       // glúteo
@@ -202,15 +235,22 @@ function sdPrim(p: Prim, x: number, y: number, z: number): number {
 }
 
 const SMOOTH = 0.035;
+const TORSO_SMOOTH = 0.09;
+/** Lo máximo que la unión suave abomba la superficie hacia fuera. */
+const BULGE = TORSO_SMOOTH * 0.25 + 0.004;
+
+/** Unión suave (smooth min polinómico). */
+function smin(a: number, b: number, k: number): number {
+  const h = Math.max(k - Math.abs(a - b), 0) / k;
+  return Math.min(a, b) - h * h * k * 0.25;
+}
 
 export function sdBody(m: BodyModel, x: number, y: number, z: number): number {
   let d = Infinity;
-  for (const p of m.prims) {
-    const e = sdPrim(p, x, y, z);
-    // unión suave (smooth min polinómico)
-    const h = Math.max(SMOOTH - Math.abs(d - e), 0) / SMOOTH;
-    d = Math.min(d, e) - h * h * SMOOTH * 0.25;
-  }
+  for (const p of m.prims)
+    if (p.torso) d = smin(d, sdPrim(p, x, y, z), TORSO_SMOOTH);
+  for (const p of m.prims)
+    if (!p.torso) d = smin(d, sdPrim(p, x, y, z), SMOOTH);
   return d;
 }
 
@@ -306,8 +346,9 @@ export function sampleSurface(
           y = p.a[1] + (p.b[1] - p.a[1]) * h + dy * r;
           z = p.a[2] + (p.b[2] - p.a[2]) * h + dz * r;
         }
-        if (sdBody(m, x, y, z) < -0.006) continue; // dentro de otra pieza
-        for (let it = 0; it < 2; it++) {
+        // dentro de otra pieza (más allá de lo que abomba la unión suave)
+        if (sdBody(m, x, y, z) < -BULGE) continue;
+        for (let it = 0; it < 3; it++) {
           const d = sdBody(m, x, y, z);
           const g = gradient(m, x, y, z);
           x -= g[0] * d;
