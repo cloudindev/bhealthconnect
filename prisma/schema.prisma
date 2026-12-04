@@ -1,0 +1,262 @@
+// biow Health Connect — modelo de datos (esquema `public` de Supabase)
+// Las tablas se mapean a snake_case; las columnas mantienen camelCase (entre comillas en SQL).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  ADMIN
+  USER
+
+  @@map("role")
+}
+
+enum InviteStatus {
+  PENDING
+  OPENED
+  CONNECTED
+  EXPIRED
+  REVOKED
+
+  @@map("invite_status")
+}
+
+enum ConnectionStatus {
+  PENDING
+  CONNECTED
+  DISCONNECTED
+  PERMISSION_FAILED
+  STALLED
+
+  @@map("connection_status")
+}
+
+enum Pillar {
+  PHYSICAL
+  SLEEP
+  BODY
+
+  @@map("pillar")
+}
+
+enum BiowDeviceStatus {
+  PENDING_VERIFICATION
+  ACTIVE
+  UNLINKED
+  REJECTED
+
+  @@map("biow_device_status")
+}
+
+enum IncidentSeverity {
+  INFO
+  WARN
+  ERROR
+
+  @@map("incident_severity")
+}
+
+/// 1:1 con auth.users (id = auth.uid()). Lo crea el trigger `on_auth_user_created`.
+model Profile {
+  id                String    @id @db.Uuid
+  email             String    @unique
+  fullName          String?
+  avatarUrl         String?
+  role              Role      @default(USER)
+  rookUserId        String    @unique @default(uuid())
+  timeZone          String    @default("Europe/Madrid")
+  locale            String    @default("es")
+  /// Preferencia de fuente por métrica: { "hrvRmssd": "Oura", ... }
+  sourcePreferences Json?
+  /// Preferencias de notificación: { "weeklySummary": true, "reconnect": true }
+  notificationPrefs Json?
+  reminderCount     Int       @default(0)
+  lastReminderAt    DateTime?
+  rookTimeZoneSetAt DateTime?
+  onboardedAt       DateTime?
+  disabledAt        DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @default(now()) @updatedAt
+  deletedAt         DateTime?
+
+  invites      Invite[]
+  consents     Consent[]
+  connections  Connection[]
+  biowDevices  BiowDevice[]
+  rawPayloads  RawPayload[]
+  dailyMetrics DailyMetric[]
+  events       HealthEvent[]
+  incidents    Incident[]
+
+  @@map("profiles")
+}
+
+model Invite {
+  id          String       @id @default(cuid())
+  email       String
+  name        String?
+  profileId   String?      @db.Uuid
+  profile     Profile?     @relation(fields: [profileId], references: [id], onDelete: SetNull)
+  /// sha256 del token; el token en claro solo viaja en el email
+  tokenHash   String       @unique
+  status      InviteStatus @default(PENDING)
+  expiresAt   DateTime
+  sentCount   Int          @default(1)
+  lastSentAt  DateTime     @default(now())
+  openedAt    DateTime?
+  revokedAt   DateTime?
+  createdById String?      @db.Uuid
+  createdAt   DateTime     @default(now())
+
+  @@index([email])
+  @@map("invites")
+}
+
+model Consent {
+  id          String    @id @default(cuid())
+  profileId   String    @db.Uuid
+  profile     Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  version     String
+  /// ["wearable_data","research_anonymized","marketing"]
+  scopes      String[]
+  ip          String?
+  userAgent   String?
+  acceptedAt  DateTime  @default(now())
+  withdrawnAt DateTime?
+
+  @@index([profileId])
+  @@map("consents")
+}
+
+/// N wearables por cuenta, todos bajo el mismo rookUserId
+model Connection {
+  id          String           @id @default(cuid())
+  profileId   String           @db.Uuid
+  profile     Profile          @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  dataSource  String
+  nickname    String?
+  status      ConnectionStatus @default(PENDING)
+  connectedAt DateTime?
+  lastDataAt  DateTime?
+  lastError   String?
+  isPrimary   Boolean          @default(false)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @default(now()) @updatedAt
+
+  @@unique([profileId, dataSource])
+  @@map("connections")
+}
+
+/// Solo vinculación: todavía no hay datos ni API del biow
+model BiowDevice {
+  id           String           @id @default(cuid())
+  profileId    String           @db.Uuid
+  profile      Profile          @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  serialNumber String           @unique
+  model        String?
+  nickname     String?
+  purchasedAt  DateTime?        @db.Date
+  /// ruta dentro del bucket privado `biow-proofs`
+  proofUrl     String?
+  status       BiowDeviceStatus @default(PENDING_VERIFICATION)
+  linkedAt     DateTime         @default(now())
+  verifiedAt   DateTime?
+  verifiedById String?          @db.Uuid
+  rejectReason String?
+
+  @@index([profileId])
+  @@map("biow_devices")
+}
+
+model RawPayload {
+  id              String    @id @default(cuid())
+  profileId       String?   @db.Uuid
+  profile         Profile?  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  /// data | notification | pull
+  kind            String
+  rookUserId      String?
+  dataStructure   String?
+  source          String?
+  documentVersion Int?
+  datetime        DateTime?
+  payload         Json
+  signatureValid  Boolean
+  processedAt     DateTime?
+  error           String?
+  receivedAt      DateTime  @default(now())
+
+  @@index([profileId, dataStructure, datetime])
+  @@index([receivedAt])
+  @@map("raw_payloads")
+}
+
+model DailyMetric {
+  id              String   @id @default(cuid())
+  profileId       String   @db.Uuid
+  profile         Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  date            DateTime @db.Date
+  pillar          Pillar
+  source          String
+  documentVersion Int
+  metrics         Json
+  rawPayloadId    String
+  updatedAt       DateTime @default(now()) @updatedAt
+
+  @@unique([profileId, date, pillar, source])
+  @@index([profileId, date])
+  @@map("daily_metrics")
+}
+
+model HealthEvent {
+  id              String   @id @default(cuid())
+  profileId       String   @db.Uuid
+  profile         Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  type            String
+  pillar          Pillar
+  datetime        DateTime
+  source          String
+  documentVersion Int
+  data            Json
+  rawPayloadId    String
+
+  @@unique([profileId, type, datetime, source])
+  @@index([profileId, type, datetime])
+  @@map("health_events")
+}
+
+/// Incidencias derivadas de notificaciones ROOK (warn/error) para el panel admin
+model Incident {
+  id         String           @id @default(cuid())
+  profileId  String?          @db.Uuid
+  profile    Profile?         @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  action     String
+  dataSource String?
+  severity   IncidentSeverity @default(WARN)
+  message    String?
+  createdAt  DateTime         @default(now())
+  resolvedAt DateTime?
+  emailedAt  DateTime?
+
+  @@index([resolvedAt, createdAt])
+  @@map("incidents")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?  @db.Uuid
+  action    String
+  target    String?
+  meta      Json?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([actorId])
+  @@map("audit_logs")
+}
