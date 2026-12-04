@@ -4,7 +4,7 @@ import { MultiMetricChart, type MultiSeries } from "@/components/charts/multi-me
 import { ChartCard, NoDataYet } from "@/components/dashboard/blocks";
 import { HomeOverview, type OverviewData } from "@/components/dashboard/home-overview";
 import { DashboardPage } from "@/components/dashboard/page";
-import { BiowDevice } from "@/components/visuals/biow-device";
+import { BiowOutline } from "@/components/visuals/biow-outline";
 import { requireUser } from "@/lib/auth/guards";
 import { getDashboard, type SearchParams } from "@/lib/analytics/data";
 import { kpiFor } from "@/lib/analytics/kpi";
@@ -129,7 +129,9 @@ export default async function AppHome({ searchParams }: { searchParams: Promise<
       )}
 
       <section aria-label="Mi biow" className="mt-6 flex items-center gap-5 rounded-3xl border bg-card p-5">
-        <BiowDevice className="w-14 shrink-0" active={biows.some((b) => b.status === "ACTIVE")} />
+        <span className="grid size-14 shrink-0 place-items-center rounded-2xl border bg-surface-2/60" aria-hidden>
+          <BiowOutline className="w-8" stroke={9} />
+        </span>
         <div className="flex-1">
           <p className="font-medium">Mi biow</p>
           <p className="text-sm text-muted-foreground">

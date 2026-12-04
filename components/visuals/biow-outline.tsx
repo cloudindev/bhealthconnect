@@ -26,7 +26,8 @@ const PATHS = [
   "M74 292 v7 M166 292 v7",
 ];
 
-export function BiowOutline({ className, delay = 0 }: { className?: string; delay?: number }) {
+/** `stroke`: grosor de línea en unidades del dibujo (súbelo para usarlo como icono pequeño). */
+export function BiowOutline({ className, delay = 0, stroke = 1.4 }: { className?: string; delay?: number; stroke?: number }) {
   const reduce = useReducedMotion();
   return (
     <svg viewBox="0 0 240 320" className={cn("h-auto w-full", className)} role="img" aria-label="Dispositivo biow">
@@ -37,7 +38,7 @@ export function BiowOutline({ className, delay = 0 }: { className?: string; dela
         </linearGradient>
       </defs>
 
-      <g fill="none" stroke="url(#bo-stroke)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <g fill="none" stroke="url(#bo-stroke)" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round">
         {PATHS.map((d, i) => (
           <m.path
             key={i}
@@ -70,7 +71,7 @@ export function BiowOutline({ className, delay = 0 }: { className?: string; dela
         rx="3"
         fill="color-mix(in oklab, var(--brand) 22%, transparent)"
         stroke="var(--brand)"
-        strokeWidth="1.2"
+        strokeWidth={stroke * 0.85}
         className="loop loop-blink"
       />
       {/* marca */}
