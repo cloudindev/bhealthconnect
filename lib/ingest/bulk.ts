@@ -2,7 +2,7 @@ import "server-only";
 import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { documentDatetime } from "@/lib/rook/signature";
-import { normalizeDocument, parseRookDatetime, shouldOverwrite, type NormalizedEvent, type NormalizedSummary } from "@/lib/rook/normalize";
+import { canonicalSource, findField, normalizeDocument, parseRookDatetime, shouldOverwrite, type NormalizedEvent, type NormalizedSummary } from "@/lib/rook/normalize";
 import { touchConnection, upsertEvent, upsertSummary } from "./process";
 
 type Json = Record<string, unknown>;
@@ -13,6 +13,11 @@ export type BulkStats = { created: number; updated: number; skipped: number; err
  * el webhook, pero con pocas consultas: raws en lote, lectura previa de lo existente y
  * createMany para lo nuevo. Las actualizaciones (raras) van una a una.
  */
+function sourceOf(doc: Json): string | null {
+  const arr = findField(doc, "sources_of_data_array");
+  return Array.isArray(arr) && typeof arr[0] === "string" ? canonicalSource(arr[0]) : null;
+}
+
 export async function ingestBulk(profileId: string, docs: Json[], kind: "mock" | "pull" = "mock"): Promise<BulkStats> {
   const stats: BulkStats = { created: 0, updated: 0, skipped: 0, errors: 0 };
   const sources = new Set<string>();
@@ -24,6 +29,7 @@ export async function ingestBulk(profileId: string, docs: Json[], kind: "mock" |
         profileId,
         rookUserId: typeof b.user_id === "string" ? b.user_id : null,
         dataStructure: typeof b.data_structure === "string" ? b.data_structure : null,
+        source: sourceOf(b),
         documentVersion: typeof b.document_version === "number" ? b.document_version : null,
         datetime: parseRookDatetime(documentDatetime(b)),
         payload: b as Prisma.InputJsonValue,

@@ -191,8 +191,9 @@ export function mockPhysicalSummary(o: DayOpts): Json {
     const activity = h > 18 && h < 19.5 ? 45 : h > 8 && h < 9 ? 25 : 0;
     hr.push({ hr_bpm_int: Math.round(v.rhr + day * 14 + activity + v.noise(5)), datetime_string: iso(o.date, Math.floor(h), (q % 4) * 15, o.offset) });
   }
-  set("hr_granular_data_array", hr);
+  // datetime_string primero: setDeep cambia todas las claves con ese nombre (también las granulares)
   set("datetime_string", iso(o.date, 23, 59, o.offset));
+  set("hr_granular_data_array", hr);
   set("sources_of_data_array", [o.source]);
   doc.document_version = o.documentVersion ?? 1;
   return doc;

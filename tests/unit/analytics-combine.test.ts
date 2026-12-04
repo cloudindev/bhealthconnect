@@ -33,3 +33,15 @@ describe("combine", () => {
     expect(k.find((x) => x.label === "HRV")).toBeUndefined();
   });
 });
+
+describe("combine: pillar preference", () => {
+  it("takes nightly resting HR from the sleep summary over the daily one", () => {
+    const r = [
+      { date: "2026-11-01", source: "Garmin", pillar: "SLEEP", metrics: { restingHr: 52 } },
+      { date: "2026-11-01", source: "Garmin", pillar: "PHYSICAL", metrics: { restingHr: 60, steps: 5 } },
+      { date: "2026-11-02", source: "Garmin", pillar: "PHYSICAL", metrics: { restingHr: 61 } },
+    ];
+    expect(combinedSeries(r, "restingHr").map((p) => p.value)).toEqual([52, 61]);
+    expect(combinedSeries([...r].reverse(), "restingHr").map((p) => p.value)).toEqual([52, 61]);
+  });
+});

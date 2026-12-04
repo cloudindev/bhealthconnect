@@ -1,7 +1,14 @@
 import { SOURCE_PRIORITY } from "@/lib/devices";
 import type { NumericMetricKey } from "@/lib/rook/normalize";
 
-export type MetricRow = { date: string; source: string; metrics: Record<string, unknown> };
+export type MetricRow = { date: string; source: string; pillar?: string; metrics: Record<string, unknown> };
+
+/** Pilar del que se toma cada métrica cuando varios la traen (p. ej. la FC en reposo nocturna). */
+const SLEEP_FIRST = new Set(["restingHr", "hrvRmssd", "hrvSdnn", "spo2Avg", "respRate", "skinTempC", "avgHr"]);
+export function preferredPillar(metric: string): string | null {
+  if (metric.startsWith("sleep") || SLEEP_FIRST.has(metric)) return "SLEEP";
+  return null;
+}
 export type SourcePrefs = { primary?: string | null; perMetric?: Partial<Record<string, string>> };
 
 /**
@@ -21,12 +28,18 @@ export function sourceOrder(metric: string, available: string[], prefs: SourcePr
 /** Serie diaria combinada de una métrica (una fuente por día según el orden). */
 export function combinedSeries(rows: MetricRow[], metric: NumericMetricKey, prefs: SourcePrefs = {}, onlySource?: string): Array<{ date: string; value: number; source: string }> {
   const byDate = new Map<string, Map<string, number>>();
+  const fromPreferred = new Set<string>();
+  const pref = preferredPillar(metric);
   for (const r of rows) {
     if (onlySource && r.source !== onlySource) continue;
     const v = r.metrics[metric];
     if (typeof v !== "number" || !Number.isFinite(v)) continue;
     let m = byDate.get(r.date);
     if (!m) byDate.set(r.date, (m = new Map()));
+    const k = `${r.date}|${r.source}`;
+    const isPref = pref !== null && r.pillar === pref;
+    if (fromPreferred.has(k) && !isPref) continue; // ya hay valor del pilar preferido
+    if (isPref) fromPreferred.add(k);
     m.set(r.source, v);
   }
   const out: Array<{ date: string; value: number; source: string }> = [];
