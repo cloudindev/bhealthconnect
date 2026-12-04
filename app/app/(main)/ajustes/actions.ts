@@ -21,8 +21,9 @@ export async function saveProfileSettings(_prev: SettingsState, form: FormData):
       fullName: z.string().trim().min(1, "Indica tu nombre").max(120),
       timeZone: z.string().refine(isTimeZone, "Zona horaria no válida"),
       locale: z.enum(["es", "en"]),
+      bodyFigure: z.enum(["female", "male", ""]).transform((v) => v || null),
     })
-    .safeParse({ fullName: form.get("fullName"), timeZone: form.get("timeZone"), locale: form.get("locale") });
+    .safeParse({ fullName: form.get("fullName"), timeZone: form.get("timeZone"), locale: form.get("locale"), bodyFigure: form.get("bodyFigure") ?? "" });
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};
     for (const i of parsed.error.issues) fieldErrors[String(i.path[0])] ??= i.message;
@@ -33,6 +34,16 @@ export async function saveProfileSettings(_prev: SettingsState, form: FormData):
   if (parsed.data.timeZone !== profile.timeZone) after(() => syncRookTimeZone(profile.id));
   revalidatePath("/app", "layout");
   return { ok: true, message: "Perfil guardado" };
+}
+
+/** Figura del holograma del Inicio (se elige desde el propio panel). */
+export async function setBodyFigureAction(figure: "female" | "male"): Promise<{ ok: boolean; error?: string }> {
+  const profile = await assertUser();
+  const v = z.enum(["female", "male"]).safeParse(figure);
+  if (!v.success) return { ok: false, error: "Figura no válida" };
+  await db.profile.update({ where: { id: profile.id }, data: { bodyFigure: v.data } });
+  revalidatePath("/app", "layout");
+  return { ok: true };
 }
 
 export async function saveSourcePreferences(_prev: SettingsState, form: FormData): Promise<SettingsState> {

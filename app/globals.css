@@ -249,3 +249,11 @@
 /* FAQ: apertura suave de <details> */
 details[open] > .faq-answer { animation: faq-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
 @keyframes faq-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* Holograma del Inicio */
+@keyframes holo-scan { from { transform: translateY(0); } to { transform: translateY(540px); } }
+@keyframes holo-ripple { 0% { transform: scale(0.85); opacity: 0.9; } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes holo-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 30% { transform: scale(0.96); } 45% { transform: scale(1.1); } }
+@keyframes holo-glow { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.6; } }
+@keyframes holo-float { 0% { transform: translateY(4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-10px); opacity: 0; } }
+@keyframes holo-flow { to { stroke-dashoffset: -16; } }

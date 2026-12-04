@@ -77,6 +77,8 @@ model Profile {
   sourcePreferences Json?
   /// Preferencias de notificación: { "weeklySummary": true, "reconnect": true }
   notificationPrefs Json?
+  /// Figura del holograma del panel: "female" | "male" (ROOK no envía el sexo)
+  bodyFigure        String?
   reminderCount     Int       @default(0)
   lastReminderAt    DateTime?
   rookTimeZoneSetAt DateTime?

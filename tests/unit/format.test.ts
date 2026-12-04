@@ -3,6 +3,7 @@ import { fmt, fmtDelta } from "@/lib/charts/format";
 
 describe("format", () => {
   it("formats values by kind", () => {
+    expect(fmt("cm", 172.4)).toBe("172 cm");
     expect(fmt("hm", 439)).toBe("7 h 19");
     expect(fmt("clock", 23.5)).toBe("23:30");
     expect(fmt("clock", 24.25)).toBe("00:15");

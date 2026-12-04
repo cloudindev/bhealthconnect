@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MultiMetricChart, type MultiSeries } from "@/components/charts/multi-metric";
-import { ChartCard, KpiCard, NoDataYet } from "@/components/dashboard/blocks";
+import { ChartCard, NoDataYet } from "@/components/dashboard/blocks";
+import { HomeOverview, type OverviewData } from "@/components/dashboard/home-overview";
 import { DashboardPage } from "@/components/dashboard/page";
 import { BiowDevice } from "@/components/visuals/biow-device";
 import { requireUser } from "@/lib/auth/guards";
 import { getDashboard, type SearchParams } from "@/lib/analytics/data";
 import { kpiFor } from "@/lib/analytics/kpi";
 import { METRICS } from "@/lib/analytics/metrics";
+import type { MetricGroup } from "@/lib/analytics/sample";
+import type { BodyFigure } from "@/components/dashboard/body-hologram";
 import { baseline, comparePeriods, recoveryLabel } from "@/lib/analytics/trends";
 import { listBiow } from "@/lib/biow/devices";
 import { listConnections } from "@/lib/connections";
-import { fmtDelta } from "@/lib/charts/format";
+import { fmt, fmtDelta } from "@/lib/charts/format";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Inicio" };
@@ -33,11 +36,63 @@ export default async function AppHome({ searchParams }: { searchParams: Promise<
 
   const rec = d.recovery();
   const recCmp = comparePeriods(rec, d.range.from, d.range.to);
-  const recSeries = d.inRange(rec);
   const multi: MultiSeries[] = (["sleepTotalMin", "hrvRmssd", "restingHr", "steps"] as const).map((k) => {
     const all = d.full(k);
     return { key: k, label: METRICS[k]!.label, kind: METRICS[k]!.kind, data: d.inRange(all), baseline: baseline(all).mean };
   });
+
+  const sample = (...g: MetricGroup[]) => g.some((x) => d.sampleGroups.includes(x));
+  const tile = (k: Parameters<typeof kpiFor>[1], href: string, ...g: MetricGroup[]) => {
+    const t = kpiFor(d, k, { href });
+    return { value: t.value, delta: t.delta ?? null, good: t.good ?? null, hint: t.hint ?? "", href, sample: sample(...g) };
+  };
+  const last = (k: Parameters<typeof d.full>[0]) => d.full(k).at(-1)?.value ?? null;
+  const avg = (k: Parameters<typeof d.stat>[0]) => d.stat(k).cmp.current;
+
+  const weightKg = last("weightKg");
+  const bmi = last("bmi");
+  const heightCm = last("heightCm") ?? (weightKg && bmi ? Math.sqrt(weightKg / bmi) * 100 : null);
+  const hrSeries = d.stat("restingHr").series.map((p) => p.value);
+  const hrvStat = d.stat("hrvRmssd");
+  const DAY = ["D", "L", "M", "X", "J", "V", "S"];
+  const overview: OverviewData = {
+    figure: (profile.bodyFigure as BodyFigure) ?? null,
+    body: { heightCm, weightKg, bmi, height: fmt("cm", heightCm), weight: fmt("kg", weightKg), bmiText: fmt("dec1", bmi), sample: sample("Cuerpo") },
+    sleep: {
+      ...tile("sleepTotalMin", "/app/sueno", "Sueño"),
+      avgMin: avg("sleepTotalMin"),
+      goalMin: 480,
+      stages: (
+        [
+          ["sleepDeepMin", "Profundo", "var(--m-deep)"],
+          ["sleepRemMin", "REM", "var(--m-rem)"],
+          ["sleepLightMin", "Ligero", "var(--m-light)"],
+          ["sleepAwakeMin", "Despierto", "var(--m-awake)"],
+        ] as const
+      )
+        .map(([key, label, color]) => ({ key, label, color, min: avg(key) ?? 0, text: fmt("minutes", avg(key)) }))
+        .filter((s) => s.min > 0),
+    },
+    hr: { ...tile("restingHr", "/app/corazon", "Corazón"), avg: avg("restingHr"), min: hrSeries.length ? Math.min(...hrSeries) : null, max: hrSeries.length ? Math.max(...hrSeries) : null },
+    hrv: { ...tile("hrvRmssd", "/app/corazon", "Corazón"), series: hrvStat.series.map((p) => p.value), base: hrvStat.base.mean, baseText: fmt("ms", hrvStat.base.mean) },
+    steps: {
+      ...tile("steps", "/app/actividad", "Actividad"),
+      avg: avg("steps"),
+      goal: 10000,
+      last: d.stat("steps").series.slice(-7).map((p) => ({ label: DAY[new Date(`${p.date}T12:00:00Z`).getUTCDay()], value: p.value })),
+    },
+    recovery: {
+      value: recCmp.current !== null ? String(Math.round(recCmp.current)) : "—",
+      delta: recCmp.delta !== null ? fmtDelta("score", recCmp.delta) : null,
+      good: recCmp.delta === null || Math.abs(recCmp.delta) < 0.5 ? null : recCmp.delta > 0,
+      hint: recCmp.current !== null ? "" : "Recogiendo tu línea base",
+      href: "/app/evolucion",
+      sample: sample("Sueño", "Corazón"),
+      score: recCmp.current,
+      label: recCmp.current !== null ? recoveryLabel(recCmp.current) : "Recogiendo tu línea base",
+    },
+    stress: { ...tile("stressAvg", "/app/actividad", "Actividad"), avg: avg("stressAvg") },
+  };
 
   return (
     <DashboardPage title={name ? `Hola, ${name}` : "Hola"} notice={d.sampleNotice()}>
@@ -62,22 +117,7 @@ export default async function AppHome({ searchParams }: { searchParams: Promise<
         <NoDataYet />
       ) : (
         <div className="space-y-6">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-            <KpiCard {...kpiFor(d, "sleepTotalMin", { label: "Sueño", href: "/app/sueno" })} />
-            <KpiCard {...kpiFor(d, "hrvRmssd", { label: "HRV", href: "/app/corazon" })} />
-            <KpiCard {...kpiFor(d, "restingHr", { href: "/app/corazon" })} />
-            <KpiCard {...kpiFor(d, "steps", { href: "/app/actividad" })} />
-            <KpiCard
-              label="Recuperación"
-              value={recCmp.current !== null ? String(Math.round(recCmp.current)) : "—"}
-              delta={recCmp.delta !== null ? fmtDelta("score", recCmp.delta) : null}
-              good={recCmp.delta === null || Math.abs(recCmp.delta) < 0.5 ? null : recCmp.delta > 0}
-              hint={recCmp.current !== null ? recoveryLabel(recCmp.current) : "Recogiendo línea base"}
-              spark={recSeries.map((p) => p.value)}
-              href="/app/evolucion"
-            />
-            <KpiCard {...kpiFor(d, "stressAvg", { label: "Estrés", href: "/app/actividad" })} />
-          </div>
+          <HomeOverview data={overview} />
           <p className="text-xs text-muted-foreground">
             Medias de {d.range.label.toLowerCase()} {d.source ? `de ${d.source}` : "(vista combinada)"} frente al periodo anterior.
           </p>

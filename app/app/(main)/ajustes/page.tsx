@@ -17,7 +17,7 @@ export default async function SettingsPage() {
     <div className="space-y-6">
       <h1 className="pb-2 pt-2 text-3xl font-semibold">Ajustes</h1>
       <ChartCard title="Perfil">
-        <ProfileSettings zones={timeZones()} defaults={{ fullName: profile.fullName ?? "", timeZone: profile.timeZone, locale: profile.locale }} />
+        <ProfileSettings zones={timeZones()} defaults={{ fullName: profile.fullName ?? "", timeZone: profile.timeZone, locale: profile.locale, bodyFigure: profile.bodyFigure ?? "" }} />
       </ChartCard>
       <ChartCard title="Fuente preferida por métrica">
         <SourceSettings metrics={PREF_METRICS.map(({ key, label }) => ({ key, label }))} sources={sources} current={(prefs.perMetric ?? {}) as Record<string, string>} primary={prefs.primary ?? null} />

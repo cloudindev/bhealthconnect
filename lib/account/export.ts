@@ -9,7 +9,7 @@ export async function buildExportZip(profileId: string): Promise<Buffer> {
   const [profile, consents, connections, biow, metrics, events, raws, audit] = await Promise.all([
     db.profile.findUniqueOrThrow({
       where: { id: profileId },
-      select: { id: true, email: true, fullName: true, timeZone: true, locale: true, rookUserId: true, sourcePreferences: true, notificationPrefs: true, createdAt: true, onboardedAt: true },
+      select: { id: true, email: true, fullName: true, timeZone: true, locale: true, rookUserId: true, sourcePreferences: true, notificationPrefs: true, bodyFigure: true, createdAt: true, onboardedAt: true },
     }),
     db.consent.findMany({ where: { profileId }, orderBy: { acceptedAt: "asc" } }),
     db.connection.findMany({ where: { profileId } }),

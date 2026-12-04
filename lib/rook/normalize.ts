@@ -40,6 +40,7 @@ export const METRIC_KEYS = [
   "stressHighMin",
   "weightKg",
   "bmi",
+  "heightCm",
   "musclePct",
   "waterPct",
   "bpSys",
@@ -190,6 +191,7 @@ export function extractMetrics(pillar: Pillar, summary: unknown): Metrics {
   if (pillar === "BODY") {
     setIf(m, "weightKg", num(f("weight_kg_float")));
     setIf(m, "bmi", num(f("bmi_float")));
+    setIf(m, "heightCm", num(f("height_cm_int")) ?? num(f("height_cm_float")));
     setIf(m, "musclePct", num(f("muscle_composition_percentage_int")));
     setIf(m, "waterPct", num(f("water_composition_percentage_int")));
     setIf(m, "skinTempC", temperatureC(f("temperature_avg_object")));

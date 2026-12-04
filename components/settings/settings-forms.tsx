@@ -15,7 +15,7 @@ function useToast(state: SettingsState) {
 
 const select = "h-11 w-full rounded-md border bg-input/30 px-3 text-sm";
 
-export function ProfileSettings({ defaults, zones }: { defaults: { fullName: string; timeZone: string; locale: string }; zones: string[] }) {
+export function ProfileSettings({ defaults, zones }: { defaults: { fullName: string; timeZone: string; locale: string; bodyFigure: string }; zones: string[] }) {
   const [state, action] = useActionState(saveProfileSettings, {});
   useToast(state);
   const fe = state.fieldErrors ?? {};
@@ -39,6 +39,13 @@ export function ProfileSettings({ defaults, zones }: { defaults: { fullName: str
         <select id="locale" name="locale" defaultValue={defaults.locale} className={select}>
           <option value="es">Español</option>
           <option value="en">English</option>
+        </select>
+      </Field>
+      <Field id="bodyFigure" label="Figura del panel" error={fe.bodyFigure} hint="Solo cambia la silueta del holograma de Inicio.">
+        <select id="bodyFigure" name="bodyFigure" defaultValue={defaults.bodyFigure} className={select}>
+          <option value="">Sin especificar</option>
+          <option value="female">Mujer</option>
+          <option value="male">Hombre</option>
         </select>
       </Field>
       <FormMessage error={state.error} />

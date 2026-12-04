@@ -45,7 +45,7 @@ describe("normalizeDocument — real ROOK fixtures", () => {
   it("body summary", () => {
     const r = normalizeDocument(body);
     if (!r.ok || !r.summary) throw new Error("expected summary");
-    expect(r.summary.metrics).toMatchObject({ weightKg: 84.82, bmi: 28.43, restingHr: 58 });
+    expect(r.summary.metrics).toMatchObject({ weightKg: 84.82, bmi: 28.43, heightCm: 172, restingHr: 58 });
   });
 
   it("events keep type, datetime and source", () => {

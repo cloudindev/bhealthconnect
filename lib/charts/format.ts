@@ -1,5 +1,5 @@
 /** Formatos de valores por clave (las funciones no pueden cruzar servidor → cliente). */
-export type FormatKind = "int" | "dec1" | "minutes" | "hm" | "clock" | "pct" | "bpm" | "ms" | "kg" | "steps" | "kcal" | "temp" | "mmhg" | "mgdl" | "score" | "km";
+export type FormatKind = "int" | "dec1" | "minutes" | "hm" | "clock" | "pct" | "bpm" | "ms" | "kg" | "steps" | "kcal" | "temp" | "mmhg" | "mgdl" | "score" | "km" | "cm";
 
 const nf0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 });
 const nf1 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
@@ -43,6 +43,8 @@ export function fmt(kind: FormatKind, v: number | null | undefined): string {
       return `${nf0.format(v)} mg/dL`;
     case "score":
       return nf0.format(v);
+    case "cm":
+      return `${nf0.format(v)} cm`;
     case "km":
       return `${nf1.format(v / 1000)} km`;
   }

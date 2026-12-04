@@ -18,17 +18,27 @@ test("panel con 90 días de varios wearables: KPIs, selector de fuente, páginas
 
   await login(page, email, password);
   await page.goto("/app?range=30");
-  const kpis = page.getByRole("link", { name: /^Pasos/ });
+  // Widgets junto a la figura: seleccionar uno lo resalta en el holograma
+  const kpis = page.getByRole("button", { name: /^Pasos:/ });
   await expect(kpis).toBeVisible();
-  const combined = await kpis.innerText();
+  const combined = await kpis.getAttribute("aria-label");
   await expect(page.getByRole("region", { name: "Tu evolución" })).toBeVisible();
+  const hr = page.getByRole("button", { name: /^FC en reposo:/ });
+  await hr.click();
+  await expect(hr).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("Corazón · frecuencia en reposo")).toBeVisible();
+  const figure = page.getByRole("radiogroup", { name: "Figura" });
+  await figure.getByRole("radio", { name: "Mujer" }).click();
+  await expect(figure.getByRole("radio", { name: "Mujer" })).toHaveAttribute("aria-checked", "true");
+  await page.reload();
+  await expect(page.getByRole("radiogroup", { name: "Figura" }).getByRole("radio", { name: "Mujer" })).toHaveAttribute("aria-checked", "true");
 
   // Selector de dispositivo en la barra lateral: cambia los valores y se recuerda entre páginas
   const devices = page.getByRole("radiogroup", { name: "Ver datos de" }).first();
   await expect(devices.getByRole("radio", { name: "Todos" })).toHaveAttribute("aria-checked", "true");
   await devices.getByRole("radio", { name: "Garmin" }).click();
   await expect(devices.getByRole("radio", { name: "Garmin" })).toHaveAttribute("aria-checked", "true");
-  await expect.poll(async () => page.getByRole("link", { name: /^Pasos/ }).innerText()).not.toBe(combined);
+  await expect.poll(async () => page.getByRole("button", { name: /^Pasos:/ }).getAttribute("aria-label")).not.toBe(combined);
   await expect(page.getByText("de Garmin")).toBeVisible();
   await page.getByRole("link", { name: "Sueño" }).first().click();
   await expect(page.getByRole("radiogroup", { name: "Ver datos de" }).first().getByRole("radio", { name: "Garmin" })).toHaveAttribute("aria-checked", "true");
