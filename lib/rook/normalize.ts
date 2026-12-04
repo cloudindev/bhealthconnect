@@ -220,9 +220,15 @@ export type NormalizeResult =
   | { ok: false; error: string };
 
 /** Normaliza un documento (resumen o evento). Devuelve error legible en vez de lanzar. */
+/** data_structure que se aceptan pero no se normalizan. */
+export const IGNORED_STRUCTURES = new Set(["clinical_ready"]);
+
 export function normalizeDocument(doc: unknown): NormalizeResult {
   if (!isObj(doc) || typeof doc.data_structure !== "string") return { ok: false, error: "documento sin data_structure" };
   const ds = doc.data_structure;
+  // Exportación FHIR de ROOK (clinical_ready): repite datos que ya llegan como resúmenes.
+  // Se guarda el raw pero no aporta métricas; no es un error.
+  if (IGNORED_STRUCTURES.has(ds)) return { ok: true, summary: null, events: [] };
   const pillar = pillarOfStructure(ds, doc);
   if (!pillar) return { ok: false, error: `data_structure desconocido: ${ds}` };
   const pillarObj = doc[PILLAR_KEY[pillar]];

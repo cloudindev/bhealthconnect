@@ -48,6 +48,11 @@ describe("normalizeDocument — real ROOK fixtures", () => {
     expect(r.summary.metrics).toMatchObject({ weightKg: 84.82, bmi: 28.43, heightCm: 172, restingHr: 58 });
   });
 
+  it("clinical_ready (exportación FHIR) se acepta sin métricas", () => {
+    const r = normalizeDocument({ data_structure: "clinical_ready", user_id: "u", clinical_ready: { metadata: {} } });
+    expect(r).toEqual({ ok: true, summary: null, events: [] });
+  });
+
   it("events keep type, datetime and source", () => {
     const r = normalizeDocument(activity);
     if (!r.ok) throw new Error(r.error);

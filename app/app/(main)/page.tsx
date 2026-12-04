@@ -129,7 +129,7 @@ export default async function AppHome({ searchParams }: { searchParams: Promise<
       )}
 
       <section aria-label="Mi biow" className="mt-6 flex items-center gap-5 rounded-3xl border bg-card p-5">
-        <span className="grid size-14 shrink-0 place-items-center rounded-2xl border bg-surface-2/60" aria-hidden>
+        <span className="grid size-14 shrink-0 place-items-center rounded-lg border bg-surface-2/60" aria-hidden>
           <BiowOutline className="w-8" stroke={9} />
         </span>
         <div className="flex-1">

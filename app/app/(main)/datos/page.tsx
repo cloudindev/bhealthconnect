@@ -42,6 +42,8 @@ export default async function RawDataPage({ searchParams }: { searchParams: Prom
     <DashboardPage title="Datos en bruto" filters={false}>
       <p className="-mt-4 mb-6 max-w-2xl text-sm text-muted-foreground">
         Todo lo que ROOK nos ha enviado de tus dispositivos, tal cual llegó. Guardamos siempre el original; las gráficas se calculan a partir de él.
+        Cada sincronización de tu dispositivo añade registros, y un mismo día puede llegar varias veces si sus datos cambian (por ejemplo, más pasos):
+        para las gráficas se usa siempre la versión más reciente de cada día.
       </p>
       <form className="mb-4 flex flex-wrap items-end gap-2 text-sm" role="search" aria-label="Filtrar datos">
         <select name="kind" defaultValue={sp.kind ?? ""} aria-label="Origen" className="h-9 rounded-md border bg-input/30 px-2">
