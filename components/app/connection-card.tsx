@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Check, Loader2, MoreHorizontal, Pencil, Star, Trash2, Unplug } from "lucide-react";
+import { Check, Loader2, MoreHorizontal, Pencil, Smartphone, Star, Trash2, Unplug, Watch } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,6 +24,8 @@ export type ConnectionView = {
   connectedAt: string | null;
   lastError: string | null;
   kind: DeviceInfo["kind"];
+  /** Aparatos que envían datos por esta conexión (p. ej. "iPhone de Ana") */
+  deviceNames: string[];
 };
 
 const STATUS: Record<string, { label: string; dot: string; badge: "default" | "outline" | "destructive" | "secondary" }> = {
@@ -84,6 +86,16 @@ export function ConnectionCard({ c, reconnect }: { c: ConnectionView; reconnect:
             {c.nickname ? `${c.dataSource} · ` : ""}
             {relative(c.lastDataAt)}
           </p>
+          {c.deviceNames.length > 0 && (
+            <p className="mt-2 flex flex-wrap gap-1.5" aria-label="Aparatos">
+              {c.deviceNames.map((n) => (
+                <span key={n} className="inline-flex items-center gap-1 rounded-full border bg-surface-2/60 px-2 py-0.5 text-xs text-muted-foreground">
+                  {/watch|reloj/i.test(n) ? <Watch className="size-3" aria-hidden /> : <Smartphone className="size-3" aria-hidden />}
+                  {n}
+                </span>
+              ))}
+            </p>
+          )}
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

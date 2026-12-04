@@ -220,6 +220,32 @@ export type NormalizeResult =
   | { ok: false; error: string };
 
 /** Normaliza un documento (resumen o evento). Devuelve error legible en vez de lanzar. */
+/**
+ * Nombres de los aparatos que han generado un documento (p. ej. "iPhone de Ana",
+ * "Apple Watch de Ana"). Apple Health los incluye en `non_structured_data_array`
+ * (`sources[].name`, `countBySource[].sourceName`); otras fuentes, si los mandan,
+ * como `device_name`. Máximo 5, sin repetir.
+ */
+export function deviceNamesOf(doc: unknown): string[] {
+  const out = new Set<string>();
+  const add = (v: unknown) => {
+    if (typeof v === "string" && v.trim() && v.length <= 60 && !/^com\.|^[0-9A-F-]{30,}$/i.test(v.trim())) out.add(v.trim());
+  };
+  const walk = (o: unknown, depth: number) => {
+    if (depth > 9 || out.size >= 5) return;
+    if (Array.isArray(o)) return o.forEach((x) => walk(x, depth + 1));
+    if (!isObj(o)) return;
+    for (const [k, v] of Object.entries(o)) {
+      if (k === "sourceName" || k === "device_name" || k === "device_name_string" || k === "deviceName") add(v);
+      else if (k === "sources" && Array.isArray(v)) v.forEach((x) => isObj(x) && add(x.name));
+      else if (k === "granularSamples") continue; // miles de muestras, mismos nombres
+      else walk(v, depth + 1);
+    }
+  };
+  walk(doc, 0);
+  return [...out].slice(0, 5);
+}
+
 /** data_structure que se aceptan pero no se normalizan. */
 export const IGNORED_STRUCTURES = new Set(["clinical_ready"]);
 

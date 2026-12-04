@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { BiowDevice } from "@/components/visuals/biow-device";
+import { BiowIcon } from "@/components/visuals/biow-icon";
 import { unlinkBiowAction } from "@/app/app/biow/actions";
 import { BiowForm } from "./biow-form";
 import { callAction } from "@/lib/actions/call";
@@ -46,7 +46,7 @@ export function BiowCard({ d }: { d: BiowView }) {
 
   return (
     <article className="glass relative flex gap-5 overflow-hidden rounded-3xl p-5 sm:p-6" aria-label={`biow ${d.serialNumber}`}>
-      <BiowDevice className="w-20 shrink-0 sm:w-24" active={d.status === "ACTIVE"} />
+      <BiowIcon className="size-20 sm:size-24" stroke={4.5} active={d.status === "ACTIVE"} />
       <div className="min-w-0 flex-1 space-y-2">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">

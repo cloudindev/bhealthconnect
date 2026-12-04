@@ -22,7 +22,7 @@ No sustituye al asesoramiento legal: los apartados marcados **PENDIENTE** los ti
 | --- | --- | --- | --- |
 | Identificación y cuenta | Email, nombre (opcional), contraseña (solo el hash, en Supabase Auth), zona horaria, idioma, preferencias, figura del panel (mujer u hombre, opcional, solo para la silueta del Inicio) | Ejecución del contrato (art. 6.1.b) | `auth.users`, `profiles` |
 | **Datos de salud** (categoría especial) | Sueño, frecuencia cardiaca y HRV, actividad, composición corporal, SpO₂, glucosa (si se activa Dexcom), tal como los envían los wearables | **Consentimiento explícito** (art. 9.2.a), ámbito a | `raw_payloads`, `daily_metrics`, `health_events` |
-| Dispositivos | Wearables conectados (fuente, estado, fechas), número de serie del biow, modelo, fecha y foto o PDF del ticket de compra | Ejecución del contrato | `connections`, `biow_devices`, bucket privado `biow-proofs` |
+| Dispositivos | Wearables conectados (fuente, estado, fechas, nombre de los aparatos tal como los envía ROOK, p. ej. «iPhone de Ana»), número de serie del biow, modelo, fecha y foto o PDF del ticket de compra | Ejecución del contrato | `connections`, `biow_devices`, bucket privado `biow-proofs` |
 | Consentimientos | Ámbitos aceptados, versión del texto, fecha de alta y de retirada | Obligación legal (art. 7.1, poder demostrar el consentimiento) | `consents` |
 | Auditoría | Acciones de la cuenta y de los administradores (sin datos de salud), IP de forma transitoria para el rate limit | Interés legítimo (seguridad) | `audit_logs` |
 | Comunicaciones | Envío de los emails transaccionales; resumen semanal | Contrato; consentimiento (ámbito c) para el resumen | Resend |

@@ -3,7 +3,7 @@ import { Prisma, type ConnectionStatus, type IncidentSeverity, type RawPayload }
 import { db } from "@/lib/db";
 import { deviceBySource } from "@/lib/devices";
 import { sendReconnectEmail } from "@/lib/notify/reconnect";
-import { canonicalSource, normalizeDocument, parseRookDatetime, shouldOverwrite, type NormalizedEvent, type NormalizedSummary } from "@/lib/rook/normalize";
+import { canonicalSource, deviceNamesOf, normalizeDocument, parseRookDatetime, shouldOverwrite, type NormalizedEvent, type NormalizedSummary } from "@/lib/rook/normalize";
 import { documentDatetime } from "@/lib/rook/signature";
 
 type Json = Record<string, unknown>;
@@ -81,19 +81,26 @@ export async function upsertEvent(profileId: string, ev: NormalizedEvent, rawPay
 }
 
 /** Llegan datos de una fuente: actualiza `lastDataAt` y reactiva conexiones pendientes o paradas. */
-export async function touchConnection(profileId: string, source: string) {
+/** Une nombres de aparatos: los nuevos primero, sin repetir, máximo 5. */
+export function mergeDeviceNames(current: string[], incoming: string[]): string[] {
+  return [...new Set([...incoming, ...current])].slice(0, 5);
+}
+
+export async function touchConnection(profileId: string, source: string, deviceNames: string[] = []) {
   const dev = deviceBySource(source);
   if (!dev) return;
   const now = new Date();
-  const current = await db.connection.findUnique({ where: { profileId_dataSource: { profileId, dataSource: dev.dataSource } }, select: { status: true } });
+  const current = await db.connection.findUnique({ where: { profileId_dataSource: { profileId, dataSource: dev.dataSource } }, select: { status: true, deviceNames: true } });
   if (!current) {
-    await db.connection.create({ data: { profileId, dataSource: dev.dataSource, status: "CONNECTED", connectedAt: now, lastDataAt: now } });
+    await db.connection.create({ data: { profileId, dataSource: dev.dataSource, status: "CONNECTED", connectedAt: now, lastDataAt: now, deviceNames: mergeDeviceNames([], deviceNames) } });
     return;
   }
   const revive = current.status === "PENDING" || current.status === "STALLED";
+  const names = mergeDeviceNames(current.deviceNames, deviceNames);
+  const namesChanged = names.join("\u0000") !== current.deviceNames.join("\u0000");
   await db.connection.update({
     where: { profileId_dataSource: { profileId, dataSource: dev.dataSource } },
-    data: { lastDataAt: now, ...(revive ? { status: "CONNECTED", lastError: null, connectedAt: now } : {}) },
+    data: { lastDataAt: now, ...(namesChanged ? { deviceNames: names } : {}), ...(revive ? { status: "CONNECTED", lastError: null, connectedAt: now } : {}) },
   });
   if (current.status === "STALLED") {
     await db.incident.updateMany({ where: { profileId, dataSource: dev.dataSource, action: "user_data_sync_stalled", resolvedAt: null }, data: { resolvedAt: now } });
@@ -114,7 +121,8 @@ export async function ingestDocument(profileId: string, doc: unknown, rawPayload
     outcomes.push(await upsertEvent(profileId, ev, rawPayloadId));
     sources.add(ev.source);
   }
-  for (const s of sources) await touchConnection(profileId, s);
+  const names = deviceNamesOf(doc);
+  for (const s of sources) await touchConnection(profileId, s, names);
   return { ok: true, outcomes };
 }
 

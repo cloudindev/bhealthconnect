@@ -1,4 +1,4 @@
-import { BiowDevice } from "@/components/visuals/biow-device";
+import { BiowIcon } from "@/components/visuals/biow-icon";
 import { listBiow } from "@/lib/biow/devices";
 import { AddBiowButton, BiowCard } from "./biow-card";
 
@@ -38,7 +38,7 @@ export async function BiowSection({ profileId, openNew }: { profileId: string; o
         </div>
       ) : (
         <div className="glass flex flex-col items-center gap-6 rounded-3xl p-8 text-center sm:flex-row sm:text-left">
-          <BiowDevice className="w-24 shrink-0" />
+          <BiowIcon className="size-24" stroke={4.5} />
           <div className="flex-1 space-y-2">
             <p className="font-medium">¿Tienes un biow?</p>
             <p className="text-sm text-muted-foreground">Vincúlalo con su número de serie para tenerlo todo en un sitio.</p>

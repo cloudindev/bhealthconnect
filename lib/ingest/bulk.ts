@@ -2,7 +2,7 @@ import "server-only";
 import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { documentDatetime } from "@/lib/rook/signature";
-import { canonicalSource, findField, normalizeDocument, parseRookDatetime, shouldOverwrite, type NormalizedEvent, type NormalizedSummary } from "@/lib/rook/normalize";
+import { canonicalSource, deviceNamesOf, findField, normalizeDocument, parseRookDatetime, shouldOverwrite, type NormalizedEvent, type NormalizedSummary } from "@/lib/rook/normalize";
 import { touchConnection, upsertEvent, upsertSummary } from "./process";
 
 type Json = Record<string, unknown>;
@@ -21,6 +21,7 @@ function sourceOf(doc: Json): string | null {
 export async function ingestBulk(profileId: string, docs: Json[], kind: "mock" | "pull" = "mock"): Promise<BulkStats> {
   const stats: BulkStats = { created: 0, updated: 0, skipped: 0, errors: 0 };
   const sources = new Set<string>();
+  const names = new Map<string, Set<string>>();
   for (let i = 0; i < docs.length; i += 200) {
     const chunk = docs.slice(i, i + 200);
     const raws = await db.rawPayload.createManyAndReturn({
@@ -38,13 +39,13 @@ export async function ingestBulk(profileId: string, docs: Json[], kind: "mock" |
       })),
       select: { id: true },
     });
-    await applyDocs(profileId, chunk.map((doc, j) => ({ doc, rawId: raws[j].id })), stats, sources);
+    await applyDocs(profileId, chunk.map((doc, j) => ({ doc, rawId: raws[j].id })), stats, sources, names);
   }
-  for (const s of sources) await touchConnection(profileId, s);
+  for (const s of sources) await touchConnection(profileId, s, [...(names.get(s) ?? [])]);
   return stats;
 }
 
-async function applyDocs(profileId: string, items: Array<{ doc: unknown; rawId: string }>, stats: BulkStats, sources: Set<string>) {
+async function applyDocs(profileId: string, items: Array<{ doc: unknown; rawId: string }>, stats: BulkStats, sources: Set<string>, names = new Map<string, Set<string>>()) {
   const summaries: Array<{ s: NormalizedSummary; rawId: string }> = [];
   const events: Array<{ e: NormalizedEvent; rawId: string }> = [];
   const errored: string[] = [];
@@ -56,6 +57,8 @@ async function applyDocs(profileId: string, items: Array<{ doc: unknown; rawId: 
       continue;
     }
     if (n.summary) summaries.push({ s: n.summary, rawId });
+    const src = n.summary?.source ?? n.events[0]?.source;
+    if (src) for (const d of deviceNamesOf(doc)) (names.get(src) ?? names.set(src, new Set()).get(src)!).add(d);
     for (const e of n.events) events.push({ e, rawId });
   }
   if (errored.length) await db.rawPayload.updateMany({ where: { id: { in: errored } }, data: { error: "normalize_failed" } });

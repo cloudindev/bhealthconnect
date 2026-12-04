@@ -149,6 +149,8 @@ model Connection {
   lastDataAt  DateTime?
   lastError   String?
   isPrimary   Boolean          @default(false)
+  /// Nombres de los aparatos que envían datos por esta conexión (p. ej. "iPhone de Ana"), los más recientes primero
+  deviceNames String[]         @default([])
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @default(now()) @updatedAt
 

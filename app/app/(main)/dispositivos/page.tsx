@@ -46,6 +46,7 @@ export default async function DevicesPage({ searchParams }: { searchParams: Prom
                   connectedAt: c.connectedAt?.toISOString() ?? null,
                   lastError: c.lastError,
                   kind: deviceBySource(c.dataSource)?.kind ?? "watch",
+                  deviceNames: c.deviceNames,
                 }}
                 reconnect={APP_SOURCES.includes(c.dataSource) ? null : <ReconnectButton source={c.dataSource} />}
               />
