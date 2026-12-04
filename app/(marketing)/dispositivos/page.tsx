@@ -33,7 +33,7 @@ export default async function DevicesPage() {
           <Reveal key={d.id} delay={(i % 3) * 0.06} className="flex flex-col rounded-3xl border bg-card p-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <DeviceGlyph kind={d.kind} className="size-10" />
+                <DeviceGlyph kind={d.kind} source={d.dataSource} className="size-10" />
                 <h2 className="text-lg font-medium">{d.name}</h2>
               </div>
               {d.flag && <Badge variant="outline">Próximamente</Badge>}

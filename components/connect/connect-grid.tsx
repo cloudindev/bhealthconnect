@@ -34,7 +34,7 @@ function CardButton({ device, status }: { device: GridDevice; status?: string })
         connected && "border-brand/40 bg-brand/5",
       )}
     >
-      <DeviceGlyph kind={device.kind} className="size-11 shrink-0" />
+      <DeviceGlyph kind={device.kind} source={device.dataSource} className="size-11 shrink-0" />
       <span className="min-w-0 flex-1">
         <span className="block font-medium">{device.name}</span>
         <span className={cn("flex items-center gap-1.5 text-xs", status ? STATUS[status]?.tone : "text-muted-foreground")}>

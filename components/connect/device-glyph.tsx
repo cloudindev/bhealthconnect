@@ -1,9 +1,12 @@
 import { BandIcon, PhoneIcon, RingIcon, WatchIcon } from "@/components/visuals/device-icons";
-import type { DeviceInfo } from "@/lib/devices";
+import { BrandIcon, brandIdOf } from "@/components/marketing/brand-logos";
+import { deviceBySource, type DeviceInfo } from "@/lib/devices";
 import { cn } from "@/lib/utils";
 
-/** Glifo lineal genérico por tipo de dispositivo (sin logos de marca). */
-export function DeviceGlyph({ kind, className }: { kind: DeviceInfo["kind"]; className?: string }) {
+/** Icono de la app de la marca si la conocemos; si no, glifo lineal genérico por tipo de dispositivo. */
+export function DeviceGlyph({ kind, source, className }: { kind: DeviceInfo["kind"]; source?: string; className?: string }) {
+  const brand = brandIdOf(source ? deviceBySource(source)?.id : undefined);
+  if (brand) return <BrandIcon id={brand} className={cn("shadow-[0_0_0_1px_rgba(255,255,255,0.08)]", className)} />;
   return (
     <span className={cn("inline-grid place-items-center rounded-xl border bg-surface-2 text-foreground", className)} aria-hidden>
       <svg viewBox="0 0 48 48" className="size-[60%]">

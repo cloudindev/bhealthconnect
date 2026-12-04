@@ -18,7 +18,9 @@ export type BrandId =
   | "withings"
   | "google-health"
   | "apple-health"
-  | "health-connect";
+  | "health-connect"
+  | "whoop"
+  | "dexcom";
 
 export type BrandInfo = { id: BrandId; name: string };
 
@@ -162,6 +164,31 @@ function HealthConnect() {
   );
 }
 
+function Whoop() {
+  return (
+    <>
+      <rect width="48" height="48" fill="#0b0b0b" />
+      <path d="M9 17.5h4.2l3.4 13 3.6-13h3.6l3.6 13 3.4-13H39l-5.7 18h-4l-3.5-12.2-3.5 12.2h-4Z" fill="#fff" />
+    </>
+  );
+}
+
+function Dexcom() {
+  return (
+    <>
+      <rect width="48" height="48" fill="#58a618" />
+      <circle cx="24" cy="24" r="11" fill="none" stroke="#fff" strokeWidth="3.4" />
+      <circle cx="24" cy="24" r="3.6" fill="#fff" />
+    </>
+  );
+}
+
+/** Marcas con icono propio; `null` si no hay (se usa el glifo genérico). */
+export function brandIdOf(deviceId: string | undefined): BrandId | null {
+  const ids: BrandId[] = ["fitbit", "garmin", "oura", "polar", "withings", "google-health", "apple-health", "health-connect", "whoop", "dexcom"];
+  return deviceId && (ids as string[]).includes(deviceId) ? (deviceId as BrandId) : null;
+}
+
 export function BrandIcon({ id, className, title }: { id: BrandId; className?: string; title?: string }) {
   const uid = useId().replace(/:/g, "");
   const body = {
@@ -173,6 +200,8 @@ export function BrandIcon({ id, className, title }: { id: BrandId; className?: s
     "google-health": <GoogleHealth id={uid} />,
     "apple-health": <AppleHealth id={uid} />,
     "health-connect": <HealthConnect />,
+    whoop: <Whoop />,
+    dexcom: <Dexcom />,
   }[id];
   return (
     <svg

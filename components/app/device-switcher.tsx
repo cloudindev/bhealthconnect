@@ -69,7 +69,7 @@ export function DeviceSwitcher({ devices, selected, onPick }: { devices: Switche
           item(
             d.source,
             d.source,
-            <DeviceGlyph kind={d.kind} className="size-5 shrink-0 rounded-md" />,
+            <DeviceGlyph kind={d.kind} source={d.source} className="size-5 shrink-0 rounded-md" />,
             <span
               className={cn("size-1.5 shrink-0 rounded-full", d.status === "CONNECTED" ? "bg-brand" : d.status === "DISCONNECTED" ? "bg-muted-foreground/50" : "bg-warn")}
               title={d.status === "CONNECTED" ? "Conectado" : d.status === "DISCONNECTED" ? "Desconectado" : "Revisar conexión"}

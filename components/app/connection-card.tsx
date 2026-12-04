@@ -61,7 +61,7 @@ export function ConnectionCard({ c, reconnect }: { c: ConnectionView; reconnect:
   return (
     <div className={cn("rounded-2xl border bg-card p-5", c.isPrimary && "border-brand/40")}>
       <div className="flex items-start gap-4">
-        <DeviceGlyph kind={c.kind} className="size-12 shrink-0" />
+        <DeviceGlyph kind={c.kind} source={c.dataSource} className="size-12 shrink-0" />
         <div className="min-w-0 flex-1">
           {renaming ? (
             <form
