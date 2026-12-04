@@ -1,0 +1,41 @@
+{
+ "version": 2,
+ "data_structure": "oxygenation_event",
+ "client_uuid": "{{client_uuid}}",
+ "user_id": "{{user_id}}",
+ "document_version": 1,
+ "auto_detected": false,
+ "body_health": {
+  "events": {
+   "oxygenation_event": [
+    {
+     "metadata": {
+      "datetime_string": "2026-04-10T17:28:48.314000-04:00",
+      "user_id_string": "{{user_id}}",
+      "sources_of_data_array": [
+       "Apple Health"
+      ],
+      "was_the_user_under_physical_activity_bool": false
+     },
+     "oxygenation": {
+      "saturation_avg_percentage_int": 98,
+      "saturation_granular_data_array": [
+       {
+        "saturation_percentage_int": 98,
+        "datetime_string": "2026-04-10T17:28:48.314000-04:00",
+        "interval_duration_seconds_float": null
+       }
+      ],
+      "vo2max_mL_per_min_per_kg_int": 21,
+      "vo2_granular_data_array": []
+     },
+     "non_structured_data_array": [
+      {
+       "source_of_data_string": "Apple Health"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

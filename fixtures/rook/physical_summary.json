@@ -1,0 +1,696 @@
+{
+ "version": 2,
+ "data_structure": "physical_summary",
+ "client_uuid": "{{client_uuid}}",
+ "user_id": "{{user_id}}",
+ "document_version": 1,
+ "physical_health": {
+  "summary": {
+   "physical_summary": {
+    "distance": {
+     "steps_int": 11180,
+     "steps_granular_data_array": [
+      {
+       "steps_int": 8,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:01:00-07:00"
+      },
+      {
+       "steps_int": 6,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:02:00-07:00"
+      },
+      {
+       "steps_int": 32,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:03:00-07:00"
+      },
+      {
+       "steps_int": 28,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:04:00-07:00"
+      },
+      {
+       "steps_int": 19,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:05:00-07:00"
+      },
+      {
+       "steps_int": 16,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:06:00-07:00"
+      },
+      {
+       "steps_int": 21,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:07:00-07:00"
+      },
+      {
+       "steps_int": 18,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:08:00-07:00"
+      },
+      {
+       "steps_int": 18,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:09:00-07:00"
+      },
+      {
+       "steps_int": 4,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:10:00-07:00"
+      },
+      {
+       "steps_int": 4,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:11:00-07:00"
+      },
+      {
+       "steps_int": 23,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:12:00-07:00"
+      },
+      {
+       "steps_int": 272,
+       "interval_duration_seconds_float": 524.0,
+       "datetime_string": "2026-04-22 06:12:26.845000-07:00"
+      },
+      {
+       "steps_int": 13,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:13:00-07:00"
+      },
+      {
+       "steps_int": 10,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:14:00-07:00"
+      },
+      {
+       "steps_int": 1,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:15:00-07:00"
+      },
+      {
+       "steps_int": 13,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:16:00-07:00"
+      },
+      {
+       "steps_int": 11,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:17:00-07:00"
+      },
+      {
+       "steps_int": 6,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:18:00-07:00"
+      },
+      {
+       "steps_int": 10,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:19:00-07:00"
+      },
+      {
+       "steps_int": 13,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:20:00-07:00"
+      },
+      {
+       "steps_int": 25,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:21:00-07:00"
+      },
+      {
+       "steps_int": 12,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:22:00-07:00"
+      },
+      {
+       "steps_int": 23,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:23:00-07:00"
+      }
+     ],
+     "active_steps_int": 9350,
+     "active_steps_granular_data_array": [
+      {
+       "active_steps_int": 8,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:01:00-07:00"
+      },
+      {
+       "active_steps_int": 6,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:02:00-07:00"
+      },
+      {
+       "active_steps_int": 32,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:03:00-07:00"
+      },
+      {
+       "active_steps_int": 28,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:04:00-07:00"
+      },
+      {
+       "active_steps_int": 19,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:05:00-07:00"
+      },
+      {
+       "active_steps_int": 16,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:06:00-07:00"
+      },
+      {
+       "active_steps_int": 21,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:07:00-07:00"
+      },
+      {
+       "active_steps_int": 18,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:08:00-07:00"
+      },
+      {
+       "active_steps_int": 18,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:09:00-07:00"
+      },
+      {
+       "active_steps_int": 4,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:10:00-07:00"
+      },
+      {
+       "active_steps_int": 4,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:11:00-07:00"
+      },
+      {
+       "active_steps_int": 23,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:12:00-07:00"
+      },
+      {
+       "active_steps_int": 272,
+       "interval_duration_seconds_float": 524.0,
+       "datetime_string": "2026-04-22 06:12:26.845000-07:00"
+      },
+      {
+       "active_steps_int": 13,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:13:00-07:00"
+      },
+      {
+       "active_steps_int": 10,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:14:00-07:00"
+      },
+      {
+       "active_steps_int": 1,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:15:00-07:00"
+      },
+      {
+       "active_steps_int": 13,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:16:00-07:00"
+      },
+      {
+       "active_steps_int": 11,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:17:00-07:00"
+      },
+      {
+       "active_steps_int": 6,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:18:00-07:00"
+      },
+      {
+       "active_steps_int": 10,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:19:00-07:00"
+      },
+      {
+       "active_steps_int": 13,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:20:00-07:00"
+      },
+      {
+       "active_steps_int": 25,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:21:00-07:00"
+      },
+      {
+       "active_steps_int": 12,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:22:00-07:00"
+      },
+      {
+       "active_steps_int": 23,
+       "interval_duration_seconds_float": 60.0,
+       "datetime_string": "2026-04-22 06:23:00-07:00"
+      }
+     ],
+     "walked_distance_meters_float": 22347.0,
+     "traveled_distance_meters_float": 4682.0,
+     "traveled_distance_granular_data_array": [
+      {
+       "traveled_distance_meters_float": 1713.0,
+       "interval_duration_seconds_float": 66099.0,
+       "datetime_string": "2026-04-22 00:00:00-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 198.0,
+       "interval_duration_seconds_float": 524.0,
+       "datetime_string": "2026-04-22 06:12:26.845000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 111.0,
+       "interval_duration_seconds_float": 400.0,
+       "datetime_string": "2026-04-22 06:24:10.081000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 17.0,
+       "interval_duration_seconds_float": 28.0,
+       "datetime_string": "2026-04-22 06:35:40.617000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 17.0,
+       "interval_duration_seconds_float": 30.0,
+       "datetime_string": "2026-04-22 06:36:16.291000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 17.0,
+       "interval_duration_seconds_float": 30.0,
+       "datetime_string": "2026-04-22 06:36:54.513000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 15.0,
+       "interval_duration_seconds_float": 30.0,
+       "datetime_string": "2026-04-22 06:37:25.090000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 9.0,
+       "interval_duration_seconds_float": 15.0,
+       "datetime_string": "2026-04-22 06:38:05.860000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 6.0,
+       "interval_duration_seconds_float": 2.0,
+       "datetime_string": "2026-04-22 06:44:05.125000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 16.0,
+       "interval_duration_seconds_float": 30.0,
+       "datetime_string": "2026-04-22 06:44:45.895000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 5.0,
+       "interval_duration_seconds_float": 2.0,
+       "datetime_string": "2026-04-22 06:45:29.213000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 176.0,
+       "interval_duration_seconds_float": 466.0,
+       "datetime_string": "2026-04-22 06:46:22.725000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 78.0,
+       "interval_duration_seconds_float": 356.0,
+       "datetime_string": "2026-04-22 06:57:37.963000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 64.0,
+       "interval_duration_seconds_float": 127.0,
+       "datetime_string": "2026-04-22 07:01:11.907000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 67.0,
+       "interval_duration_seconds_float": 124.0,
+       "datetime_string": "2026-04-22 07:13:05.438000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 50.0,
+       "interval_duration_seconds_float": 38.0,
+       "datetime_string": "2026-04-22 07:13:11.931000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 216.0,
+       "interval_duration_seconds_float": 598.0,
+       "datetime_string": "2026-04-22 07:27:24.095000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 259.0,
+       "interval_duration_seconds_float": 295.0,
+       "datetime_string": "2026-04-22 07:27:26.673000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 219.0,
+       "interval_duration_seconds_float": 598.0,
+       "datetime_string": "2026-04-22 07:37:22.828000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 3.0,
+       "interval_duration_seconds_float": 5.0,
+       "datetime_string": "2026-04-22 07:47:21.599000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 8.0,
+       "interval_duration_seconds_float": 25.0,
+       "datetime_string": "2026-04-22 07:48:30.394000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 5.0,
+       "interval_duration_seconds_float": 20.0,
+       "datetime_string": "2026-04-22 07:49:57.027000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 47.0,
+       "interval_duration_seconds_float": 61.0,
+       "datetime_string": "2026-04-22 07:51:44.041000-07:00"
+      },
+      {
+       "traveled_distance_meters_float": 260.0,
+       "interval_duration_seconds_float": 407.0,
+       "datetime_string": "2026-04-22 07:51:48.254000-07:00"
+      }
+     ],
+     "floors_climbed_float": 8.0,
+     "floors_climbed_granular_data_array": [
+      {
+       "floors_climbed_float": 8.0,
+       "interval_duration_seconds_float": 69811.0,
+       "datetime_string": "2026-04-22 00:00:00-07:00"
+      },
+      {
+       "floors_climbed_float": 2.0,
+       "interval_duration_seconds_float": 25.0,
+       "datetime_string": "2026-04-22 18:24:23.273000-07:00"
+      }
+     ],
+     "elevation_avg_altitude_meters_float": null,
+     "elevation_minimum_altitude_meters_float": null,
+     "elevation_maximum_altitude_meters_float": null,
+     "elevation_loss_actual_altitude_meters_float": null,
+     "elevation_gain_actual_altitude_meters_float": null,
+     "elevation_planned_gain_meters_float": null,
+     "elevation_granular_data_array": [],
+     "swimming_num_strokes_float": null,
+     "swimming_num_laps_int": null,
+     "swimming_pool_length_meters_float": null,
+     "swimming_total_distance_meters_float": null,
+     "swimming_distance_granular_data_array": []
+    },
+    "oxygenation": {
+     "saturation_avg_percentage_int": 96,
+     "saturation_granular_data_array": [],
+     "vo2max_mL_per_min_per_kg_int": 37,
+     "vo2_granular_data_array": []
+    },
+    "activity": {
+     "active_seconds_int": 27120,
+     "rest_seconds_int": 24780,
+     "low_intensity_seconds_int": 16260,
+     "moderate_intensity_seconds_int": 7980,
+     "vigorous_intensity_seconds_int": 3360,
+     "inactivity_seconds_int": 31740,
+     "activity_level_granular_data_array": [],
+     "continuous_inactive_periods_int": 0
+    },
+    "calories": {
+     "calories_net_intake_kcal_float": null,
+     "calories_expenditure_kcal_float": 3518.0,
+     "calories_net_active_kcal_float": 1298.0,
+     "calories_basal_metabolic_rate_kcal_float": 2127.0
+    },
+    "heart_rate": {
+     "hr_maximum_bpm_int": 188,
+     "hr_minimum_bpm_int": 53,
+     "hr_avg_bpm_int": 83,
+     "hr_resting_bpm_int": 130,
+     "hr_granular_data_array": [
+      {
+       "hr_bpm_int": 74,
+       "datetime_string": "2026-04-22T06:52:15.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 74,
+       "datetime_string": "2026-04-22T06:52:30.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 74,
+       "datetime_string": "2026-04-22T06:52:45.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 74,
+       "datetime_string": "2026-04-22T06:53:00.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 75,
+       "datetime_string": "2026-04-22T06:53:15.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 75,
+       "datetime_string": "2026-04-22T06:53:30.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 75,
+       "datetime_string": "2026-04-22T06:53:45.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 75,
+       "datetime_string": "2026-04-22T06:54:00.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 77,
+       "datetime_string": "2026-04-22T06:54:15.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 77,
+       "datetime_string": "2026-04-22T06:54:30.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 77,
+       "datetime_string": "2026-04-22T06:54:45.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 77,
+       "datetime_string": "2026-04-22T06:55:00.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 78,
+       "datetime_string": "2026-04-22T06:55:15.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 78,
+       "datetime_string": "2026-04-22T06:55:30.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 78,
+       "datetime_string": "2026-04-22T06:55:45.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 78,
+       "datetime_string": "2026-04-22T06:56:00.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 77,
+       "datetime_string": "2026-04-22T07:01:15.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 77,
+       "datetime_string": "2026-04-22T07:01:30.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 77,
+       "datetime_string": "2026-04-22T07:01:45.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 77,
+       "datetime_string": "2026-04-22T07:02:00.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 83,
+       "datetime_string": "2026-04-22T07:02:15.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 83,
+       "datetime_string": "2026-04-22T07:02:30.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 83,
+       "datetime_string": "2026-04-22T07:02:45.000000-07:00"
+      },
+      {
+       "hr_bpm_int": 83,
+       "datetime_string": "2026-04-22T07:03:00.000000-07:00"
+      }
+     ],
+     "hrv_avg_rmssd_float": null,
+     "hrv_avg_sdnn_float": 33.37906982096295,
+     "hrv_sdnn_granular_data_array": [
+      {
+       "hrv_sdnn_float": 33.647007138202234,
+       "datetime_string": "2026-04-22 07:10:00.428000-07:00"
+      },
+      {
+       "hrv_sdnn_float": 52.10877376185571,
+       "datetime_string": "2026-04-22 10:35:06.114000-07:00"
+      },
+      {
+       "hrv_sdnn_float": 27.107281977351995,
+       "datetime_string": "2026-04-22 12:14:22.963000-07:00"
+      },
+      {
+       "hrv_sdnn_float": 31.478012804954542,
+       "datetime_string": "2026-04-22 15:02:31.611000-07:00"
+      },
+      {
+       "hrv_sdnn_float": 39.38144164466861,
+       "datetime_string": "2026-04-22 16:02:03.994000-07:00"
+      },
+      {
+       "hrv_sdnn_float": 42.26410620145373,
+       "datetime_string": "2026-04-22 20:17:23.262000-07:00"
+      },
+      {
+       "hrv_sdnn_float": 24.128019789273115,
+       "datetime_string": "2026-04-22 21:42:46.285000-07:00"
+      },
+      {
+       "hrv_sdnn_float": 16.91791524994367,
+       "datetime_string": "2026-04-22 23:44:53.747000-07:00"
+      }
+     ],
+     "hrv_rmssd_granular_data_array": []
+    },
+    "stress": {
+     "stress_at_rest_duration_seconds_int": 720,
+     "stress_duration_seconds_int": 840,
+     "low_stress_duration_seconds_int": 540,
+     "medium_stress_duration_seconds_int": 120,
+     "high_stress_duration_seconds_int": 180,
+     "stress_granular_data_array": [
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:00:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:03:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:06:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:09:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:12:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:15:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:18:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:21:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:24:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:27:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:30:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:33:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:36:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:39:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:42:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:45:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:48:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:51:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:54:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T00:57:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T01:00:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T01:03:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T01:06:00.000000-07:00"
+      },
+      {
+       "stress_score_int": -1,
+       "datetime_string": "2026-04-22T01:09:00.000000-07:00"
+      }
+     ],
+     "stress_avg_level_int": 33,
+     "stress_maximum_level_int": 81
+    },
+    "metadata": {
+     "datetime_string": "2026-04-22T04:00:00.000000-07:00",
+     "user_id_string": "{{user_id}}",
+     "sources_of_data_array": [
+      "Oura",
+      "Garmin",
+      "Apple Health"
+     ]
+    },
+    "non_structured_data_array": [
+     {
+      "data": [],
+      "next_token": null,
+      "source_of_data_string": "Oura"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "version": 2,
+ "data_structure": "body_summary",
+ "client_uuid": "{{client_uuid}}",
+ "user_id": "{{user_id}}",
+ "document_version": 1,
+ "body_health": {
+  "summary": {
+   "body_summary": {
+    "body_metrics": {
+     "waist_circumference_cm_int": null,
+     "hip_circumference_cm_int": null,
+     "chest_circumference_cm_int": null,
+     "bone_composition_percentage_int": null,
+     "muscle_composition_percentage_int": null,
+     "water_composition_percentage_int": null,
+     "weight_kg_float": 84.81996,
+     "height_cm_int": 172,
+     "bmi_float": 28.432
+    },
+    "blood_glucose": {
+     "blood_glucose_avg_mg_per_dL_int": null,
+     "blood_glucose_granular_data_array": []
+    },
+    "blood_pressure": {
+     "blood_pressure_avg_object": {},
+     "blood_pressure_granular_data_array": []
+    },
+    "hydration": {
+     "water_total_consumption_mL_int": null,
+     "hydration_amount_granular_data_array": [],
+     "hydration_level_granular_data_array": []
+    },
+    "heart_rate": {
+     "hr_maximum_bpm_int": 107,
+     "hr_minimum_bpm_int": 51,
+     "hr_avg_bpm_int": 68,
+     "hr_resting_bpm_int": 58,
+     "hr_granular_data_array": [
+      {
+       "hr_bpm_int": 84,
+       "datetime_string": "2026-04-19 08:36:00-07:00"
+      },
+      {
+       "hr_bpm_int": 97,
+       "datetime_string": "2026-04-19 08:38:00-07:00"
+      },
+      {
+       "hr_bpm_int": 95,
+       "datetime_string": "2026-04-19 08:40:00-07:00"
+      },
+      {
+       "hr_bpm_int": 81,
+       "datetime_string": "2026-04-19 08:42:00-07:00"
+      },
+      {
+       "hr_bpm_int": 62,
+       "datetime_string": "2026-04-19 08:44:00-07:00"
+      },
+      {
+       "hr_bpm_int": 56,
+       "datetime_string": "2026-04-19 08:46:00-07:00"
+      },
+      {
+       "hr_bpm_int": 63,
+       "datetime_string": "2026-04-19 08:48:00-07:00"
+      },
+      {
+       "hr_bpm_int": 67,
+       "datetime_string": "2026-04-19 08:50:00-07:00"
+      },
+      {
+       "hr_bpm_int": 62,
+       "datetime_string": "2026-04-19 08:52:00-07:00"
+      },
+      {
+       "hr_bpm_int": 61,
+       "datetime_string": "2026-04-19 08:54:00-07:00"
+      },
+      {
+       "hr_bpm_int": 71,
+       "datetime_string": "2026-04-19 08:56:00-07:00"
+      },
+      {
+       "hr_bpm_int": 72,
+       "datetime_string": "2026-04-19 08:58:00-07:00"
+      },
+      {
+       "hr_bpm_int": 71,
+       "datetime_string": "2026-04-19 09:00:00-07:00"
+      },
+      {
+       "hr_bpm_int": 60,
+       "datetime_string": "2026-04-19 09:02:00-07:00"
+      },
+      {
+       "hr_bpm_int": 58,
+       "datetime_string": "2026-04-19 09:04:00-07:00"
+      },
+      {
+       "hr_bpm_int": 59,
+       "datetime_string": "2026-04-19 09:06:00-07:00"
+      },
+      {
+       "hr_bpm_int": 60,
+       "datetime_string": "2026-04-19 09:08:00-07:00"
+      },
+      {
+       "hr_bpm_int": 59,
+       "datetime_string": "2026-04-19 09:10:00-07:00"
+      },
+      {
+       "hr_bpm_int": 60,
+       "datetime_string": "2026-04-19 09:12:00-07:00"
+      },
+      {
+       "hr_bpm_int": 58,
+       "datetime_string": "2026-04-19 09:14:00-07:00"
+      },
+      {
+       "hr_bpm_int": 62,
+       "datetime_string": "2026-04-19 09:16:00-07:00"
+      },
+      {
+       "hr_bpm_int": 60,
+       "datetime_string": "2026-04-19 09:18:00-07:00"
+      },
+      {
+       "hr_bpm_int": 63,
+       "datetime_string": "2026-04-19 09:20:00-07:00"
+      },
+      {
+       "hr_bpm_int": 61,
+       "datetime_string": "2026-04-19 09:22:00-07:00"
+      }
+     ],
+     "hrv_avg_rmssd_float": null,
+     "hrv_avg_sdnn_float": null,
+     "hrv_sdnn_granular_data_array": [],
+     "hrv_rmssd_granular_data_array": []
+    },
+    "mood": {
+     "mood_minimum_scale_int": null,
+     "mood_avg_scale_int": null,
+     "mood_maximum_scale_int": null,
+     "mood_granular_data_array": [],
+     "mood_delta_scale_int": null
+    },
+    "nutrition": {
+     "food_intake_float": null,
+     "calories_intake_kcal_float": 2984.0,
+     "protein_intake_g_float": 107.0,
+     "sugar_intake_g_float": 108.0,
+     "fat_intake_g_float": 108.0,
+     "trans_fat_intake_g_float": null,
+     "carbohydrates_intake_g_float": 321.0,
+     "fiber_intake_g_float": 20.0,
+     "alcohol_intake_g_float": null,
+     "sodium_intake_mg_float": 4989.0,
+     "cholesterol_intake_mg_float": 442.0
+    },
+    "oxygenation": {
+     "saturation_avg_percentage_int": null,
+     "saturation_granular_data_array": [],
+     "vo2max_mL_per_min_per_kg_int": null,
+     "vo2_granular_data_array": []
+    },
+    "temperature": {
+     "temperature_avg_object": {},
+     "temperature_maximum_object": {},
+     "temperature_minimum_object": {},
+     "temperature_granular_data_array": [],
+     "temperature_delta_object": {}
+    },
+    "menstruation": {
+     "last_updated_datetime_string": null,
+     "period_start_date_string": null,
+     "cycle_day_int": null,
+     "predicted_cycle_length_days_int": null,
+     "cycle_length_days_int": null,
+     "current_phase_string": null,
+     "length_of_current_phase_days_int": null,
+     "days_until_next_phase_int": null,
+     "is_a_predicted_cycle_bool": null,
+     "menstruation_flow_granular_data_array": []
+    },
+    "metadata": {
+     "datetime_string": "2026-04-19T19:07:01.000000Z",
+     "user_id_string": "{{user_id}}",
+     "sources_of_data_array": [
+      "Garmin",
+      "Apple Health"
+     ]
+    },
+    "non_structured_data_array": [
+     {
+      "currentPhase": 1,
+      "currentPhaseType": "MENSTRUAL",
+      "cycleLength": 28,
+      "dayInCycle": 1,
+      "daysUntilNextPhase": 5,
+      "fertileWindowStart": 11,
+      "hasSpecifiedCycleLength": false,
+      "hasSpecifiedPeriodLength": false,
+      "isPredictedCycle": false,
+      "lastUpdatedTimeInSeconds": 1776625621,
+      "lengthOfCurrentPhase": 5,
+      "lengthOfFertileWindow": 7,
+      "periodLength": 5,
+      "periodStartDate": "2026-04-19",
+      "predictedCycleLength": 28,
+      "pregnancySnapshot": {},
+      "source_of_data_string": "Garmin",
+      "summaryId": "x612acbe-19da72398101",
+      "userId": "cdd42f94-d659-452b-94ce-8f7a87a15a37"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,448 @@
+{
+ "version": 2,
+ "data_structure": "sleep_summary",
+ "client_uuid": "{{client_uuid}}",
+ "user_id": "{{user_id}}",
+ "document_version": 1,
+ "sleep_health": {
+  "summary": {
+   "sleep_summary": {
+    "duration": {
+     "sleep_start_datetime_string": "2026-05-06T21:32:29.000000+10:00",
+     "sleep_end_datetime_string": "2026-05-07T06:17:11.000000+10:00",
+     "sleep_date_string": "2026-05-07T00:00:00.000000Z",
+     "sleep_duration_seconds_int": 27930,
+     "time_in_bed_seconds_int": 31482,
+     "light_sleep_duration_seconds_int": 17730,
+     "rem_sleep_duration_seconds_int": 7230,
+     "deep_sleep_duration_seconds_int": 2970,
+     "time_to_fall_asleep_seconds_int": 1140,
+     "time_awake_during_sleep_seconds_int": 3552
+    },
+    "scores": {
+     "sleep_quality_rating_1_5_score_int": 5,
+     "sleep_efficiency_1_100_score_int": 89,
+     "sleep_goal_seconds_int": null,
+     "sleep_continuity_1_5_score_int": null,
+     "sleep_continuity_1_5_rating_int": null
+    },
+    "heart_rate": {
+     "hr_maximum_bpm_int": 70,
+     "hr_minimum_bpm_int": 55,
+     "hr_avg_bpm_int": 60,
+     "hr_resting_bpm_int": 60,
+     "hr_basal_bpm_int": null,
+     "hr_granular_data_array": [
+      {
+       "hr_bpm_int": 65,
+       "datetime_string": "2026-05-06T21:37:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 64,
+       "datetime_string": "2026-05-06T21:42:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 64,
+       "datetime_string": "2026-05-06T21:47:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 63,
+       "datetime_string": "2026-05-06T21:52:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 63,
+       "datetime_string": "2026-05-06T21:57:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 64,
+       "datetime_string": "2026-05-06T22:02:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 67,
+       "datetime_string": "2026-05-06T22:07:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 63,
+       "datetime_string": "2026-05-06T22:12:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 62,
+       "datetime_string": "2026-05-06T22:17:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 65,
+       "datetime_string": "2026-05-06T22:22:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 63,
+       "datetime_string": "2026-05-06T22:27:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 64,
+       "datetime_string": "2026-05-06T22:32:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 63,
+       "datetime_string": "2026-05-06T22:37:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 67,
+       "datetime_string": "2026-05-06T22:42:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 69,
+       "datetime_string": "2026-05-06T22:47:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 70,
+       "datetime_string": "2026-05-06T22:52:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 70,
+       "datetime_string": "2026-05-06T22:57:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 64,
+       "datetime_string": "2026-05-06T23:02:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 65,
+       "datetime_string": "2026-05-06T23:07:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 64,
+       "datetime_string": "2026-05-06T23:12:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 63,
+       "datetime_string": "2026-05-06T23:17:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 62,
+       "datetime_string": "2026-05-06T23:22:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 61,
+       "datetime_string": "2026-05-06T23:27:29.000000+10:00"
+      },
+      {
+       "hr_bpm_int": 62,
+       "datetime_string": "2026-05-06T23:32:29.000000+10:00"
+      }
+     ],
+     "hrv_avg_rmssd_float": 66.0,
+     "hrv_avg_sdnn_float": 60.0,
+     "hrv_sdnn_granular_data_array": [
+      {
+       "hrv_sdnn_float": 41.98054025488803,
+       "datetime_string": "2026-05-06 21:55:49.989000+10:00"
+      },
+      {
+       "hrv_sdnn_float": 72.91548036267938,
+       "datetime_string": "2026-05-06 23:55:46.489000+10:00"
+      },
+      {
+       "hrv_sdnn_float": 49.45602104063186,
+       "datetime_string": "2026-05-07 01:55:48.483000+10:00"
+      },
+      {
+       "hrv_sdnn_float": 88.95877291614462,
+       "datetime_string": "2026-05-07 03:55:49.233000+10:00"
+      },
+      {
+       "hrv_sdnn_float": 46.8419472808577,
+       "datetime_string": "2026-05-07 05:55:47.983000+10:00"
+      }
+     ],
+     "hrv_rmssd_granular_data_array": []
+    },
+    "temperature": {
+     "temperature_minimum_object": {},
+     "temperature_avg_object": {},
+     "temperature_maximum_object": {},
+     "temperature_granular_data_array": [],
+     "temperature_delta_object": {}
+    },
+    "breathing": {
+     "breaths_minimum_per_min_int": 16,
+     "breaths_avg_per_min_int": 17,
+     "breaths_maximum_per_min_int": 19,
+     "breathing_granular_data_array": [
+      {
+       "breaths_per_min_int": 19,
+       "datetime_string": "2026-05-06 21:36:24.818000+10:00"
+      },
+      {
+       "breaths_per_min_int": 19,
+       "datetime_string": "2026-05-06 21:48:26.769000+10:00"
+      },
+      {
+       "breaths_per_min_int": 19,
+       "datetime_string": "2026-05-06 21:56:58.167000+10:00"
+      },
+      {
+       "breaths_per_min_int": 20,
+       "datetime_string": "2026-05-06 22:01:28.911000+10:00"
+      },
+      {
+       "breaths_per_min_int": 20,
+       "datetime_string": "2026-05-06 22:16:31.392000+10:00"
+      },
+      {
+       "breaths_per_min_int": 20,
+       "datetime_string": "2026-05-06 22:30:33.714000+10:00"
+      },
+      {
+       "breaths_per_min_int": 20,
+       "datetime_string": "2026-05-06 22:31:33.881000+10:00"
+      },
+      {
+       "breaths_per_min_int": 19,
+       "datetime_string": "2026-05-06 22:46:06.280000+10:00"
+      },
+      {
+       "breaths_per_min_int": 21,
+       "datetime_string": "2026-05-06 22:52:07.271000+10:00"
+      },
+      {
+       "breaths_per_min_int": 17,
+       "datetime_string": "2026-05-06 23:04:39.338000+10:00"
+      },
+      {
+       "breaths_per_min_int": 20,
+       "datetime_string": "2026-05-06 23:14:10.902000+10:00"
+      },
+      {
+       "breaths_per_min_int": 20,
+       "datetime_string": "2026-05-06 23:24:42.629000+10:00"
+      },
+      {
+       "breaths_per_min_int": 20,
+       "datetime_string": "2026-05-06 23:34:44.270000+10:00"
+      },
+      {
+       "breaths_per_min_int": 20,
+       "datetime_string": "2026-05-06 23:50:16.826000+10:00"
+      },
+      {
+       "breaths_per_min_int": 19,
+       "datetime_string": "2026-05-06 23:52:17.158000+10:00"
+      },
+      {
+       "breaths_per_min_int": 19,
+       "datetime_string": "2026-05-07 00:09:19.980000+10:00"
+      },
+      {
+       "breaths_per_min_int": 19,
+       "datetime_string": "2026-05-07 00:19:51.677000+10:00"
+      },
+      {
+       "breaths_per_min_int": 18,
+       "datetime_string": "2026-05-07 00:21:51.998000+10:00"
+      },
+      {
+       "breaths_per_min_int": 20,
+       "datetime_string": "2026-05-07 00:39:54.922000+10:00"
+      },
+      {
+       "breaths_per_min_int": 21,
+       "datetime_string": "2026-05-07 00:49:56.586000+10:00"
+      },
+      {
+       "breaths_per_min_int": 21,
+       "datetime_string": "2026-05-07 00:52:57.087000+10:00"
+      },
+      {
+       "breaths_per_min_int": 19,
+       "datetime_string": "2026-05-07 01:08:29.680000+10:00"
+      },
+      {
+       "breaths_per_min_int": 20,
+       "datetime_string": "2026-05-07 01:12:30.351000+10:00"
+      },
+      {
+       "breaths_per_min_int": 20,
+       "datetime_string": "2026-05-07 01:29:03.081000+10:00"
+      }
+     ],
+     "snoring_events_count_int": null,
+     "snoring_duration_total_seconds_int": null,
+     "snoring_granular_data_array": [],
+     "saturation_avg_percentage_int": 96,
+     "saturation_minimum_percentage_int": 96,
+     "saturation_maximum_percentage_int": 98,
+     "saturation_granular_data_array": [
+      {
+       "interval_duration_seconds_float": null,
+       "saturation_percentage_int": 97,
+       "datetime_string": "2026-05-06 22:08:54.122000+10:00"
+      },
+      {
+       "interval_duration_seconds_float": null,
+       "saturation_percentage_int": 97,
+       "datetime_string": "2026-05-06 23:04:24.801000+10:00"
+      },
+      {
+       "interval_duration_seconds_float": null,
+       "saturation_percentage_int": 97,
+       "datetime_string": "2026-05-07 00:07:15.372000+10:00"
+      },
+      {
+       "interval_duration_seconds_float": null,
+       "saturation_percentage_int": 98,
+       "datetime_string": "2026-05-07 00:37:15.991000+10:00"
+      },
+      {
+       "interval_duration_seconds_float": null,
+       "saturation_percentage_int": 98,
+       "datetime_string": "2026-05-07 01:07:16.616000+10:00"
+      },
+      {
+       "interval_duration_seconds_float": null,
+       "saturation_percentage_int": 97,
+       "datetime_string": "2026-05-07 02:22:45.366000+10:00"
+      },
+      {
+       "interval_duration_seconds_float": null,
+       "saturation_percentage_int": 96,
+       "datetime_string": "2026-05-07 03:57:05.764000+10:00"
+      },
+      {
+       "interval_duration_seconds_float": null,
+       "saturation_percentage_int": 96,
+       "datetime_string": "2026-05-07 04:57:06.366000+10:00"
+      },
+      {
+       "interval_duration_seconds_float": null,
+       "saturation_percentage_int": 98,
+       "datetime_string": "2026-05-07 05:54:16.991000+10:00"
+      },
+      {
+       "interval_duration_seconds_float": null,
+       "saturation_percentage_int": 96,
+       "datetime_string": "2026-05-07 06:15:42.760000+10:00"
+      }
+     ]
+    },
+    "metadata": {
+     "datetime_string": "2026-05-07T06:17:11.000000+10:00",
+     "user_id_string": "{{user_id}}",
+     "sources_of_data_array": [
+      "Oura",
+      "Apple Health - Third Party",
+      "Whoop"
+     ]
+    },
+    "non_structured_data_array": [
+     {
+      "app_sleep_phase_5_min": "444222142222123333222111222212243332222222222222222142233332222222422211223333333222222243333333222211244",
+      "average_breath": 17.875,
+      "average_heart_rate": 60.875,
+      "average_hrv": 66,
+      "awake_time": 3552,
+      "bedtime_end": "2026-05-07T06:17:11.000+10:00",
+      "bedtime_start": "2026-05-06T21:32:29.000+10:00",
+      "day": "2026-05-07",
+      "deep_sleep_duration": 2970,
+      "efficiency": 89,
+      "heart_rate": {
+       "interval": 300.0,
+       "items": [
+        null,
+        65.0,
+        64.0,
+        64.0,
+        63.0,
+        63.0,
+        64.0,
+        67.0,
+        63.0,
+        62.0,
+        65.0,
+        63.0,
+        64.0,
+        63.0,
+        67.0,
+        69.0,
+        70.0,
+        70.0,
+        64.0,
+        65.0,
+        64.0,
+        63.0,
+        62.0,
+        61.0
+       ],
+       "timestamp": "2026-05-06T21:32:29.000+10:00"
+      },
+      "hrv": {
+       "interval": 300.0,
+       "items": [
+        null,
+        55.0,
+        51.0,
+        46.0,
+        56.0,
+        53.0,
+        55.0,
+        69.0,
+        80.0,
+        83.0,
+        86.0,
+        84.0,
+        87.0,
+        58.0,
+        43.0,
+        49.0,
+        51.0,
+        58.0,
+        71.0,
+        81.0,
+        77.0,
+        71.0,
+        78.0,
+        79.0
+       ],
+       "timestamp": "2026-05-06T21:32:29.000+10:00"
+      },
+      "id": "36d1fe46-b874-412a-8e3c-d9e868d3ee37",
+      "latency": 1140,
+      "light_sleep_duration": 17730,
+      "low_battery_alert": false,
+      "lowest_heart_rate": 55,
+      "movement_30_sec": "2111111111111132211111111221111111111111111111111111111111111111111113221111111111111111111111111111111111111111111111111113111111111111111111111111111111111111",
+      "period": 0,
+      "readiness": {
+       "contributors": {
+        "activity_balance": 86,
+        "body_temperature": 100,
+        "hrv_balance": 91,
+        "previous_day_activity": 84,
+        "previous_night": 95,
+        "recovery_index": 100,
+        "resting_heart_rate": 79,
+        "sleep_balance": 92
+       },
+       "score": 88,
+       "temperature_deviation": -0.14,
+       "temperature_trend_deviation": -0.31
+      },
+      "readiness_score_delta": 0,
+      "rem_sleep_duration": 7230,
+      "restless_periods": 88,
+      "ring_id": null,
+      "sleep_algorithm_version": "v2",
+      "sleep_analysis_reason": "foreground_sleep_analysis",
+      "sleep_phase_30_sec": "4444444444444444444444444444444222222422211122222222222222111111122222444422222222222222222222222222222222222222222211111111442222222222222223333333333333333333",
+      "sleep_phase_5_min": "444422142222122333222111222212443333221222222222222214234334222222242221223333333222422224333333222211242",
+      "sleep_score_delta": 0,
+      "source_of_data_string": "Oura",
+      "time_in_bed": 31482,
+      "total_sleep_duration": 27930,
+      "type": "long_sleep"
+     }
+    ]
+   }
+  }
+ }
+}

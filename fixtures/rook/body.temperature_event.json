@@ -1,0 +1,166 @@
+{
+ "version": 2,
+ "data_structure": "temperature_event",
+ "client_uuid": "{{client_uuid}}",
+ "user_id": "{{user_id}}",
+ "document_version": 1,
+ "auto_detected": false,
+ "body_health": {
+  "events": {
+   "temperature_event": [
+    {
+     "metadata": {
+      "datetime_string": "2026-04-13T08:00:00.000000+02:00",
+      "user_id_string": "{{user_id}}",
+      "sources_of_data_array": [
+       "Apple Health"
+      ],
+      "was_the_user_under_physical_activity_bool": false
+     },
+     "temperature": {
+      "temperature_avg_object": {
+       "temperature_celsius_float": 27.0,
+       "measurement_type_string": "Unknown"
+      },
+      "temperature_maximum_object": {
+       "temperature_celsius_float": 32.0,
+       "measurement_type_string": "Unknown"
+      },
+      "temperature_minimum_object": {
+       "temperature_celsius_float": 23.0,
+       "measurement_type_string": "Unknown"
+      },
+      "temperature_granular_data_array": [
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:02:28+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:05:54+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:05:56+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:05:58+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:00+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:02+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:04+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:06+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:08+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:10+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:12+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:15+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:17+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:19+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:21+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:23+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:25+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:27+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:29+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:31+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:33+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:35+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:37+02:00"
+       },
+       {
+        "temperature_celsius_float": 27.0,
+        "measurement_type_string": "Unknown",
+        "datetime_string": "2026-04-13 08:06:40+02:00"
+       }
+      ],
+      "temperature_delta_object": {}
+     },
+     "non_structured_data_array": [
+      {
+       "source_of_data_string": "Apple Health"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

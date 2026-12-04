@@ -1,0 +1,48 @@
+{
+ "version": 2,
+ "data_structure": "blood_pressure_event",
+ "client_uuid": "{{client_uuid}}",
+ "user_id": "{{user_id}}",
+ "document_version": 1,
+ "auto_detected": false,
+ "body_health": {
+  "events": {
+   "blood_pressure_event": [
+    {
+     "metadata": {
+      "datetime_string": "2026-04-11T00:00:00.000000+10:00",
+      "user_id_string": "{{user_id}}",
+      "sources_of_data_array": [
+       "Apple Health"
+      ],
+      "was_the_user_under_physical_activity_bool": false
+     },
+     "blood_pressure": {
+      "blood_pressure_avg_object": {
+       "diastolic_mmHg_int": 67,
+       "systolic_mmHg_int": 98
+      },
+      "blood_pressure_granular_data_array": [
+       {
+        "diastolic_mmHg_int": 67,
+        "systolic_mmHg_int": 98,
+        "datetime_string": "2026-04-11T00:00:28.000000+10:00"
+       }
+      ]
+     },
+     "non_structured_data_array": [
+      {
+       "source_of_data_string": "Apple Health",
+       "sources": [
+        {
+         "bundleId": "com.yucheng.smarthealth",
+         "name": "SmartHealth"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

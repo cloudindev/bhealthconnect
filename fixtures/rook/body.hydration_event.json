@@ -1,0 +1,45 @@
+{
+ "version": 2,
+ "data_structure": "hydration_event",
+ "client_uuid": "{{client_uuid}}",
+ "user_id": "{{user_id}}",
+ "document_version": 1,
+ "auto_detected": false,
+ "body_health": {
+  "events": {
+   "hydration_event": [
+    {
+     "metadata": {
+      "datetime_string": "2026-04-14T14:00:00.000000-06:00",
+      "user_id_string": "{{user_id}}",
+      "sources_of_data_array": [
+       "Samsung Health"
+      ],
+      "was_the_user_under_physical_activity_bool": false
+     },
+     "hydration": {
+      "water_total_consumption_mL_int": 500,
+      "hydration_amount_granular_data_array": [
+       {
+        "interval_duration_seconds_float": 0.0,
+        "hydration_amount_mL_int": 250,
+        "datetime_string": "2026-04-14T14:59:57.551000-06:00"
+       },
+       {
+        "interval_duration_seconds_float": 0.0,
+        "hydration_amount_mL_int": 250,
+        "datetime_string": "2026-04-14T14:59:55.799000-06:00"
+       }
+      ],
+      "hydration_level_granular_data_array": []
+     },
+     "non_structured_data_array": [
+      {
+       "source_of_data_string": "Samsung Health"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

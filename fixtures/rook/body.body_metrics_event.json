@@ -1,0 +1,50 @@
+{
+ "version": 2,
+ "data_structure": "body_metrics_event",
+ "client_uuid": "{{client_uuid}}",
+ "user_id": "{{user_id}}",
+ "document_version": 1,
+ "auto_detected": false,
+ "body_health": {
+  "events": {
+   "body_metrics_event": [
+    {
+     "metadata": {
+      "datetime_string": "2026-04-27T14:45:42.000000-05:00",
+      "user_id_string": "{{user_id}}",
+      "sources_of_data_array": [
+       "Garmin"
+      ],
+      "was_the_user_under_physical_activity_bool": false
+     },
+     "body_metrics": {
+      "waist_circumference_cm_int": null,
+      "hip_circumference_cm_int": null,
+      "chest_circumference_cm_int": null,
+      "bone_composition_percentage_int": 48,
+      "muscle_composition_percentage_int": 35,
+      "water_composition_percentage_int": 53,
+      "weight_kg_float": 83.307,
+      "height_cm_int": null,
+      "bmi_float": 39.59227
+     },
+     "non_structured_data_array": [
+      {
+       "bodyFatInPercent": 41.618675,
+       "bodyMassIndex": 39.59227,
+       "bodyWaterInPercent": 53.67499,
+       "boneMassInGrams": 39844,
+       "measurementTimeInSeconds": 1777319142,
+       "measurementTimeOffsetInSeconds": -18000,
+       "muscleMassInGrams": 29379,
+       "source_of_data_string": "Garmin",
+       "summaryId": "sd513254f-69efbce6",
+       "userId": "9e773029-0fe4-4723-a17b-61ab433c461a",
+       "weightInGrams": 83307
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

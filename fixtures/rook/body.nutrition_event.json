@@ -1,0 +1,42 @@
+{
+ "version": 2,
+ "data_structure": "nutrition_event",
+ "client_uuid": "{{client_uuid}}",
+ "user_id": "{{user_id}}",
+ "document_version": 1,
+ "auto_detected": false,
+ "body_health": {
+  "events": {
+   "nutrition_event": [
+    {
+     "metadata": {
+      "datetime_string": "2026-04-10T19:00:00.000000-04:00",
+      "user_id_string": "{{user_id}}",
+      "sources_of_data_array": [
+       "Apple Health"
+      ],
+      "was_the_user_under_physical_activity_bool": false
+     },
+     "nutrition": {
+      "food_intake_float": null,
+      "calories_intake_kcal_float": 660.0,
+      "protein_intake_g_float": 32.0,
+      "sugar_intake_g_float": 2.0,
+      "fat_intake_g_float": 46.0,
+      "trans_fat_intake_g_float": null,
+      "carbohydrates_intake_g_float": 36.0,
+      "fiber_intake_g_float": 5.0,
+      "alcohol_intake_g_float": null,
+      "sodium_intake_mg_float": 1154.0,
+      "cholesterol_intake_mg_float": 90.0
+     },
+     "non_structured_data_array": [
+      {
+       "source_of_data_string": "Apple Health"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

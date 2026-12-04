@@ -15,10 +15,11 @@
     "db:migrate": "dotenv run -q -f .env.local -- prisma migrate deploy",
     "db:diff": "dotenv run -q -f .env.local -- prisma migrate diff --from-migrations prisma/migrations --to-schema-datamodel prisma/schema.prisma --shadow-database-url $SHADOW_DATABASE_URL --script",
     "db:studio": "dotenv run -q -f .env.local -- prisma studio",
-    "db:seed": "dotenv run -q -f .env.local -- tsx scripts/seed.ts",
-    "rook:simulate": "dotenv run -q -f .env.local -- tsx scripts/simulate-webhooks.ts",
-    "reprocess": "dotenv run -q -f .env.local -- tsx scripts/reprocess.ts",
-    "email:dev": "email dev --dir emails"
+    "db:seed": "dotenv run -q -f .env.local -- tsx --tsconfig tsconfig.json scripts/seed.ts",
+    "rook:simulate": "dotenv run -q -f .env.local -- tsx --tsconfig tsconfig.json scripts/simulate-webhooks.ts",
+    "reprocess": "dotenv run -q -f .env.local -- tsx --tsconfig tsconfig.json scripts/reprocess.ts",
+    "email:dev": "email dev --dir emails",
+    "rook:check": "dotenv run -q -f .env.local -- tsx --tsconfig tsconfig.json scripts/rook-check.ts"
   },
   "dependencies": {
     "@prisma/client": "6",
@@ -60,7 +61,6 @@
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@9.12.0"

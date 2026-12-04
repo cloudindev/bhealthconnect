@@ -1,0 +1,38 @@
+{
+ "version": 2,
+ "data_structure": "steps_event",
+ "client_uuid": "{{client_uuid}}",
+ "user_id": "{{user_id}}",
+ "document_version": 1,
+ "auto_detected": false,
+ "physical_health": {
+  "events": {
+   "steps_event": [
+    {
+     "metadata": {
+      "datetime_string": "2026-04-10T19:01:40.919000-05:00",
+      "user_id_string": "{{user_id}}",
+      "sources_of_data_array": [
+       "Apple Health"
+      ],
+      "was_the_user_under_physical_activity_bool": false
+     },
+     "steps": {
+      "accumulated_steps_int": 785
+     },
+     "non_structured_data_array": [
+      {
+       "source_of_data_string": "Apple Health",
+       "sources": [
+        {
+         "bundleId": "com.apple.health.8733B4E8-9CC3-4170-B9A6-7872A6FC8B67",
+         "name": "iPhone"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

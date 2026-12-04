@@ -1,0 +1,120 @@
+{
+ "version": 2,
+ "data_structure": "heart_rate_event",
+ "client_uuid": "{{client_uuid}}",
+ "user_id": "{{user_id}}",
+ "document_version": 1,
+ "auto_detected": false,
+ "body_health": {
+  "events": {
+   "heart_rate_event": [
+    {
+     "metadata": {
+      "datetime_string": "2026-04-08T14:05:58.714000-04:00",
+      "user_id_string": "{{user_id}}",
+      "sources_of_data_array": [
+       "Apple Health"
+      ],
+      "was_the_user_under_physical_activity_bool": false
+     },
+     "heart_rate": {
+      "hr_maximum_bpm_int": 87,
+      "hr_minimum_bpm_int": 75,
+      "hr_avg_bpm_int": 80,
+      "hr_resting_bpm_int": 75,
+      "hr_granular_data_array": [
+       {
+        "hr_bpm_int": 75,
+        "datetime_string": "2026-04-08T14:05:58.714000-04:00"
+       },
+       {
+        "hr_bpm_int": 78,
+        "datetime_string": "2026-04-08T14:08:11.480000-04:00"
+       },
+       {
+        "hr_bpm_int": 76,
+        "datetime_string": "2026-04-08T14:08:28.739000-04:00"
+       },
+       {
+        "hr_bpm_int": 80,
+        "datetime_string": "2026-04-08T14:09:49.464000-04:00"
+       },
+       {
+        "hr_bpm_int": 87,
+        "datetime_string": "2026-04-08T14:17:35.464000-04:00"
+       },
+       {
+        "hr_bpm_int": 79,
+        "datetime_string": "2026-04-08T14:20:59.964000-04:00"
+       },
+       {
+        "hr_bpm_int": 84,
+        "datetime_string": "2026-04-08T14:23:19.464000-04:00"
+       },
+       {
+        "hr_bpm_int": 79,
+        "datetime_string": "2026-04-08T14:26:30.481000-04:00"
+       },
+       {
+        "hr_bpm_int": 84,
+        "datetime_string": "2026-04-08T14:29:20.464000-04:00"
+       },
+       {
+        "hr_bpm_int": 84,
+        "datetime_string": "2026-04-08T14:37:02.464000-04:00"
+       },
+       {
+        "hr_bpm_int": 80,
+        "datetime_string": "2026-04-08T14:38:05.464000-04:00"
+       },
+       {
+        "hr_bpm_int": 85,
+        "datetime_string": "2026-04-08T14:40:11.864000-04:00"
+       },
+       {
+        "hr_bpm_int": 79,
+        "datetime_string": "2026-04-08T14:45:09.214000-04:00"
+       },
+       {
+        "hr_bpm_int": 75,
+        "datetime_string": "2026-04-08T14:51:35.464000-04:00"
+       },
+       {
+        "hr_bpm_int": 79,
+        "datetime_string": "2026-04-08T14:56:38.464000-04:00"
+       },
+       {
+        "hr_bpm_int": 82,
+        "datetime_string": "2026-04-08T14:59:22.089000-04:00"
+       }
+      ],
+      "hrv_avg_rmssd_float": null,
+      "hrv_avg_sdnn_float": 45.07326750827764,
+      "hrv_sdnn_granular_data_array": [
+       {
+        "hrv_sdnn_float": 51.3503281250445,
+        "datetime_string": "2026-04-08T14:08:11.480000-04:00"
+       },
+       {
+        "hrv_sdnn_float": 38.796206891510785,
+        "datetime_string": "2026-04-08T14:26:30.481000-04:00"
+       }
+      ],
+      "hrv_rmssd_granular_data_array": []
+     },
+     "non_structured_data_array": [
+      {
+       "source_of_data_string": "Apple Health",
+       "sources": [
+        {
+         "bundleId": "com.apple.health.14469B21-05A9-4A40-ACD1-0AC4C6D6AA41",
+         "name": "\u2019s Apple\u00a0Watch"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
