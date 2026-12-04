@@ -17,7 +17,7 @@ export default async function BodyPage({ searchParams }: { searchParams: Promise
   const present = BODY.filter((m) => d.stat(m).series.length);
 
   return (
-    <DashboardPage title="Cuerpo" sources={d.sources}>
+    <DashboardPage title="Cuerpo" notice={d.sampleNotice(["Cuerpo"])}>
       {!present.length ? (
         <EmptyState kind="heart" title="Sin datos corporales en este periodo">
           Peso, composición, temperatura, tensión o glucosa aparecerán si tu báscula, reloj o app los registran.

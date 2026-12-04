@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronsLeft, LogOut, Menu, Shield } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Logo } from "@/components/brand/logo";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import type { NavItem } from "./nav";
 import { APP_NAV } from "./nav";
 import { ADMIN_NAV } from "@/components/admin/nav";
+import { DeviceSwitcher, type SwitcherDevice } from "./device-switcher";
 
 // Los iconos son componentes: no pueden cruzar la frontera servidor→cliente, así que
 // el layout elige la navegación por clave.
@@ -104,8 +105,12 @@ export function Sidebar({
   switchHref,
   switchLabel,
   badge,
+  devices,
+  selectedSource = null,
 }: {
   user: User;
+  devices?: SwitcherDevice[];
+  selectedSource?: string | null;
   nav?: keyof typeof NAVS;
   root?: string;
   switchHref?: string;
@@ -144,6 +149,11 @@ export function Sidebar({
             <ChevronsLeft className={cn("size-4 transition-transform", collapsed && "rotate-180")} />
           </button>
         </div>
+        {devices && !collapsed && (
+          <Suspense>
+            <DeviceSwitcher devices={devices} selected={selectedSource} />
+          </Suspense>
+        )}
         <nav className="flex-1 overflow-y-auto" aria-label="Secciones">
           <NavList items={items} root={root} collapsed={collapsed} />
         </nav>
@@ -163,6 +173,11 @@ export function Sidebar({
             <div className="mb-4 px-1.5">
               <Logo href={root} suffix={false} />
             </div>
+            {devices && (
+              <Suspense>
+                <DeviceSwitcher devices={devices} selected={selectedSource} onPick={() => setOpen(false)} />
+              </Suspense>
+            )}
             <NavList items={items} root={root} onNavigate={() => setOpen(false)} />
             <div className="mt-6">
               <UserBlock user={user} switchHref={switchHref} switchLabel={switchLabel} />

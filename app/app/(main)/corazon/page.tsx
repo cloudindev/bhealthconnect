@@ -19,7 +19,7 @@ export default async function HeartPage({ searchParams }: { searchParams: Promis
   const hasHeart = d.stat("restingHr").series.length || d.stat("hrvRmssd").series.length;
 
   return (
-    <DashboardPage title="Corazón" sources={d.sources}>
+    <DashboardPage title="Corazón" notice={d.sampleNotice(["Corazón"])}>
       {!hasHeart && !intraday ? (
         <EmptyState kind="heart" title="Aún no hay datos de corazón">
           La FC en reposo y la HRV llegan con el resumen de sueño o del día de tu wearable.

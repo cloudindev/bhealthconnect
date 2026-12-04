@@ -16,7 +16,7 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
   const intensity = d.dayRows(["moderateMin", "vigorousMin"]);
 
   return (
-    <DashboardPage title="Actividad" sources={d.sources}>
+    <DashboardPage title="Actividad" notice={d.sampleNotice(["Actividad"])}>
       {!d.stat("steps").series.length && !d.stat("activeMin").series.length ? (
         <EmptyState kind="activity" title="Aún no hay datos de actividad">
           Tus pasos y minutos activos aparecerán tras la próxima sincronización de tu wearable.

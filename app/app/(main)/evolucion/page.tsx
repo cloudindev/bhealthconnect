@@ -22,7 +22,7 @@ export default async function EvolutionPage({ searchParams }: { searchParams: Pr
   const d = await getDashboard(profile, await searchParams);
   if (!d.hasData)
     return (
-      <DashboardPage title="Evolución" sources={d.sources}>
+      <DashboardPage title="Evolución" notice={d.sampleNotice()}>
         <NoDataYet />
       </DashboardPage>
     );
@@ -34,7 +34,7 @@ export default async function EvolutionPage({ searchParams }: { searchParams: Pr
   const latest = recRange.at(-1);
 
   return (
-    <DashboardPage title="Evolución" sources={d.sources}>
+    <DashboardPage title="Evolución" notice={d.sampleNotice()}>
       <div className="space-y-6">
         <div className="grid gap-3 sm:grid-cols-3">
           <KpiCard label="Índice de recuperación (último día)" value={latest ? String(latest.value) : "—"} hint={latest ? recoveryLabel(latest.value) : "Recogiendo línea base"} />

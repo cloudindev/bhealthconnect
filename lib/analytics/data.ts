@@ -1,11 +1,14 @@
 import "server-only";
 import { cache } from "react";
+import { cookies } from "next/headers";
 import type { Profile } from "@prisma/client";
 import { db } from "@/lib/db";
 import { localDate } from "@/lib/cron/auth";
 import type { NumericMetricKey } from "@/lib/rook/normalize";
 import { combinedSeries, sourceOrder, type MetricRow, type SourcePrefs } from "./combine";
 import { parseRange, type DateRange } from "./range";
+import { groupList, missingGroups, sampleRows, SAMPLE_SOURCE, type MetricGroup } from "./sample";
+import { SOURCE_COOKIE } from "./source-cookie";
 import { clockHours, extractHrGranular } from "./intraday";
 import { addDays, baseline, comparePeriods, recoveryIndex, type Baseline, type PeriodComparison, type Point, type RecoveryComponent } from "./trends";
 
@@ -13,25 +16,37 @@ export type SearchParams = { range?: string; from?: string; to?: string; source?
 
 /** Todas las métricas diarias del usuario (pequeño: ~3 filas/día) + preferencias. Cacheado por request. */
 export const loadMetricRows = cache(async (profileId: string) => {
-  const [rows, primary, profile] = await Promise.all([
+  const [rows, connections, profile] = await Promise.all([
     db.dailyMetric.findMany({ where: { profileId }, select: { date: true, source: true, pillar: true, metrics: true }, orderBy: { date: "asc" } }),
-    db.connection.findFirst({ where: { profileId, isPrimary: true }, select: { dataSource: true } }),
+    db.connection.findMany({ where: { profileId }, select: { dataSource: true, isPrimary: true } }),
     db.profile.findUnique({ where: { id: profileId }, select: { sourcePreferences: true } }),
   ]);
   const metricRows: MetricRow[] = rows.map((r) => ({ date: r.date.toISOString().slice(0, 10), source: r.source, pillar: r.pillar, metrics: r.metrics as Record<string, unknown> }));
-  const prefs: SourcePrefs = { primary: primary?.dataSource ?? null, perMetric: (profile?.sourcePreferences ?? {}) as Record<string, string> };
-  const sources = sourceOrder("_", [...new Set(metricRows.map((r) => r.source))], prefs);
+  const primary = connections.find((c) => c.isPrimary)?.dataSource ?? null;
+  const prefs: SourcePrefs = { primary, perMetric: (profile?.sourcePreferences ?? {}) as Record<string, string> };
+  // Fuentes seleccionables: las que tienen datos y los dispositivos de la cuenta (aunque aún no tengan)
+  const sources = sourceOrder("_", [...new Set([...metricRows.map((r) => r.source), ...connections.map((c) => c.dataSource)])], prefs);
   return { rows: metricRows, prefs, sources };
 });
 
 export type Dashboard = Awaited<ReturnType<typeof getDashboard>>;
 
 /** Contexto de una página del panel: rango, fuente seleccionada y acceso a series. */
-export async function getDashboard(profile: Pick<Profile, "id" | "timeZone">, sp: SearchParams) {
-  const { rows, prefs, sources } = await loadMetricRows(profile.id);
+export async function getDashboard(profile: Pick<Profile, "id" | "timeZone">, sp: SearchParams, opts: { rememberSource?: boolean } = {}) {
+  const { rows: realRows, prefs, sources } = await loadMetricRows(profile.id);
   const today = localDate(profile.timeZone);
   const range: DateRange = parseRange(sp, today);
-  const source = sp.source && sources.includes(sp.source) ? sp.source : null;
+  // ?source= manda; si no, la fuente recordada (selector de la barra lateral). "all" = vista combinada.
+  const remembered = opts.rememberSource === false ? undefined : (await cookies()).get(SOURCE_COOKIE)?.value;
+  const wanted = sp.source ?? (remembered ? decodeURIComponent(remembered) : undefined);
+  const source = wanted && sources.includes(wanted) ? wanted : null;
+
+  // Apartados sin ningún dato para la selección → datos de ejemplo (no se guardan; la UI lo avisa)
+  const missing: MetricGroup[] = realRows.length || sources.length ? missingGroups(realRows, source) : [];
+  const sampleDays = range.days * 2 + 45; // rango + periodo anterior + línea base
+  const rows = missing.length
+    ? [...realRows, ...sampleRows({ seed: profile.id, endDate: today, days: Math.max(sampleDays, 120), groups: missing, source: source ?? SAMPLE_SOURCE })]
+    : realRows;
 
   /** Serie completa (todo el histórico) de una métrica, combinada o de la fuente elegida. */
   const full = (metric: NumericMetricKey): Point[] => combinedSeries(rows, metric, prefs, source ?? undefined).map(({ date, value }) => ({ date, value }));
@@ -46,8 +61,15 @@ export async function getDashboard(profile: Pick<Profile, "id" | "timeZone">, sp
     range,
     source,
     sources,
-    hasData: rows.length > 0,
-    lastDate: rows.length ? rows[rows.length - 1].date : null,
+    hasData: realRows.length > 0 || missing.length > 0,
+    lastDate: realRows.length ? realRows[realRows.length - 1].date : null,
+    /** Grupos que se están mostrando con datos de ejemplo. */
+    sampleGroups: missing,
+    /** Aviso de datos de ejemplo para los grupos de una página (null si todo es real). */
+    sampleNotice: (groups: MetricGroup[] = missing) => {
+      const g = groups.filter((x) => missing.includes(x));
+      return g.length ? { groups: g, text: groupList(g), source } : null;
+    },
     full,
     inRange,
     stat,

@@ -39,7 +39,7 @@ export default async function RawDataPage({ searchParams }: { searchParams: Prom
   };
 
   return (
-    <DashboardPage title="Datos en bruto" sources={[]} filters={false}>
+    <DashboardPage title="Datos en bruto" filters={false}>
       <p className="-mt-4 mb-6 max-w-2xl text-sm text-muted-foreground">
         Todo lo que ROOK nos ha enviado de tus dispositivos, tal cual llegó. Guardamos siempre el original; las gráficas se calculan a partir de él.
       </p>

@@ -23,16 +23,24 @@ test("panel con 90 días de varios wearables: KPIs, selector de fuente, páginas
   const combined = await kpis.innerText();
   await expect(page.getByRole("region", { name: "Tu evolución" })).toBeVisible();
 
-  // Selector de fuente: cambia la URL y los valores
-  await page.getByRole("combobox", { name: "Fuente de datos" }).click();
-  await page.getByRole("option", { name: "Garmin" }).click();
-  await expect(page).toHaveURL(/source=Garmin/);
+  // Selector de dispositivo en la barra lateral: cambia los valores y se recuerda entre páginas
+  const devices = page.getByRole("radiogroup", { name: "Ver datos de" }).first();
+  await expect(devices.getByRole("radio", { name: "Todos" })).toHaveAttribute("aria-checked", "true");
+  await devices.getByRole("radio", { name: "Garmin" }).click();
+  await expect(devices.getByRole("radio", { name: "Garmin" })).toHaveAttribute("aria-checked", "true");
   await expect.poll(async () => page.getByRole("link", { name: /^Pasos/ }).innerText()).not.toBe(combined);
   await expect(page.getByText("de Garmin")).toBeVisible();
+  await page.getByRole("link", { name: "Sueño" }).first().click();
+  await expect(page.getByRole("radiogroup", { name: "Ver datos de" }).first().getByRole("radio", { name: "Garmin" })).toHaveAttribute("aria-checked", "true");
 
-  // Withings no tiene actividad: la página lo dice en vez de pintar vacío
+  // Withings no tiene actividad: se muestran datos de ejemplo con aviso (no se guardan)
   await page.goto("/app/actividad?source=Withings");
-  await expect(page.getByText("Aún no hay datos de actividad")).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Datos de ejemplo en actividad" })).toBeVisible();
+  expect(await db().dailyMetric.count({ where: { profileId: profile.id, source: { in: ["Ejemplo", "Withings"] }, pillar: "PHYSICAL" } })).toBe(0);
+
+  // Volver a «Todos»
+  await page.getByRole("radiogroup", { name: "Ver datos de" }).first().getByRole("radio", { name: "Todos" }).click();
+  await expect(page.getByRole("radiogroup", { name: "Ver datos de" }).first().getByRole("radio", { name: "Todos" })).toHaveAttribute("aria-checked", "true");
 
   // Rango de 7 días
   await page.goto("/app/sueno?range=7");

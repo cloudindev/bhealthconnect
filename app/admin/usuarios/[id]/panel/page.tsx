@@ -22,7 +22,7 @@ export default async function UserPanelReadOnly({ params, searchParams }: { para
   const user = await db.profile.findUnique({ where: { id }, select: { id: true, email: true, fullName: true, timeZone: true } });
   if (!user) notFound();
   await db.auditLog.create({ data: { actorId: admin.id, action: "admin.viewed_dashboard", target: user.id } });
-  const d = await getDashboard(user, await searchParams);
+  const d = await getDashboard(user, await searchParams, { rememberSource: false });
   const multi: MultiSeries[] = (["sleepTotalMin", "hrvRmssd", "restingHr", "steps"] as const).map((k) => {
     const all = d.full(k);
     return { key: k, label: METRICS[k]!.label, kind: METRICS[k]!.kind, data: d.inRange(all), baseline: baseline(all).mean };
@@ -37,7 +37,7 @@ export default async function UserPanelReadOnly({ params, searchParams }: { para
           Volver a la ficha
         </Link>
       </p>
-      <DashboardPage title={user.fullName ?? user.email} sources={d.sources}>
+      <DashboardPage title={user.fullName ?? user.email} notice={d.sampleNotice()}>
         {!d.hasData ? (
           <NoDataYet />
         ) : (

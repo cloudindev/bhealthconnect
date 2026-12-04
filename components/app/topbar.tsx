@@ -3,7 +3,6 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTransition } from "react";
 import { Loader2 } from "lucide-react";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
 const RANGES = [
@@ -13,14 +12,13 @@ const RANGES = [
   { v: "custom", l: "Personalizado" },
 ];
 
-/** Barra superior: título + selector de rango y de fuente (en la URL: ?range=&from=&to=&source=). */
-export function Topbar({ title, sources, showFilters = true }: { title: string; sources: string[]; showFilters?: boolean }) {
+/** Barra superior: título + selector de rango (en la URL: ?range=&from=&to=). El dispositivo se elige en la barra lateral. */
+export function Topbar({ title, showFilters = true }: { title: string; showFilters?: boolean }) {
   const router = useRouter();
   const path = usePathname();
   const sp = useSearchParams();
   const [pending, start] = useTransition();
   const range = sp.get("range") ?? "30";
-  const source = sp.get("source") ?? "combined";
 
   const set = (patch: Record<string, string | null>) => {
     const next = new URLSearchParams(sp);
@@ -71,19 +69,6 @@ export function Topbar({ title, sources, showFilters = true }: { title: string; 
               />
             </div>
           )}
-          <Select value={source} onValueChange={(v) => set({ source: v === "combined" ? null : v })}>
-            <SelectTrigger className="h-9 w-[180px] rounded-full" aria-label="Fuente de datos">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="combined">Vista combinada</SelectItem>
-              {sources.map((s) => (
-                <SelectItem key={s} value={s}>
-                  {s}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
         </div>
       )}
     </div>

@@ -28,7 +28,7 @@ export default async function SleepPage({ searchParams }: { searchParams: Promis
   const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
 
   return (
-    <DashboardPage title="Sueño" sources={d.sources}>
+    <DashboardPage title="Sueño" notice={d.sampleNotice(["Sueño"])}>
       {!d.stat("sleepTotalMin").series.length ? (
         <EmptyState kind="sleep" title="Tus primeros datos de sueño llegarán tras la primera noche">
           Duerme con tu wearable puesto y sincronízalo por la mañana.

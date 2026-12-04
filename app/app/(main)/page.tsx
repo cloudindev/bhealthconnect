@@ -40,7 +40,7 @@ export default async function AppHome({ searchParams }: { searchParams: Promise<
   });
 
   return (
-    <DashboardPage title={name ? `Hola, ${name}` : "Hola"} sources={d.sources}>
+    <DashboardPage title={name ? `Hola, ${name}` : "Hola"} notice={d.sampleNotice()}>
       <section aria-label="Estado de sincronización" className="-mt-4 mb-8 flex flex-wrap gap-2">
         {live.map((c) => (
           <Link key={c.id} href="/app/dispositivos" className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground">
