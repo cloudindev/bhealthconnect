@@ -101,6 +101,21 @@ export function ConnectionCard({ c, reconnect }: { c: ConnectionView; reconnect:
             </p>
           )}
         </div>
+        {/* Estado y «Principal» a la derecha: tarjeta más baja */}
+        <div className="flex shrink-0 flex-col items-end gap-1.5 pt-1 sm:flex-row sm:items-center sm:gap-2.5">
+          <span className="flex items-center gap-2">
+            <span className="relative flex size-2">
+              {live && <span className={cn("absolute inline-flex size-full animate-ping rounded-full opacity-60 motion-reduce:animate-none", s.dot)} />}
+              <span className={cn("relative inline-flex size-2 rounded-full", s.dot)} />
+            </span>
+            <span className="text-sm">{s.label}</span>
+          </span>
+          {c.isPrimary && (
+            <Badge variant="outline" className="border-brand/40 text-brand">
+              Principal
+            </Badge>
+          )}
+        </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" aria-label={`Acciones de ${c.dataSource}`} disabled={pending}>
@@ -129,21 +144,7 @@ export function ConnectionCard({ c, reconnect }: { c: ConnectionView; reconnect:
         </DropdownMenu>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span className="relative flex size-2">
-            {live && <span className={cn("absolute inline-flex size-full animate-ping rounded-full opacity-60 motion-reduce:animate-none", s.dot)} />}
-            <span className={cn("relative inline-flex size-2 rounded-full", s.dot)} />
-          </span>
-          <span className="text-sm">{s.label}</span>
-          {c.isPrimary && (
-            <Badge variant="outline" className="ml-1 border-brand/40 text-brand">
-              Principal
-            </Badge>
-          )}
-        </div>
-        {!live && reconnect}
-      </div>
+      {!live && reconnect && <div className="mt-4 flex justify-end">{reconnect}</div>}
       {c.lastError && c.status !== "CONNECTED" && <p className="mt-3 text-xs text-muted-foreground">{c.lastError}</p>}
 
       <Dialog open={confirm !== null} onOpenChange={(o) => !o && setConfirm(null)}>
