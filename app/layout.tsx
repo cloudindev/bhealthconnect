@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: { default: "biow Health Connect — Tus datos de salud, en un solo lugar", template: "%s · biow" },
   description:
-    "Conecta tu Garmin, Oura, Fitbit, Polar, Withings, Apple Health y más. Vincula tu biow y sigue la evolución de tu sueño, HRV y recuperación.",
+    "Conecta tu Garmin, Oura, Fitbit, Polar, Withings, Apple Health, Google Health y más. Vincula tu biow y sigue la evolución de tu sueño, HRV y recuperación.",
   applicationName: "biow Health Connect",
   openGraph: { type: "website", siteName: "biow Health Connect", locale: "es_ES" },
   twitter: { card: "summary_large_image" },

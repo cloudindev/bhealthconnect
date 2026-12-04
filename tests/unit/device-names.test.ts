@@ -36,5 +36,7 @@ describe("hardwareOf", () => {
     expect(hardwareOf("Health Connect")).toBe("Móvil Android");
     expect(hardwareOf("Oura")).toBe("Anillo");
     expect(hardwareOf("Garmin")).toBe("Reloj");
+    expect(hardwareOf("Google Health")).toBe("Pixel Watch o Fitbit");
+    expect(hardwareOf("Google Health", ["Pixel Watch 3"])).toBe("Pixel Watch");
   });
 });

@@ -84,6 +84,18 @@ export const DEVICES: DeviceInfo[] = [
     },
   },
   {
+    id: "google-health",
+    dataSource: "Google Health",
+    name: "Google Health",
+    method: "api",
+    kind: "watch",
+    pillars: ["sleep", "physical", "body"],
+    provides: {
+      es: "Tu cuenta de Google: Pixel Watch, Fitbit y la app Google Health. Sueño por fases, pasos, FC en reposo, HRV, SpO2 y peso.",
+      en: "Your Google account: Pixel Watch, Fitbit and the Google Health app. Sleep stages, steps, resting HR, HRV, SpO2 and weight.",
+    },
+  },
+  {
     id: "whoop",
     dataSource: "Whoop",
     name: "Whoop",
@@ -141,6 +153,7 @@ export const SOURCE_PRIORITY = [
   "Garmin",
   "Whoop",
   "Polar",
+  "Google Health",
   "Fitbit",
   "Withings",
   "Apple Health",
@@ -181,7 +194,10 @@ const KIND_LABEL: Record<DeviceInfo["kind"], string> = { watch: "Reloj", ring: "
 export function hardwareOf(dataSource: string, deviceNames: string[] = []): string {
   const found = new Set<string>();
   for (const n of deviceNames) {
-    if (/watch/i.test(n)) found.add("Apple Watch");
+    if (/pixel\s*watch/i.test(n)) found.add("Pixel Watch");
+    else if (/galaxy\s*watch/i.test(n)) found.add("Galaxy Watch");
+    else if (/fitbit/i.test(n)) found.add("Fitbit");
+    else if (/watch/i.test(n)) found.add("Apple Watch");
     else if (/ipad/i.test(n)) found.add("iPad");
     else if (/iphone/i.test(n)) found.add("iPhone");
   }
@@ -189,6 +205,7 @@ export function hardwareOf(dataSource: string, deviceNames: string[] = []): stri
   if (!found.size) {
     if (dev?.id === "apple-health") found.add("iPhone");
     else if (dev?.id === "health-connect") found.add("Móvil Android");
+    else if (dev?.id === "google-health") found.add("Pixel Watch o Fitbit");
     else if (dev) found.add(KIND_LABEL[dev.kind]);
   }
   const list = [...found];

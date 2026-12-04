@@ -39,7 +39,7 @@ export default function OgImage() {
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 76, fontWeight: 700, letterSpacing: -3, lineHeight: 1.02 }}>Tus datos de salud, en un solo lugar.</div>
-            <div style={{ fontSize: 26, color: "#8B949E", marginTop: 24 }}>Garmin · Oura · Fitbit · Polar · Withings · Apple Health</div>
+            <div style={{ fontSize: 26, color: "#8B949E", marginTop: 24 }}>Garmin · Oura · Fitbit · Polar · Withings · Apple · Google</div>
           </div>
         </div>
       </div>

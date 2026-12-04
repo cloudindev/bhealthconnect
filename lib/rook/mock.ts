@@ -12,7 +12,7 @@ type MockState = { authorized: Map<string, Set<string>>; timeZones: Map<string, 
 const g = globalThis as unknown as { __rookMock?: MockState };
 const state: MockState = (g.__rookMock ??= { authorized: new Map(), timeZones: new Map() });
 
-const ALL_SOURCES = ["Oura", "Polar", "Fitbit", "Garmin", "Withings", "Whoop", "Dexcom", "Apple Health", "Health Connect"];
+const ALL_SOURCES = ["Oura", "Polar", "Fitbit", "Garmin", "Withings", "Google Health", "Whoop", "Dexcom", "Apple Health", "Health Connect"];
 const clientUuid = () => process.env.ROOK_CLIENT_UUID || "00000000-0000-4000-8000-000000000000";
 
 export function mockAuthorize(userId: string, source: string) {

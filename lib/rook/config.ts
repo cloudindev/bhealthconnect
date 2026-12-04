@@ -28,7 +28,7 @@ export function rookConfig(): RookConfig {
 }
 
 /** Fuentes que se autorizan por API (OAuth en el navegador) vía /authorizer. */
-export const AUTHORIZER_SOURCES = ["Garmin", "Oura", "Polar", "Fitbit", "Withings", "Whoop", "Dexcom"] as const;
+export const AUTHORIZER_SOURCES = ["Garmin", "Oura", "Polar", "Fitbit", "Withings", "Google Health", "Whoop", "Dexcom"] as const;
 export type AuthorizerSource = (typeof AUTHORIZER_SOURCES)[number];
 
 export function isAuthorizerSource(s: string): s is AuthorizerSource {

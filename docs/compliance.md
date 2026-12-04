@@ -14,7 +14,7 @@ No sustituye al asesoramiento legal: los apartados marcados **PENDIENTE** los ti
 | **Vercel** | Subencargado | Hosting y funciones, en la UE (`fra1`, Fráncfort). DPA en su web. Los logs de Vercel pueden salir del EEE: la app no escribe datos personales en ellos. |
 | **Resend** | Subencargado | Envío de emails (dirección y contenido del email). DPA en su web. |
 | **Upstash** (opcional) | Subencargado | Contadores de rate limit con la IP como clave, que caducan en minutos. Usar la región UE. |
-| Fabricantes (Garmin, Oura, Fitbit/Google, Polar, Withings, Apple y Google vía la ROOK App) | Responsables independientes | El usuario les autoriza a compartir sus datos con ROOK desde sus propias pantallas. |
+| Fabricantes (Garmin, Oura, Fitbit/Google, Google Health, Polar, Withings, Apple y Google vía la ROOK App) | Responsables independientes | El usuario les autoriza a compartir sus datos con ROOK desde sus propias pantallas. |
 
 ## 2. Datos tratados
 

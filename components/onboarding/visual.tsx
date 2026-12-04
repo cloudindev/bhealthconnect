@@ -38,7 +38,7 @@ const CAPTIONS: Record<number, { title: string; points: Point[] }> = {
   3: {
     title: "Todos tus dispositivos, en un sitio",
     points: [
-      { Icon: Watch, text: "Garmin, Oura, Fitbit, Polar y Withings con un enlace" },
+      { Icon: Watch, text: "Garmin, Oura, Google, Fitbit, Polar y Withings con un enlace" },
       { Icon: Smartphone, text: "Apple Health y Health Connect con una app gratuita" },
       { Icon: Watch, text: "¿Apple Watch? Sus datos llegan a través de su iPhone" },
     ],

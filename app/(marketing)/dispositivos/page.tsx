@@ -10,7 +10,7 @@ import { DEVICES } from "@/lib/devices";
 
 export const metadata: Metadata = {
   title: "Dispositivos compatibles",
-  description: "Garmin, Oura, Fitbit, Polar, Withings, Apple Health, Health Connect y más: cómo se conectan y qué datos aportan.",
+  description: "Garmin, Oura, Fitbit, Polar, Withings, Apple Health, Google Health, Health Connect y más: cómo se conectan y qué datos aportan.",
 };
 
 const PILLAR = { sleep: "Sueño", physical: "Actividad", body: "Cuerpo" } as const;

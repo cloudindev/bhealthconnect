@@ -91,6 +91,7 @@ const SOURCE_BIAS: Record<string, { hrv: number; rhr: number; sleep: number; ste
   Polar: { hrv: -2, rhr: 1, sleep: -4, steps: 300 },
   Fitbit: { hrv: -3, rhr: 1, sleep: -6, steps: 500 },
   Withings: { hrv: -5, rhr: 2, sleep: -10, steps: -400 },
+  "Google Health": { hrv: -2, rhr: 1, sleep: -5, steps: 450 },
   "Apple Health": { hrv: -1, rhr: 0, sleep: -12, steps: 700 },
   "Health Connect": { hrv: -2, rhr: 1, sleep: -8, steps: 400 },
 };
@@ -228,6 +229,7 @@ export const MOCK_PILLARS: Record<string, Array<"sleep" | "physical" | "body">> 
   Polar: ["sleep", "physical"],
   Fitbit: ["sleep", "physical"],
   Withings: ["body", "sleep"],
+  "Google Health": ["sleep", "physical", "body"],
   "Apple Health": ["sleep", "physical", "body"],
   "Health Connect": ["sleep", "physical"],
   Dexcom: ["body"],

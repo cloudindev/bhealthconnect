@@ -43,7 +43,7 @@ Si ROOK reintenta y nuestro endpoint respondió 4xx/5xx, el cron `/api/cron/rese
 - Si el portal pide registrar dominios o URLs de redirección permitidas, añade `<APP>`.
 - `authorization_url` se abre siempre en el navegador del sistema (enlace normal), nunca en un WebView embebido: Google (Fitbit) y otros fabricantes bloquean el login dentro de WebViews.
 
-Fuentes por API probadas en sandbox (devuelven `authorization_url`): Garmin, Oura, Polar, Fitbit (vía Google) y Withings.
+Fuentes por API probadas en sandbox (devuelven `authorization_url`): Garmin, Oura, Polar, Fitbit (vía Google), Withings y Google Health (OAuth de `accounts.google.com`, comprobado el 4 de diciembre de 2026). En producción, confirma con ROOK que Google Health está habilitada para tu cuenta.
 
 ### Whoop y Dexcom
 
