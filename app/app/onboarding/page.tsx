@@ -55,7 +55,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
                 <ProfileStep zones={timeZones()} defaults={{ fullName: profile.fullName ?? "", timeZone: profile.timeZone, locale: profile.locale }} />
               )}
               {step === 2 && <ConsentStep version={LEGAL.consentVersion} initial={consent?.scopes} />}
-              {step === 3 && <WearablesStep canConnect={canConnect} />}
+              {step === 3 && <WearablesStep canConnect={canConnect} profileId={profile.id} />}
               {step === 4 && <BiowStep />}
             </div>
           ) : (

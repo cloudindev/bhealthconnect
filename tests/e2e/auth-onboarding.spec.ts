@@ -39,7 +39,7 @@ test("login → onboarding completo → panel", async ({ page }) => {
 
   // 3. Wearables
   await expect(page.getByRole("heading", { name: "Conecta tus wearables" })).toBeVisible();
-  await page.getByRole("link", { name: "Continuar" }).click();
+  await page.getByRole("link", { name: "Saltar por ahora" }).click();
 
   // 4. biow → más tarde
   await expect(page.getByRole("heading", { name: "Vincula tu biow" })).toBeVisible();

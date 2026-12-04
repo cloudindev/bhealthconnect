@@ -41,4 +41,24 @@ export async function login(page: Page, email: string, password: string) {
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Contraseña", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Entrar" }).click();
+  await page.waitForURL((url) => !url.pathname.startsWith("/entrar"));
+}
+
+/** Crea una invitación con un token conocido (en producción el token solo viaja en el email). */
+export async function createTestInvite(email: string, name = "Invitada") {
+  const { createHash, randomBytes } = await import("node:crypto");
+  const token = randomBytes(32).toString("base64url");
+  const tokenHash = createHash("sha256").update(token).digest("hex");
+  const invite = await db().invite.create({ data: { email, name, tokenHash, expiresAt: new Date(Date.now() + 7 * 86_400_000) } });
+  return { invite, token };
+}
+
+/** Conecta una fuente API en modo mock pasando por la pantalla simulada del fabricante. */
+export async function connectMockSource(page: Page, source: string) {
+  await page.getByRole("button", { name: `Conectar ${source}` }).click();
+  await page.waitForURL(/\/connect\/mock-authorize/);
+  await page.getByRole("button", { name: "Autorizar" }).click();
+  await page.waitForURL(/\/connect\/callback\//);
+  await page.getByRole("heading", { name: `${source} conectado` }).waitFor();
+  await page.getByRole("link", { name: "Continuar" }).click();
 }
