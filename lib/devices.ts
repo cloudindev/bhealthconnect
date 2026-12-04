@@ -1,0 +1,162 @@
+/**
+ * Catálogo de wearables compatibles (vía ROOK). Fuente única para la landing,
+ * /dispositivos, la rejilla de conexión y el panel admin.
+ */
+
+export type ConnectMethod = "api" | "app";
+export type PillarKey = "sleep" | "physical" | "body";
+
+export type DeviceInfo = {
+  /** slug para URLs y claves */
+  id: string;
+  /** valor exacto de `data_source` en ROOK */
+  dataSource: string;
+  name: string;
+  method: ConnectMethod;
+  pillars: PillarKey[];
+  /** qué aporta, en lenguaje llano */
+  provides: { es: string; en: string };
+  /** requiere activar algo con ROOK → detrás de feature flag */
+  flag?: "FEATURE_WHOOP" | "FEATURE_DEXCOM";
+  /** solo para la UI: tipo de dispositivo */
+  kind: "watch" | "ring" | "band" | "phone" | "scale" | "sensor";
+};
+
+export const DEVICES: DeviceInfo[] = [
+  {
+    id: "garmin",
+    dataSource: "Garmin",
+    name: "Garmin",
+    method: "api",
+    kind: "watch",
+    pillars: ["sleep", "physical", "body"],
+    provides: {
+      es: "Sueño por fases, HRV, FC en reposo, pasos, intensidad, VO2max, estrés y Body Battery.",
+      en: "Sleep stages, HRV, resting HR, steps, intensity, VO2max, stress and Body Battery.",
+    },
+  },
+  {
+    id: "oura",
+    dataSource: "Oura",
+    name: "Oura",
+    method: "api",
+    kind: "ring",
+    pillars: ["sleep", "physical", "body"],
+    provides: {
+      es: "Sueño muy detallado, HRV nocturna, temperatura de la piel, FC en reposo y actividad.",
+      en: "Detailed sleep, nightly HRV, skin temperature, resting HR and activity.",
+    },
+  },
+  {
+    id: "fitbit",
+    dataSource: "Fitbit",
+    name: "Fitbit",
+    method: "api",
+    kind: "band",
+    pillars: ["sleep", "physical", "body"],
+    provides: {
+      es: "Sueño por fases, pasos, minutos activos, FC en reposo, SpO2 y peso (con báscula Aria).",
+      en: "Sleep stages, steps, active minutes, resting HR, SpO2 and weight (with Aria scale).",
+    },
+  },
+  {
+    id: "polar",
+    dataSource: "Polar",
+    name: "Polar",
+    method: "api",
+    kind: "watch",
+    pillars: ["sleep", "physical"],
+    provides: {
+      es: "Entrenamientos, FC, recuperación nocturna (Nightly Recharge), sueño y actividad diaria.",
+      en: "Workouts, HR, Nightly Recharge, sleep and daily activity.",
+    },
+  },
+  {
+    id: "withings",
+    dataSource: "Withings",
+    name: "Withings",
+    method: "api",
+    kind: "scale",
+    pillars: ["sleep", "physical", "body"],
+    provides: {
+      es: "Peso, composición corporal, tensión arterial, sueño (Sleep Analyzer) y actividad.",
+      en: "Weight, body composition, blood pressure, sleep (Sleep Analyzer) and activity.",
+    },
+  },
+  {
+    id: "whoop",
+    dataSource: "Whoop",
+    name: "Whoop",
+    method: "api",
+    kind: "band",
+    flag: "FEATURE_WHOOP",
+    pillars: ["sleep", "physical"],
+    provides: {
+      es: "Recuperación, HRV, esfuerzo diario y sueño.",
+      en: "Recovery, HRV, daily strain and sleep.",
+    },
+  },
+  {
+    id: "dexcom",
+    dataSource: "Dexcom",
+    name: "Dexcom",
+    method: "api",
+    kind: "sensor",
+    flag: "FEATURE_DEXCOM",
+    pillars: ["body"],
+    provides: {
+      es: "Glucosa continua (CGM).",
+      en: "Continuous glucose (CGM).",
+    },
+  },
+  {
+    id: "apple-health",
+    dataSource: "Apple Health",
+    name: "Apple Health",
+    method: "app",
+    kind: "phone",
+    pillars: ["sleep", "physical", "body"],
+    provides: {
+      es: "Todo lo que registran tu iPhone y tu Apple Watch: sueño, pasos, FC, HRV y más (vía app ROOK).",
+      en: "Everything your iPhone and Apple Watch track: sleep, steps, HR, HRV and more (via ROOK app).",
+    },
+  },
+  {
+    id: "health-connect",
+    dataSource: "Health Connect",
+    name: "Health Connect",
+    method: "app",
+    kind: "phone",
+    pillars: ["sleep", "physical", "body"],
+    provides: {
+      es: "Datos de Android, Samsung Health, Google Fit y otras apps compatibles (vía app ROOK).",
+      en: "Data from Android, Samsung Health, Google Fit and other compatible apps (via ROOK app).",
+    },
+  },
+];
+
+/** Prioridad por defecto para la vista combinada (sección 6). */
+export const SOURCE_PRIORITY = [
+  "Oura",
+  "Garmin",
+  "Whoop",
+  "Polar",
+  "Fitbit",
+  "Withings",
+  "Apple Health",
+  "Health Connect",
+  "Dexcom",
+] as const;
+
+export const API_SOURCES = DEVICES.filter((d) => d.method === "api").map((d) => d.dataSource);
+export const APP_SOURCES = DEVICES.filter((d) => d.method === "app").map((d) => d.dataSource);
+
+export function deviceBySource(dataSource: string): DeviceInfo | undefined {
+  const k = dataSource.toLowerCase();
+  return DEVICES.find((d) => d.dataSource.toLowerCase() === k || d.id === k);
+}
+
+/** Dispositivos visibles según los feature flags activos. */
+export function enabledDevices(flags: { FEATURE_WHOOP?: boolean; FEATURE_DEXCOM?: boolean }): DeviceInfo[] {
+  return DEVICES.filter((d) => !d.flag || flags[d.flag]);
+}

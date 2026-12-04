@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { usePlayWhenVisible } from "./use-play";
 import { ecgPath } from "./utils";
 
 /** Arco de sueño: se dibuja hasta `value` (0–1) con una luna. */
@@ -11,7 +12,7 @@ export function SleepArc({ value = 0.82, className }: { value?: number; classNam
   return (
     <svg viewBox="0 0 140 84" className={cn("h-auto w-full", className)} aria-hidden>
       <path d={d} fill="none" stroke="var(--border)" strokeWidth="8" strokeLinecap="round" />
-      <motion.path
+      <m.path
         d={d}
         fill="none"
         stroke="var(--brand-2)"
@@ -22,35 +23,31 @@ export function SleepArc({ value = 0.82, className }: { value?: number; classNam
         viewport={{ once: true }}
         transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
       />
-      <motion.path
-        d="M70 40a12 12 0 1 0 12 16 10 10 0 0 1-12-16z"
-        fill="var(--text)"
-        fillOpacity="0.85"
-        animate={reduce ? undefined : { opacity: [0.6, 1, 0.6] }}
-        transition={{ duration: 4, repeat: Infinity }}
-      />
+      <path d="M70 40a12 12 0 1 0 12 16 10 10 0 0 1-12-16z" fill="var(--text)" fillOpacity="0.85" className="loop loop-blink" />
     </svg>
   );
 }
 
 /** Línea de corazón: ECG pequeño en bucle. */
 export function HeartLine({ className }: { className?: string }) {
-  const reduce = useReducedMotion();
+  const [ref, play] = usePlayWhenVisible<HTMLDivElement>();
   return (
-    <svg viewBox="0 0 160 80" className={cn("h-auto w-full", className)} aria-hidden>
-      <path d={ecgPath(0, 160, 48, 0.55)} fill="none" stroke="var(--border)" strokeWidth="1.5" />
-      <motion.path
-        d={ecgPath(0, 160, 48, 0.55)}
-        fill="none"
-        stroke="var(--danger)"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        initial={{ pathLength: reduce ? 1 : 0 }}
-        animate={reduce ? undefined : { pathLength: [0, 1], opacity: [1, 1, 0] }}
-        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", repeatDelay: 0.3 }}
-      />
-    </svg>
+    <div ref={ref} data-play={play} className={className}>
+      <svg viewBox="0 0 160 80" className="h-auto w-full" aria-hidden>
+        <path d={ecgPath(0, 160, 48, 0.55)} fill="none" stroke="var(--border)" strokeWidth="1.5" />
+        <path
+          d={ecgPath(0, 160, 48, 0.55)}
+          pathLength={1}
+          fill="none"
+          stroke="var(--danger)"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="loop loop-draw"
+          style={{ ["--dur" as string]: "2.4s" }}
+        />
+      </svg>
+    </div>
   );
 }
 
@@ -65,7 +62,7 @@ export function StepRings({ values = [0.86, 0.64, 0.42], className }: { values?:
         return (
           <g key={i}>
             <circle cx="50" cy="50" r={r} fill="none" stroke="var(--border)" strokeWidth="7" />
-            <motion.circle
+            <m.circle
               cx="50"
               cy="50"
               r={r}
@@ -90,7 +87,7 @@ export function SuccessCheck({ className, size = 96 }: { className?: string; siz
   const reduce = useReducedMotion();
   return (
     <svg viewBox="0 0 96 96" width={size} height={size} className={className} role="img" aria-label="Completado">
-      <motion.circle
+      <m.circle
         cx="48"
         cy="48"
         r="44"
@@ -102,7 +99,7 @@ export function SuccessCheck({ className, size = 96 }: { className?: string; siz
         style={{ transformOrigin: "48px 48px", transformBox: "view-box" }}
         transition={{ pathLength: { duration: 0.6, ease: "easeOut" }, scale: { type: "spring", stiffness: 260, damping: 16 } }}
       />
-      <motion.path
+      <m.path
         d="M30 49 l12 12 l24 -26"
         fill="none"
         stroke="var(--brand)"

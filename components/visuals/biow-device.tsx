@@ -1,16 +1,16 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { cn } from "@/lib/utils";
+import { usePlayWhenVisible } from "./use-play";
 
 /**
  * Ilustración vectorial genérica y minimalista del regenerador biow (líneas finas).
  * `active` añade un halo pulsante (p. ej. al vincularse).
  */
 export function BiowDevice({ className, active = false }: { className?: string; active?: boolean }) {
-  const reduce = useReducedMotion();
+  const [ref, play] = usePlayWhenVisible<HTMLDivElement>();
   return (
-    <svg viewBox="0 0 240 280" className={cn("h-auto w-full", className)} role="img" aria-label="Dispositivo biow">
+    <div ref={ref} data-play={play} className={className}>
+    <svg viewBox="0 0 240 280" className="h-auto w-full" role="img" aria-label="Dispositivo biow">
       <defs>
         <radialGradient id="bd-halo" cx="50%" cy="42%" r="50%">
           <stop offset="0%" stopColor="var(--brand)" stopOpacity="0.4" />
@@ -23,16 +23,7 @@ export function BiowDevice({ className, active = false }: { className?: string; 
       </defs>
 
       {active && (
-        <motion.circle
-          cx="120"
-          cy="118"
-          r="110"
-          fill="url(#bd-halo)"
-          style={{ transformOrigin: "120px 118px", transformBox: "view-box" }}
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={reduce ? { opacity: 1 } : { opacity: [0.5, 1, 0.5], scale: [0.95, 1.05, 0.95] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-        />
+        <circle cx="120" cy="118" r="110" fill="url(#bd-halo)" className="loop loop-glow" />
       )}
 
       {/* cuerpo */}
@@ -43,7 +34,7 @@ export function BiowDevice({ className, active = false }: { className?: string; 
       <circle cx="120" cy="118" r="42" fill="none" stroke="var(--text)" strokeOpacity="0.18" />
       <circle cx="120" cy="118" r="30" fill="none" stroke="var(--text)" strokeOpacity="0.12" />
       {[0, 1, 2].map((i) => (
-        <motion.circle
+        <circle
           key={i}
           cx="120"
           cy="118"
@@ -51,10 +42,9 @@ export function BiowDevice({ className, active = false }: { className?: string; 
           fill="none"
           stroke="var(--brand)"
           strokeWidth="1"
-          style={{ transformOrigin: "120px 118px", transformBox: "view-box" }}
-          initial={{ opacity: active ? 0.8 : 0.35 }}
-          animate={reduce || !active ? undefined : { scale: [1, 2.3], opacity: [0.8, 0] }}
-          transition={{ duration: 2.4, delay: i * 0.8, repeat: Infinity, ease: "easeOut" }}
+          strokeOpacity={active ? 1 : 0.35}
+          className={active ? "loop loop-ping" : undefined}
+          style={active ? { animationDelay: `${i * 0.8}s` } : undefined}
         />
       ))}
       <circle cx="120" cy="118" r="7" fill={active ? "var(--brand)" : "var(--muted)"} />
@@ -70,5 +60,6 @@ export function BiowDevice({ className, active = false }: { className?: string; 
       {/* base */}
       <ellipse cx="120" cy="252" rx="78" ry="8" fill="#000" opacity="0.45" />
     </svg>
+    </div>
   );
 }

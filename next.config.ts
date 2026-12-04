@@ -27,7 +27,11 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Permite builds de verificación en otra carpeta sin romper `next dev`
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
+  // Metadatos siempre en <head> (no en streaming) para SEO y previsualizaciones
+  htmlLimitedBots: /.*/,
   experimental: {
     serverActions: { bodySizeLimit: "12mb" },
   },

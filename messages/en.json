@@ -1,1 +1,96 @@
-{}
+{
+  "nav": {
+    "product": "Product",
+    "how": "How it works",
+    "devices": "Devices",
+    "privacy": "Privacy",
+    "login": "Log in",
+    "signup": "Create account",
+    "dashboard": "Go to dashboard",
+    "menu": "Menu"
+  },
+  "hero": {
+    "eyebrow": "Works with Garmin, Oura, Fitbit, Apple Health and more",
+    "title": "Your health data, in one place.",
+    "subtitle": "Connect all your wearables once, link your biow and see how your sleep, HRV and recovery evolve. Nothing to reopen.",
+    "ctaPrimary": "Create free account",
+    "ctaSecondary": "How it works",
+    "trust": "Encrypted and hosted in the EU · Revocable consent"
+  },
+  "compat": { "title": "Works with the devices you already use" },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "Three steps. Just once.",
+    "subtitle": "Authorize each device once and your data arrives on its own, every day, in the background.",
+    "s1t": "Create your account",
+    "s1d": "Sign up in a minute or open the link we emailed you.",
+    "s2t": "Connect your devices",
+    "s2d": "Authorize your watch, ring or phone. Connect several to the same account.",
+    "s3t": "See your progress",
+    "s3d": "Sleep, HRV, activity and recovery in a clear dashboard with real trends."
+  },
+  "features": {
+    "eyebrow": "What you'll see",
+    "title": "Everything that matters, no noise.",
+    "sleepT": "Sleep",
+    "sleepD": "Stages, efficiency, timing and breathing, night after night.",
+    "hrvT": "HRV & heart",
+    "hrvD": "Your variability and resting HR against your own baseline.",
+    "activityT": "Activity",
+    "activityD": "Steps, intensity minutes, calories and VO2max.",
+    "recoveryT": "Recovery index",
+    "recoveryD": "A 0–100 number that sums up how you arrive at today."
+  },
+  "biow": {
+    "eyebrow": "Your biow, connected",
+    "title": "Link your biow to your account.",
+    "body": "Register your biow regenerator with its serial number and keep it next to your wearables. Soon you'll see how it influences your rest and recovery.",
+    "cta": "Link my biow",
+    "soon": "Coming soon: biow + wearables insights"
+  },
+  "privacy": {
+    "eyebrow": "Privacy first",
+    "title": "Your data is yours. Always.",
+    "p1t": "Encrypted in the EU",
+    "p1d": "Hosted in the European Union, encrypted in transit and at rest.",
+    "p2t": "Revocable consent",
+    "p2d": "You decide what you share and can withdraw consent anytime.",
+    "p3t": "Export or delete in one click",
+    "p3d": "Download all your data or delete your account from your dashboard.",
+    "more": "More about privacy & security"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "q1": "Which devices can I connect?",
+    "a1": "Garmin, Oura, Fitbit, Polar and Withings connect from your browser. Apple Health and Health Connect (Android) connect through the free ROOK app, our integration provider.",
+    "q2": "Do I need to open the app every day?",
+    "a2": "No. You authorize each device once and data arrives in the background.",
+    "q3": "Can I connect several wearables?",
+    "a3": "Yes. Connect several to the same account and choose your preferred source per metric.",
+    "q4": "What do you do with my data?",
+    "a4": "We only use it to show you your progress. We never sell it. Our integration provider only receives an anonymous identifier.",
+    "q5": "Is this a medical device?",
+    "a5": "No. It is wellness information and does not replace medical advice.",
+    "q6": "What about my biow?",
+    "a6": "For now you can link it to your account with its serial number. Features that relate it to your data are coming soon."
+  },
+  "cta": {
+    "title": "Start today. Your body is already producing the data.",
+    "button": "Create free account"
+  },
+  "footer": {
+    "tagline": "Wellbeing based on your own data.",
+    "legal": "Legal",
+    "privacyPolicy": "Privacy policy",
+    "terms": "Terms",
+    "cookies": "Cookies",
+    "security": "Privacy & security",
+    "support": "Support",
+    "language": "Language",
+    "disclaimer": "Wellness information, not a substitute for medical advice.",
+    "rights": "All rights reserved."
+  },
+  "common": {
+    "wellnessDisclaimer": "Wellness information, not a substitute for medical advice."
+  }
+}

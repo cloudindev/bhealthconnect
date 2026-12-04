@@ -1,1 +1,96 @@
-{}
+{
+  "nav": {
+    "product": "Producto",
+    "how": "Cómo funciona",
+    "devices": "Dispositivos",
+    "privacy": "Privacidad",
+    "login": "Entrar",
+    "signup": "Crear cuenta",
+    "dashboard": "Ir a mi panel",
+    "menu": "Menú"
+  },
+  "hero": {
+    "eyebrow": "Compatible con Garmin, Oura, Fitbit, Apple Health y más",
+    "title": "Tus datos de salud, en un solo lugar.",
+    "subtitle": "Conecta todos tus wearables una sola vez, vincula tu biow y descubre cómo evolucionan tu sueño, tu HRV y tu recuperación. Sin volver a abrir nada.",
+    "ctaPrimary": "Crear cuenta gratis",
+    "ctaSecondary": "Cómo funciona",
+    "trust": "Datos cifrados y alojados en la UE · Consentimiento revocable"
+  },
+  "compat": { "title": "Funciona con los dispositivos que ya usas" },
+  "how": {
+    "eyebrow": "Cómo funciona",
+    "title": "Tres pasos. Una sola vez.",
+    "subtitle": "Autorizas cada dispositivo una vez y tus datos llegan solos, cada día, en segundo plano.",
+    "s1t": "Crea tu cuenta",
+    "s1d": "Regístrate en un minuto o abre el enlace que te enviamos por email.",
+    "s2t": "Conecta tus dispositivos",
+    "s2d": "Autoriza tu reloj, anillo o móvil. Puedes conectar varios a la misma cuenta.",
+    "s3t": "Ve tu evolución",
+    "s3d": "Sueño, HRV, actividad y recuperación en un panel claro, con tendencias reales."
+  },
+  "features": {
+    "eyebrow": "Lo que verás",
+    "title": "Todo lo que importa, sin ruido.",
+    "sleepT": "Sueño",
+    "sleepD": "Fases, eficiencia, horarios y respiración, noche a noche.",
+    "hrvT": "HRV y corazón",
+    "hrvD": "Tu variabilidad y FC en reposo frente a tu propia línea base.",
+    "activityT": "Actividad",
+    "activityD": "Pasos, minutos por intensidad, calorías y VO2max.",
+    "recoveryT": "Índice de recuperación",
+    "recoveryD": "Un número de 0 a 100 que resume cómo llegas a hoy."
+  },
+  "biow": {
+    "eyebrow": "Tu biow, conectado",
+    "title": "Vincula tu biow a tu cuenta.",
+    "body": "Registra tu regenerador biow con su número de serie y tenlo junto a tus wearables. Muy pronto podrás ver cómo influye en tu descanso y tu recuperación.",
+    "cta": "Vincular mi biow",
+    "soon": "Próximamente: análisis biow + wearables"
+  },
+  "privacy": {
+    "eyebrow": "Privacidad primero",
+    "title": "Tus datos son tuyos. Siempre.",
+    "p1t": "Cifrados en la UE",
+    "p1d": "Alojamiento en la Unión Europea y cifrado en tránsito y en reposo.",
+    "p2t": "Consentimiento revocable",
+    "p2d": "Decides qué compartes. Puedes retirar tu consentimiento cuando quieras.",
+    "p3t": "Exporta o borra en un clic",
+    "p3d": "Descarga todos tus datos o elimina tu cuenta desde tu panel.",
+    "more": "Más sobre privacidad y seguridad"
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "q1": "¿Qué dispositivos puedo conectar?",
+    "a1": "Garmin, Oura, Fitbit, Polar y Withings se conectan desde el navegador. Apple Health y Health Connect (Android) se conectan con la app gratuita de ROOK, nuestro proveedor de integración.",
+    "q2": "¿Tengo que abrir la app cada día?",
+    "a2": "No. Autorizas cada dispositivo una vez y los datos llegan en segundo plano.",
+    "q3": "¿Puedo conectar varios wearables?",
+    "a3": "Sí. Puedes conectar varios a la misma cuenta y elegir qué fuente prefieres para cada métrica.",
+    "q4": "¿Qué hacéis con mis datos?",
+    "a4": "Solo los usamos para mostrarte tu evolución. Nunca los vendemos. Al proveedor de integración solo le enviamos un identificador anónimo.",
+    "q5": "¿Es un producto sanitario?",
+    "a5": "No. Es información de bienestar y no sustituye el consejo médico.",
+    "q6": "¿Qué pasa con mi biow?",
+    "a6": "De momento puedes vincularlo a tu cuenta con su número de serie. Pronto habrá funciones que lo relacionen con tus datos."
+  },
+  "cta": {
+    "title": "Empieza hoy. Tu cuerpo ya está generando los datos.",
+    "button": "Crear cuenta gratis"
+  },
+  "footer": {
+    "tagline": "Bienestar basado en tus propios datos.",
+    "legal": "Legal",
+    "privacyPolicy": "Política de privacidad",
+    "terms": "Términos",
+    "cookies": "Cookies",
+    "security": "Privacidad y seguridad",
+    "support": "Soporte",
+    "language": "Idioma",
+    "disclaimer": "Información de bienestar, no sustituye consejo médico.",
+    "rights": "Todos los derechos reservados."
+  },
+  "common": {
+    "wellnessDisclaimer": "Información de bienestar, no sustituye consejo médico."
+  }
+}

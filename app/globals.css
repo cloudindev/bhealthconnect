@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 /* =====================================================================
    biow Health Connect — tokens de diseño (modo oscuro único)
@@ -176,15 +177,41 @@
   }
 }
 
-/* Grano SVG muy suave sobre el fondo */
-.grain::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+/* Grano SVG muy suave sobre el fondo (estático, sin capa superpuesta) */
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.035 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* =====================================================================
+   Bucles decorativos en CSS (sin JS por frame). Solo se reproducen
+   mientras el visual está en pantalla: <div data-play="true|false">.
+   ===================================================================== */
+[data-play="false"] .loop,
+[data-play="false"].loop { animation-play-state: paused; }
+
+.loop { transform-box: fill-box; transform-origin: center; will-change: transform, opacity; }
+.loop-breathe { animation: breathe 5.5s ease-in-out infinite; }
+.loop-ping { animation: ping-ring 2.4s ease-out infinite; }
+.loop-float { animation: float-y 6s ease-in-out infinite; }
+.loop-glow { animation: glow 3s ease-in-out infinite; }
+.loop-wave { animation: wave-x var(--dur, 24s) linear infinite; transform-box: view-box; transform-origin: 0 0; }
+.loop-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw-path var(--dur, 3.2s) ease-in-out infinite; }
+.loop-travel { animation: travel var(--dur, 2.2s) ease-in infinite; transform-box: view-box; transform-origin: 0 0; }
+.loop-blink { animation: blink 4s ease-in-out infinite; }
+
+@keyframes breathe { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.055); opacity: .45; } }
+@keyframes ping-ring { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.3); opacity: 0; } }
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes glow { 0%, 100% { opacity: .5; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
+@keyframes wave-x { from { transform: translateX(0); } to { transform: translateX(-1200px); } }
+@keyframes draw-path { 0% { stroke-dashoffset: 1; opacity: 1; } 70% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes travel { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)); opacity: 0; } }
+@keyframes blink { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .loop { animation: none !important; }
+  .loop-draw { stroke-dashoffset: 0; opacity: 1; }
+  .loop-travel { opacity: 0; }
 }
 
 /* Accesibilidad: sin movimiento si el usuario lo pide */
@@ -196,3 +223,7 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* FAQ: apertura suave de <details> */
+details[open] > .faq-answer { animation: faq-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes faq-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }

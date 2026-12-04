@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { usePlayWhenVisible } from "./use-play";
 import { sinePath } from "./utils";
 
 const WAVES = [
@@ -13,16 +13,15 @@ const WAVES = [
 
 /** Ondas sinusoidales superpuestas que se desplazan lentamente (fondo de secciones). */
 export function SignalWaves({ className }: { className?: string }) {
-  const reduce = useReducedMotion();
+  const [ref, play] = usePlayWhenVisible<HTMLDivElement>();
   return (
-    <div className={cn("pointer-events-none overflow-hidden", className)} aria-hidden>
+    <div ref={ref} data-play={play} className={cn("pointer-events-none overflow-hidden", className)} aria-hidden>
       <svg viewBox="0 0 1200 200" preserveAspectRatio="none" className="h-full w-full">
         {WAVES.map((w, i) => {
-          // El trazado mide 2× el ancho y una longitud de onda entera divide 1200,
-          // así el desplazamiento de -1200 es un bucle perfecto.
+          // 2× de ancho y longitud de onda que divide 1200 → desplazar -1200 es un bucle perfecto
           const len = 1200 / Math.round(1200 / w.len);
           return (
-            <motion.path
+            <path
               key={i}
               d={sinePath({ width: 2400, height: 200, amplitude: w.amp, wavelength: len, step: 10 })}
               fill="none"
@@ -30,8 +29,8 @@ export function SignalWaves({ className }: { className?: string }) {
               strokeOpacity={w.opacity}
               strokeWidth={w.width}
               vectorEffect="non-scaling-stroke"
-              animate={reduce ? undefined : { x: [0, -1200] }}
-              transition={{ duration: w.dur, repeat: Infinity, ease: "linear" }}
+              className="loop loop-wave"
+              style={{ ["--dur" as string]: `${w.dur}s` }}
             />
           );
         })}

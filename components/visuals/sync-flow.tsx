@@ -1,6 +1,7 @@
 "use client";
 
 import { useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 import { DashboardIcon, WatchIcon } from "./device-icons";
 
@@ -9,10 +10,19 @@ const PATH = "M110 110 C 220 30, 300 190, 400 110 S 580 30, 690 110";
 /** Partículas que viajan desde el wearable hasta el dashboard (cómo funciona). */
 export function SyncFlow({ className }: { className?: string }) {
   const reduce = useReducedMotion();
+  const ref = useRef<SVGSVGElement>(null);
+  // SMIL: pausar las partículas fuera de pantalla
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? el.unpauseAnimations() : el.pauseAnimations()));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const particles = Array.from({ length: 7 }, (_, i) => i);
 
   return (
-    <svg viewBox="0 0 800 220" className={cn("h-auto w-full", className)} role="img" aria-label="Los datos viajan desde tu wearable a tu panel">
+    <svg ref={ref} viewBox="0 0 800 220" className={cn("h-auto w-full", className)} role="img" aria-label="Los datos viajan desde tu wearable a tu panel">
       <defs>
         <linearGradient id="sf-line" x1="0" x2="1">
           <stop offset="0%" stopColor="var(--brand)" stopOpacity="0.15" />

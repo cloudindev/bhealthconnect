@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
+import { usePlayWhenVisible } from "./use-play";
 import { BandIcon, PhoneIcon, RingIcon, WatchIcon } from "./device-icons";
 
 const C = 240;
@@ -19,11 +20,13 @@ const SATELLITES = [
 export function DeviceConstellation({ className }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const [playRef, play] = usePlayWhenVisible<HTMLDivElement>();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
   const draw = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [0, 1]);
 
   return (
     <div ref={ref} className={className}>
+    <div ref={playRef} data-play={play}>
     <svg viewBox="0 0 480 480" className="h-auto w-full" role="img" aria-label="Wearables sincronizando con biow">
       <defs>
         <radialGradient id="dc-core" cx="50%" cy="50%" r="50%">
@@ -37,7 +40,7 @@ export function DeviceConstellation({ className }: { className?: string }) {
 
       {SATELLITES.map((s, i) => (
         <g key={s.label}>
-          <motion.line
+          <m.line
             x1={C}
             y1={C}
             x2={s.x}
@@ -47,47 +50,34 @@ export function DeviceConstellation({ className }: { className?: string }) {
             strokeWidth="1"
             style={{ pathLength: draw }}
           />
-          {!reduce && (
-            <motion.circle
-              r="2.5"
-              fill="var(--brand)"
-              initial={{ cx: s.x, cy: s.y, opacity: 0 }}
-              animate={{ cx: [s.x, C], cy: [s.y, C], opacity: [0, 1, 0] }}
-              transition={{ duration: 2.2, delay: i * 0.55, repeat: Infinity, repeatDelay: 1.2, ease: "easeIn" }}
-            />
-          )}
+          <circle
+            cx={s.x}
+            cy={s.y}
+            r="2.5"
+            fill="var(--brand)"
+            className="loop loop-travel"
+            style={{ ["--tx" as string]: `${C - s.x}px`, ["--ty" as string]: `${C - s.y}px`, animationDelay: `${i * 0.55}s`, animationDuration: "3.4s" }}
+          />
         </g>
       ))}
 
       <circle cx={C} cy={C} r="90" fill="url(#dc-core)" />
-      <motion.circle
-        cx={C}
-        cy={C}
-        r="44"
-        fill="var(--surface)"
-        stroke="var(--brand)"
-        strokeOpacity="0.7"
-        style={{ transformOrigin: `${C}px ${C}px`, transformBox: "view-box" }}
-        animate={reduce ? undefined : { scale: [1, 1.04, 1] }}
-        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-      />
+      <circle cx={C} cy={C} r="44" fill="var(--surface)" stroke="var(--brand)" strokeOpacity="0.7" />
+      <circle cx={C} cy={C} r="44" fill="none" stroke="var(--brand)" strokeOpacity="0.5" className="loop loop-ping" style={{ animationDuration: "3.2s" }} />
       <text x={C} y={C + 6} textAnchor="middle" fill="var(--text)" fontSize="20" fontWeight="600" letterSpacing="-0.5" fontFamily="var(--font-geist-sans)">
         biow
       </text>
 
       {SATELLITES.map((s, i) => (
-        <motion.g
-          key={`sat-${s.label}`}
-          animate={reduce ? undefined : { y: [0, -6, 0] }}
-          transition={{ duration: 4 + i * 0.6, repeat: Infinity, ease: "easeInOut" }}
-        >
+        <g key={`sat-${s.label}`} className="loop loop-float" style={{ animationDuration: `${4 + i * 0.6}s` }}>
           <circle cx={s.x} cy={s.y} r="32" fill="var(--surface-2)" stroke="var(--border)" />
           <g color="var(--text)">
             <s.Icon x={s.x - 16} y={s.y - 16} size={32} />
           </g>
-        </motion.g>
+        </g>
       ))}
     </svg>
+    </div>
     </div>
   );
 }
