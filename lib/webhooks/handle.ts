@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { processDataPayload, processNotificationPayload, storeRaw } from "@/lib/ingest/process";
 import { rateLimit } from "@/lib/ratelimit";
 import { rookConfig } from "@/lib/rook/config";
+import { DISCARDED_STRUCTURES } from "@/lib/rook/normalize";
 import { rookDocument, rookNotification } from "@/lib/rook/schemas";
 import { MAX_WEBHOOK_BYTES, verifyWebhook } from "./verify";
 
@@ -50,6 +51,8 @@ export async function handleRookWebhook(req: Request, kind: "data" | "notificati
     return json(verdict.status, { error: verdict.reason });
   }
   if (verdict.warning) console.warn(`[webhook:${kind}] ${verdict.warning}`);
+  // ROOK Scores / Signals: no los usamos; 200 para que ROOK no reintente, sin guardar nada
+  if (typeof body.data_structure === "string" && DISCARDED_STRUCTURES.has(body.data_structure)) return json(200, { ok: true, ignored: "not_used" });
 
   const userId = typeof body.user_id === "string" ? body.user_id : "";
   const profile = userId ? await db.profile.findUnique({ where: { rookUserId: userId }, select: { id: true, deletedAt: true } }) : null;

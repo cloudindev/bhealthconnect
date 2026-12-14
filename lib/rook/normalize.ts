@@ -251,12 +251,18 @@ export function deviceNamesOf(doc: unknown): string[] {
 /** data_structure que se aceptan pero no se normalizan. */
 export const IGNORED_STRUCTURES = new Set(["clinical_ready"]);
 
+/**
+ * Productos de ROOK que biow no usa (ROOK Scores y ROOK Signals): llegan por el mismo
+ * webhook si están activos en el portal. Se responden 200 y no se guardan.
+ */
+export const DISCARDED_STRUCTURES = new Set(["health_score", "alert_summary", "alert_event"]);
+
 export function normalizeDocument(doc: unknown): NormalizeResult {
   if (!isObj(doc) || typeof doc.data_structure !== "string") return { ok: false, error: "documento sin data_structure" };
   const ds = doc.data_structure;
   // Exportación FHIR de ROOK (clinical_ready): repite datos que ya llegan como resúmenes.
   // Se guarda el raw pero no aporta métricas; no es un error.
-  if (IGNORED_STRUCTURES.has(ds)) return { ok: true, summary: null, events: [] };
+  if (IGNORED_STRUCTURES.has(ds) || DISCARDED_STRUCTURES.has(ds)) return { ok: true, summary: null, events: [] };
   const pillar = pillarOfStructure(ds, doc);
   if (!pillar) return { ok: false, error: `data_structure desconocido: ${ds}` };
   const pillarObj = doc[PILLAR_KEY[pillar]];

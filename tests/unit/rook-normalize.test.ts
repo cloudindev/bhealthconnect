@@ -175,3 +175,11 @@ describe("resúmenes combinados de varias fuentes", () => {
     expect(r.ok && r.partials).toBeUndefined();
   });
 });
+
+describe("productos de ROOK que no usamos", () => {
+  it("Scores y Signals no generan métricas ni errores", () => {
+    for (const ds of ["health_score", "alert_summary", "alert_event"]) {
+      expect(normalizeDocument({ data_structure: ds, user_id: "u" })).toEqual({ ok: true, summary: null, events: [] });
+    }
+  });
+});
