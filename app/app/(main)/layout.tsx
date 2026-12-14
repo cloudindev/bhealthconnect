@@ -2,6 +2,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { Sidebar } from "@/components/app/sidebar";
 import type { SwitcherDevice } from "@/components/app/device-switcher";
+import { pickSource } from "@/lib/analytics/combine";
+import { loadMetricRows } from "@/lib/analytics/data";
 import { SOURCE_COOKIE } from "@/lib/analytics/source-cookie";
 import { requireUser } from "@/lib/auth/guards";
 import { listConnections } from "@/lib/connections";
@@ -10,10 +12,11 @@ import { deviceBySource } from "@/lib/devices";
 export default async function AppMainLayout({ children }: { children: React.ReactNode }) {
   const profile = await requireUser({ next: "/app" });
   if (!profile.onboardedAt) redirect("/app/onboarding");
-  const [connections, jar] = await Promise.all([listConnections(profile.id), cookies()]);
+  const [connections, jar, { sources, prefs }] = await Promise.all([listConnections(profile.id), cookies(), loadMetricRows(profile.id)]);
   const devices: SwitcherDevice[] = connections.map((c) => ({ source: c.dataSource, kind: deviceBySource(c.dataSource)?.kind ?? "watch", status: c.status, isPrimary: c.isPrimary }));
   const remembered = jar.get(SOURCE_COOKIE)?.value;
-  const selected = remembered && devices.some((d) => d.source === decodeURIComponent(remembered)) ? decodeURIComponent(remembered) : null;
+  // Mismo criterio que getDashboard: el recordado, si no el principal, si no el primero
+  const selected = pickSource(sources, remembered ? decodeURIComponent(remembered) : null, prefs.primary);
   return (
     <div className="lg:flex">
       <Sidebar

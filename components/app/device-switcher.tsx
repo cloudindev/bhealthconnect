@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useOptimistic, useTransition } from "react";
-import { Layers, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { DeviceGlyph } from "@/components/connect/device-glyph";
 import { setSourceAction } from "@/app/app/(main)/source-actions";
@@ -12,7 +12,10 @@ import { cn } from "@/lib/utils";
 
 export type SwitcherDevice = { source: string; kind: DeviceInfo["kind"]; status: string; isPrimary: boolean };
 
-/** Selector de dispositivo bajo el logo: filtra todo el panel por el dispositivo elegido. */
+/**
+ * Selector de dispositivo bajo el logo: todo el panel muestra los datos de uno solo. No hay
+ * vista combinada: cada dispositivo puede ser de otra persona y sus datos no son comparables.
+ */
 export function DeviceSwitcher({ devices, selected, onPick }: { devices: SwitcherDevice[]; selected: string | null; onPick?: () => void }) {
   const router = useRouter();
   const path = usePathname();
@@ -20,7 +23,7 @@ export function DeviceSwitcher({ devices, selected, onPick }: { devices: Switche
   const [pending, start] = useTransition();
   const [current, setCurrent] = useOptimistic(sp.get("source") ?? selected);
 
-  const pick = (source: string | null) =>
+  const pick = (source: string) =>
     start(async () => {
       setCurrent(source);
       const r = await callAction(() => setSourceAction(source));
@@ -34,10 +37,10 @@ export function DeviceSwitcher({ devices, selected, onPick }: { devices: Switche
       }
     });
 
-  const item = (key: string | null, label: string, icon: React.ReactNode, extra?: React.ReactNode) => {
+  const item = (key: string, label: string, icon: React.ReactNode, extra?: React.ReactNode) => {
     const active = current === key;
     return (
-      <li key={key ?? "all"}>
+      <li key={key}>
         <button
           type="button"
           role="radio"
@@ -64,7 +67,6 @@ export function DeviceSwitcher({ devices, selected, onPick }: { devices: Switche
         Ver datos de {pending && <Loader2 className="size-3 animate-spin" aria-label="Cambiando" />}
       </p>
       <ul role="radiogroup" aria-label="Ver datos de" className="space-y-0.5">
-        {item(null, "Todos", <Layers className="size-4 shrink-0" aria-hidden />)}
         {devices.map((d) =>
           item(
             d.source,

@@ -62,7 +62,7 @@ export default async function DevicesPage({ searchParams }: { searchParams: Prom
         <h2 id="add" className="mb-1 text-xl font-medium">
           Añadir un dispositivo
         </h2>
-        <p className="mb-5 text-sm text-muted-foreground">Puedes conectar varios a la misma cuenta y elegir cuál prefieres para cada métrica en Ajustes.</p>
+        <p className="mb-5 text-sm text-muted-foreground">Puedes conectar varios a la misma cuenta. El panel muestra los datos de uno cada vez: elígelo en «Ver datos de», en el menú lateral.</p>
         {!canConnect && (
           <p className="mb-4 rounded-2xl border bg-card p-4 text-sm text-muted-foreground">
             Necesitamos tu consentimiento para conectar wearables.{" "}

@@ -5,7 +5,7 @@ import type { Profile } from "@prisma/client";
 import { db } from "@/lib/db";
 import { localDate } from "@/lib/cron/auth";
 import type { NumericMetricKey } from "@/lib/rook/normalize";
-import { combinedSeries, sourceOrder, type MetricRow, type SourcePrefs } from "./combine";
+import { combinedSeries, pickSource, sourceOrder, type MetricRow, type SourcePrefs } from "./combine";
 import { parseRange, type DateRange } from "./range";
 import { groupList, missingGroups, sampleRows, SAMPLE_SOURCE, type MetricGroup } from "./sample";
 import { SOURCE_COOKIE } from "./source-cookie";
@@ -36,10 +36,10 @@ export async function getDashboard(profile: Pick<Profile, "id" | "timeZone">, sp
   const { rows: realRows, prefs, sources } = await loadMetricRows(profile.id);
   const today = localDate(profile.timeZone);
   const range: DateRange = parseRange(sp, today);
-  // ?source= manda; si no, la fuente recordada (selector de la barra lateral). "all" = vista combinada.
+  // Siempre un dispositivo: ?source=, si no el recordado (barra lateral), si no el principal
   const remembered = opts.rememberSource === false ? undefined : (await cookies()).get(SOURCE_COOKIE)?.value;
   const wanted = sp.source ?? (remembered ? decodeURIComponent(remembered) : undefined);
-  const source = wanted && sources.includes(wanted) ? wanted : null;
+  const source = pickSource(sources, wanted, prefs.primary);
 
   // Apartados sin ningún dato para la selección → datos de ejemplo (no se guardan; la UI lo avisa)
   const missing: MetricGroup[] = realRows.length || sources.length ? missingGroups(realRows, source) : [];
@@ -48,7 +48,7 @@ export async function getDashboard(profile: Pick<Profile, "id" | "timeZone">, sp
     ? [...realRows, ...sampleRows({ seed: profile.id, endDate: today, days: Math.max(sampleDays, 120), groups: missing, source: source ?? SAMPLE_SOURCE })]
     : realRows;
 
-  /** Serie completa (todo el histórico) de una métrica, combinada o de la fuente elegida. */
+  /** Serie completa (todo el histórico) de una métrica del dispositivo elegido (sin dispositivos: la de ejemplo). */
   const full = (metric: NumericMetricKey): Point[] => combinedSeries(rows, metric, prefs, source ?? undefined).map(({ date, value }) => ({ date, value }));
   const inRange = (pts: Point[]) => pts.filter((p) => p.date >= range.from && p.date <= range.to);
 
@@ -71,8 +71,6 @@ export async function getDashboard(profile: Pick<Profile, "id" | "timeZone">, sp
       return g.length ? { groups: g, text: groupList(g), source } : null;
     },
     full,
-    /** Serie completa de una métrica de una fuente concreta (solo datos reales). */
-    fullFrom: (metric: NumericMetricKey, src: string): Point[] => combinedSeries(realRows, metric, prefs, src).map(({ date, value }) => ({ date, value })),
     inRange,
     stat,
     /** Filas del rango (para gráficos de varias métricas del mismo día, p. ej. fases de sueño). */

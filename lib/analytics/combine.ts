@@ -53,3 +53,14 @@ export function combinedSeries(rows: MetricRow[], metric: NumericMetricKey, pref
 export function mean(xs: number[]): number | null {
   return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
 }
+
+/**
+ * Dispositivo cuyos datos se muestran. No hay vista combinada: un dispositivo puede ser de
+ * otra persona y sus medidas no son comparables. Gana el pedido (si existe), luego el
+ * principal y luego el primero en el orden recomendado (`sources` ya viene ordenado).
+ */
+export function pickSource(sources: string[], wanted?: string | null, primary?: string | null): string | null {
+  if (wanted && sources.includes(wanted)) return wanted;
+  if (primary && sources.includes(primary)) return primary;
+  return sources[0] ?? null;
+}

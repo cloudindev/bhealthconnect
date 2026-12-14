@@ -45,3 +45,15 @@ describe("combine: pillar preference", () => {
     expect(combinedSeries([...r].reverse(), "restingHr").map((p) => p.value)).toEqual([52, 61]);
   });
 });
+
+describe("dispositivo seleccionado (sin vista combinada)", () => {
+  it("el pedido, si no el principal, si no el primero", async () => {
+    const { pickSource } = await import("@/lib/analytics/combine");
+    const sources = ["Fitbit", "Apple Health"];
+    expect(pickSource(sources, "Apple Health", "Fitbit")).toBe("Apple Health");
+    expect(pickSource(sources, "Garmin", "Fitbit")).toBe("Fitbit");
+    expect(pickSource(sources, null, null)).toBe("Fitbit");
+    expect(pickSource(sources, undefined, "Oura")).toBe("Fitbit");
+    expect(pickSource([], "Fitbit", "Fitbit")).toBeNull();
+  });
+});

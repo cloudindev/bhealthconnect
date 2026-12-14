@@ -133,7 +133,7 @@ export async function weeklyJob(now = new Date()) {
   const prevStart = new Date(now.getTime() - 14 * 86_400_000).toISOString().slice(0, 10);
   const profiles = await db.profile.findMany({
     where: { ...active, consents: { some: { withdrawnAt: null } }, dailyMetrics: { some: { date: { gte: new Date(start) } } } },
-    select: { id: true, email: true, fullName: true, notificationPrefs: true, sourcePreferences: true, consents: true, connections: { where: { isPrimary: true }, select: { dataSource: true } } },
+    select: { id: true, email: true, fullName: true, notificationPrefs: true, consents: true, connections: { where: { isPrimary: true }, select: { dataSource: true } } },
   });
   const range = `${new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(start))} – ${new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(end))}`;
   const stats = { eligible: 0, sent: 0 };
@@ -141,12 +141,17 @@ export async function weeklyJob(now = new Date()) {
   stats.eligible = eligible.length;
   await forEachLimited(eligible, 4, deadline, async (p) => {
     const rows = await db.dailyMetric.findMany({ where: { profileId: p.id, date: { gte: new Date(prevStart), lte: new Date(end) } }, select: { date: true, source: true, metrics: true } });
+    // Un solo dispositivo (el principal o, si no hay, el que más datos tiene): sin mezclar fuentes
+    const count = new Map<string, number>();
+    for (const r of rows) count.set(r.source, (count.get(r.source) ?? 0) + 1);
+    const primary = p.connections[0]?.dataSource;
+    const source = primary && count.has(primary) ? primary : [...count].sort((a, b) => b[1] - a[1])[0]?.[0];
     const kpis = weeklyKpis(
-      rows.map((r) => ({ date: r.date.toISOString().slice(0, 10), source: r.source, metrics: r.metrics as Record<string, unknown> })),
+      rows.filter((r) => r.source === source).map((r) => ({ date: r.date.toISOString().slice(0, 10), source: r.source, metrics: r.metrics as Record<string, unknown> })),
       start,
       end,
       prevStart,
-      { primary: p.connections[0]?.dataSource, perMetric: (p.sourcePreferences ?? {}) as Record<string, string> },
+      { primary: source },
     );
     if (!kpis.length) return;
     const r = await sendEmail({

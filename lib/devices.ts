@@ -147,7 +147,7 @@ export const DEVICES: DeviceInfo[] = [
   },
 ];
 
-/** Prioridad por defecto para la vista combinada (sección 6). */
+/** Orden recomendado de las fuentes: decide el dispositivo por defecto si no hay principal. */
 export const SOURCE_PRIORITY = [
   "Oura",
   "Garmin",

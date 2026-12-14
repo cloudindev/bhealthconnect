@@ -5,8 +5,6 @@ import { cookies } from "next/headers";
 import { after } from "next/server";
 import { z } from "zod";
 import { LOCALE_COOKIE } from "@/i18n/config";
-import { loadMetricRows } from "@/lib/analytics/data";
-import { PREF_METRICS } from "@/lib/analytics/prefs";
 import { assertUser } from "@/lib/auth/guards";
 import { db } from "@/lib/db";
 import { syncRookTimeZone } from "@/lib/rook/sync";
@@ -44,19 +42,6 @@ export async function setBodyFigureAction(figure: "female" | "male"): Promise<{ 
   await db.profile.update({ where: { id: profile.id }, data: { bodyFigure: v.data } });
   revalidatePath("/app", "layout");
   return { ok: true };
-}
-
-export async function saveSourcePreferences(_prev: SettingsState, form: FormData): Promise<SettingsState> {
-  const profile = await assertUser();
-  const { sources } = await loadMetricRows(profile.id);
-  const prefs: Record<string, string> = {};
-  for (const m of PREF_METRICS) {
-    const v = form.get(m.key);
-    if (typeof v === "string" && v && sources.includes(v)) prefs[m.key] = v;
-  }
-  await db.profile.update({ where: { id: profile.id }, data: { sourcePreferences: prefs } });
-  revalidatePath("/app", "layout");
-  return { ok: true, message: "Preferencias de fuente guardadas" };
 }
 
 export async function saveNotificationPrefs(_prev: SettingsState, form: FormData): Promise<SettingsState> {

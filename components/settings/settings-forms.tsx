@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import Link from "next/link";
 import { Field, FormMessage, SubmitButton } from "@/components/auth/form-bits";
 import { Input } from "@/components/ui/input";
-import { saveNotificationPrefs, saveProfileSettings, saveSourcePreferences, type SettingsState } from "@/app/app/(main)/ajustes/actions";
+import { saveNotificationPrefs, saveProfileSettings, type SettingsState } from "@/app/app/(main)/ajustes/actions";
 
 function useToast(state: SettingsState) {
   useEffect(() => {
@@ -52,35 +52,6 @@ export function ProfileSettings({ defaults, zones }: { defaults: { fullName: str
       <div className="sm:col-span-2">
         <SubmitButton className="sm:w-auto sm:px-8">Guardar perfil</SubmitButton>
       </div>
-    </form>
-  );
-}
-
-export function SourceSettings({ metrics, sources, current, primary }: { metrics: Array<{ key: string; label: string }>; sources: string[]; current: Record<string, string>; primary: string | null }) {
-  const [state, action] = useActionState(saveSourcePreferences, {});
-  useToast(state);
-  if (sources.length < 2)
-    return <p className="text-sm text-muted-foreground">Cuando tengas datos de más de un wearable podrás elegir cuál usar para cada métrica.</p>;
-  return (
-    <form action={action} className="space-y-5">
-      <p className="text-sm text-muted-foreground">
-        En la vista combinada usamos, para cada métrica: tu preferencia de aquí; si no hay, tu wearable principal{primary ? ` (${primary})` : ""}; y si no, el orden recomendado.
-      </p>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {metrics.map((m) => (
-          <Field key={m.key} id={`pref-${m.key}`} label={m.label}>
-            <select id={`pref-${m.key}`} name={m.key} defaultValue={current[m.key] ?? ""} className={select}>
-              <option value="">Automática</option>
-              {sources.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-          </Field>
-        ))}
-      </div>
-      <SubmitButton className="sm:w-auto sm:px-8">Guardar preferencias</SubmitButton>
     </form>
   );
 }

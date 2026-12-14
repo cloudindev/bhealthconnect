@@ -11,7 +11,7 @@ import { METRICS, type MetricMeta } from "./metrics";
 export type MetricGroup = MetricMeta["group"];
 export const METRIC_GROUPS: MetricGroup[] = ["Sueño", "Corazón", "Actividad", "Cuerpo"];
 
-/** Fuente ficticia de las filas de ejemplo en la vista combinada (va la última en prioridad). */
+/** Fuente ficticia de las filas de ejemplo cuando la cuenta aún no tiene ningún dispositivo. */
 export const SAMPLE_SOURCE = "Ejemplo";
 
 function keysOf(group: MetricGroup): MetricKey[] {

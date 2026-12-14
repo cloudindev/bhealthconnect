@@ -21,7 +21,7 @@ test("panel con 90 días de varios wearables: KPIs, selector de fuente, páginas
   // Widgets junto a la figura: seleccionar uno lo resalta en el holograma
   const kpis = page.getByRole("button", { name: /^Pasos:/ });
   await expect(kpis).toBeVisible();
-  const combined = await kpis.getAttribute("aria-label");
+  const fromPrimary = await kpis.getAttribute("aria-label");
   await expect(page.getByRole("region", { name: "Tu evolución" })).toBeVisible();
   const hr = page.getByRole("button", { name: /^FC en reposo:/ });
   await hr.click();
@@ -33,12 +33,13 @@ test("panel con 90 días de varios wearables: KPIs, selector de fuente, páginas
   await page.reload();
   await expect(page.getByRole("radiogroup", { name: "Figura" }).getByRole("radio", { name: "Mujer" })).toHaveAttribute("aria-checked", "true");
 
-  // Selector de dispositivo en la barra lateral: cambia los valores y se recuerda entre páginas
+  // Selector de dispositivo: sin vista combinada; por defecto el principal (Oura). Cambia los valores y se recuerda
   const devices = page.getByRole("radiogroup", { name: "Ver datos de" }).first();
-  await expect(devices.getByRole("radio", { name: "Todos" })).toHaveAttribute("aria-checked", "true");
+  await expect(devices.getByRole("radio", { name: "Todos" })).toHaveCount(0);
+  await expect(devices.getByRole("radio", { name: "Oura" })).toHaveAttribute("aria-checked", "true");
   await devices.getByRole("radio", { name: "Garmin" }).click();
   await expect(devices.getByRole("radio", { name: "Garmin" })).toHaveAttribute("aria-checked", "true");
-  await expect.poll(async () => page.getByRole("button", { name: /^Pasos:/ }).getAttribute("aria-label")).not.toBe(combined);
+  await expect.poll(async () => page.getByRole("button", { name: /^Pasos:/ }).getAttribute("aria-label")).not.toBe(fromPrimary);
   await expect(page.getByText("de Garmin")).toBeVisible();
   await page.getByRole("link", { name: "Sueño" }).first().click();
   await expect(page.getByRole("radiogroup", { name: "Ver datos de" }).first().getByRole("radio", { name: "Garmin" })).toHaveAttribute("aria-checked", "true");
@@ -48,9 +49,9 @@ test("panel con 90 días de varios wearables: KPIs, selector de fuente, páginas
   await expect(page.getByRole("status").filter({ hasText: "Datos de ejemplo en actividad" })).toBeVisible();
   expect(await db().dailyMetric.count({ where: { profileId: profile.id, source: { in: ["Ejemplo", "Withings"] }, pillar: "PHYSICAL" } })).toBe(0);
 
-  // Volver a «Todos»
-  await page.getByRole("radiogroup", { name: "Ver datos de" }).first().getByRole("radio", { name: "Todos" }).click();
-  await expect(page.getByRole("radiogroup", { name: "Ver datos de" }).first().getByRole("radio", { name: "Todos" })).toHaveAttribute("aria-checked", "true");
+  // Volver al principal
+  await page.getByRole("radiogroup", { name: "Ver datos de" }).first().getByRole("radio", { name: "Oura" }).click();
+  await expect(page.getByRole("radiogroup", { name: "Ver datos de" }).first().getByRole("radio", { name: "Oura" })).toHaveAttribute("aria-checked", "true");
 
   // Rango de 7 días
   await page.goto("/app/sueno?range=7");
@@ -73,9 +74,7 @@ test("panel con 90 días de varios wearables: KPIs, selector de fuente, páginas
   const other = await page.request.get(`/app/datos/raw/does-not-exist`);
   expect(other.status()).toBe(404);
 
-  // Ajustes: fuente preferida por métrica
+  // Ajustes: ya no hay preferencia de fuente por métrica (no existe vista combinada)
   await page.goto("/app/ajustes");
-  await page.getByLabel("Pasos").selectOption("Garmin");
-  await page.getByRole("button", { name: "Guardar preferencias" }).click();
-  await expect.poll(async () => (await db().profile.findUniqueOrThrow({ where: { id: profile.id } })).sourcePreferences).toMatchObject({ steps: "Garmin" });
+  await expect(page.getByText("Fuente preferida por métrica")).toHaveCount(0);
 });
