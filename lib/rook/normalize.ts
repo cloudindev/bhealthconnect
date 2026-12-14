@@ -60,6 +60,8 @@ export type NormalizedSummary = {
   source: string;
   documentVersion: number;
   metrics: Metrics;
+  /** Solo rellena huecos: valores rescatados de un resumen combinado de varias fuentes. */
+  partial?: true;
 };
 
 export type NormalizedEvent = {
@@ -216,7 +218,7 @@ export function extractMetrics(pillar: Pillar, summary: unknown): Metrics {
 }
 
 export type NormalizeResult =
-  | { ok: true; summary: NormalizedSummary | null; events: NormalizedEvent[] }
+  | { ok: true; summary: NormalizedSummary | null; events: NormalizedEvent[]; partials?: NormalizedSummary[]; combined?: true }
   | { ok: false; error: string };
 
 /** Normaliza un documento (resumen o evento). Devuelve error legible en vez de lanzar. */
@@ -269,6 +271,14 @@ export function normalizeDocument(doc: unknown): NormalizeResult {
     const datetime = typeof meta.datetime_string === "string" ? meta.datetime_string : null;
     const date = (pillar === "SLEEP" ? datePart(findField(summary, "sleep_date_string")) : null) ?? datePart(datetime);
     if (!date) return { ok: false, error: "no se puede determinar la fecha del resumen" };
+    // Resumen combinado: ROOK mezcla (y a veces suma) varias fuentes en los mismos campos y no
+    // dice de cuál es cada valor. No se atribuye a ningún dispositivo; solo se rescata lo que
+    // viene identificado por fuente en non_structured_data, y solo para rellenar huecos.
+    const distinct = [...new Set(sources.map(canonicalSource))];
+    if (distinct.length > 1) {
+      const partials = partialsFromCombined(summary).map(({ source, metrics }) => ({ kind: "summary" as const, pillar, date, datetime, source, documentVersion: 0, metrics, partial: true as const }));
+      return { ok: true, summary: null, events: [], partials, combined: true };
+    }
     return {
       ok: true,
       summary: { kind: "summary", pillar, date, datetime, source: canonicalSource(sources[0]), documentVersion, metrics: extractMetrics(pillar, summary) },
@@ -299,6 +309,34 @@ export function normalizeDocument(doc: unknown): NormalizeResult {
     events.push({ type, pillar, datetime, source: canonicalSource(sources[0]), documentVersion, data });
   }
   return { ok: true, summary: null, events };
+}
+
+/**
+ * Valores atribuibles a una fuente dentro de un resumen combinado. Google Health manda sus
+ * datos en el formato de su API: `hrv.dataPoints[].dailyHeartRateVariability`,
+ * `height.dataPoints[].height.heightMillimeters`, `weight.dataPoints[].weight.weightGrams`.
+ */
+export function partialsFromCombined(summary: Json): Array<{ source: string; metrics: Metrics }> {
+  const blocks = [summary.non_structured_data, summary.non_structured_data_array].find(Array.isArray) as unknown[] | undefined;
+  const bySource = new Map<string, Metrics>();
+  const points = (o: unknown, key: string): Json[] => {
+    const v = isObj(o) ? o[key] : undefined;
+    return isObj(v) && Array.isArray(v.dataPoints) ? v.dataPoints.filter(isObj) : [];
+  };
+  const last = <T,>(arr: T[]) => arr[arr.length - 1];
+  for (const b of blocks ?? []) {
+    if (!isObj(b) || typeof b.source_of_data_string !== "string") continue;
+    const source = canonicalSource(b.source_of_data_string);
+    const m = bySource.get(source) ?? {};
+    const hrv = last(points(b, "hrv").map((p) => num(isObj(p.dailyHeartRateVariability) ? p.dailyHeartRateVariability.averageHeartRateVariabilityMilliseconds : undefined)).filter((x): x is number => x !== undefined));
+    if (hrv !== undefined) m.hrvRmssd = round(hrv, 2);
+    const mm = last(points(b, "height").map((p) => num(isObj(p.height) ? p.height.heightMillimeters : undefined)).filter((x): x is number => x !== undefined));
+    if (mm !== undefined && mm > 500) m.heightCm = Math.round(mm / 10);
+    const g = last(points(b, "weight").map((p) => num(isObj(p.weight) ? p.weight.weightGrams : undefined)).filter((x): x is number => x !== undefined));
+    if (g !== undefined && g > 1000) m.weightKg = round(g / 1000, 2);
+    bySource.set(source, m);
+  }
+  return [...bySource].filter(([, m]) => Object.keys(m).length).map(([source, metrics]) => ({ source, metrics }));
 }
 
 /** Idempotencia (sección 4.4): solo se sobrescribe si la versión entrante es ≥ la guardada. */

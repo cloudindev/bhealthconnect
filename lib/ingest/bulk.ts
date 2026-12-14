@@ -3,7 +3,8 @@ import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { documentDatetime } from "@/lib/rook/signature";
 import { canonicalSource, deviceNamesOf, findField, normalizeDocument, parseRookDatetime, shouldOverwrite, type NormalizedEvent, type NormalizedSummary } from "@/lib/rook/normalize";
-import { sourceMapper, touchConnection, upsertEvent, upsertSummary } from "./process";
+import { deviceBySource } from "@/lib/devices";
+import { fillSummary, sourceMapper, touchConnection, upsertEvent, upsertSummary } from "./process";
 
 type Json = Record<string, unknown>;
 export type BulkStats = { created: number; updated: number; skipped: number; errors: number };
@@ -48,6 +49,7 @@ export async function ingestBulk(profileId: string, docs: Json[], kind: "mock" |
 async function applyDocs(profileId: string, items: Array<{ doc: unknown; rawId: string }>, stats: BulkStats, sources: Set<string>, names = new Map<string, Set<string>>()) {
   const summaries: Array<{ s: NormalizedSummary; rawId: string }> = [];
   const events: Array<{ e: NormalizedEvent; rawId: string }> = [];
+  const partials: Array<{ s: NormalizedSummary; rawId: string }> = [];
   const errored: string[] = [];
   const owner = await sourceMapper(profileId);
   for (const { doc, rawId } of items) {
@@ -59,13 +61,19 @@ async function applyDocs(profileId: string, items: Array<{ doc: unknown; rawId: 
     }
     if (n.summary) n.summary.source = owner(n.summary.source);
     for (const ev of n.events) ev.source = owner(ev.source);
+    for (const s of n.partials ?? []) {
+      s.source = owner(s.source);
+      if (deviceBySource(s.source)) partials.push({ s, rawId });
+    }
     if (n.summary) summaries.push({ s: n.summary, rawId });
     const src = n.summary?.source ?? n.events[0]?.source;
-    if (src) for (const d of deviceNamesOf(doc)) (names.get(src) ?? names.set(src, new Set()).get(src)!).add(d);
+    if (src && !n.combined) for (const d of deviceNamesOf(doc)) (names.get(src) ?? names.set(src, new Set()).get(src)!).add(d);
     for (const e of n.events) events.push({ e, rawId });
   }
   if (errored.length) await db.rawPayload.updateMany({ where: { id: { in: errored } }, data: { error: "normalize_failed" } });
   await applySummaries(profileId, summaries, stats);
+  // Después de los resúmenes propios: solo rellenan lo que falte
+  for (const { s, rawId } of partials) stats[await fillSummary(profileId, s, rawId)]++;
   await applyEvents(profileId, events, stats);
   summaries.forEach(({ s }) => sources.add(s.source));
   events.forEach(({ e }) => sources.add(e.source));

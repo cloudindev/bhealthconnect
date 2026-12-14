@@ -11,6 +11,9 @@ import { requireAdmin } from "@/lib/auth/guards";
 import { CONSENT_SCOPES, currentConsent } from "@/lib/consent";
 import { db } from "@/lib/db";
 
+/** "Importar histórico de ROOK" recorre 90 días: necesita más de los 60 s por defecto. */
+export const maxDuration = 300;
+
 export const metadata: Metadata = { title: "Ficha de usuario" };
 const dt = new Intl.DateTimeFormat("es-ES", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
@@ -52,6 +55,9 @@ export default async function UserDetail({ params }: { params: Promise<{ id: str
             {!self && <AdminAction action={{ kind: "disable", id: u.id, disabled: !u.disabledAt }}>{u.disabledAt ? "Reactivar" : "Desactivar"}</AdminAction>}
             <AdminAction action={{ kind: "reprocessUser", id: u.id }} variant="ghost">
               Reprocesar datos
+            </AdminAction>
+            <AdminAction action={{ kind: "importHistory", id: u.id }} variant="ghost">
+              Importar histórico de ROOK
             </AdminAction>
             {!self && <AdminDeleteUser id={u.id} email={u.email} />}
           </div>

@@ -6,6 +6,7 @@ import { deleteAccount } from "@/lib/account/delete";
 import { assertAdmin } from "@/lib/auth/guards";
 import { db } from "@/lib/db";
 import { reprocessUser } from "@/lib/ingest/bulk";
+import { importHistory } from "@/lib/ingest/history";
 import { processDataPayload, processNotificationPayload } from "@/lib/ingest/process";
 import { sendReconnectEmail } from "@/lib/notify/reconnect";
 import { createAdminClient } from "@/lib/supabase/server";
@@ -79,6 +80,20 @@ export async function reprocessRawAction(rawId: string): Promise<AdminResult> {
   await db.auditLog.create({ data: { actorId: admin.id, action: "admin.reprocessed_raw", target: rawId, meta: { ok: r.ok } } });
   revalidatePath("/admin/integracion");
   return r.ok ? { ok: true, message: "Reprocesado" } : { ok: false, error: r.error ?? "Sigue fallando" };
+}
+
+export async function importHistoryAction(userId: string): Promise<AdminResult> {
+  const admin = await assertAdmin();
+  if (!uuid.safeParse(userId).success) return { ok: false, error: "Datos no válidos" };
+  try {
+    const r = await importHistory(userId);
+    await db.auditLog.create({ data: { actorId: admin.id, action: "ingest.history_imported", target: userId, meta: r } });
+    revalidatePath(`/admin/usuarios/${userId}`);
+    const msg = `${r.documents} documentos de ROOK: ${r.created} nuevos, ${r.updated} actualizados`;
+    return r.timedOut ? { ok: true, message: `${msg}. No dio tiempo a todo: vuelve a pulsar para seguir.` } : { ok: true, message: msg };
+  } catch {
+    return { ok: false, error: "No se pudo importar el histórico" };
+  }
 }
 
 export async function reprocessUserAction(userId: string): Promise<AdminResult> {

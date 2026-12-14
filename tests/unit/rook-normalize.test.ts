@@ -7,9 +7,26 @@ import bp from "@/fixtures/rook/body.blood_pressure_event.json";
 import { canonicalSource, normalizeDocument, parseRookDatetime, shouldOverwrite, temperatureC } from "@/lib/rook/normalize";
 import { generateMockHistory, mockSleepSummary } from "@/lib/rook/mock-data";
 
+/**
+ * Los ejemplos de ROOK son resúmenes combinados (varias fuentes). Para probar la extracción
+ * de campos se dejan con su primera fuente; la regla de combinados tiene sus propios tests.
+ */
+function singleSource<T>(doc: T): T {
+  const copy = JSON.parse(JSON.stringify(doc));
+  const walk = (o: unknown): void => {
+    if (!o || typeof o !== "object") return;
+    for (const [k, v] of Object.entries(o as Record<string, unknown>)) {
+      if (k === "sources_of_data_array" && Array.isArray(v)) (o as Record<string, unknown>)[k] = v.slice(0, 1);
+      else walk(v);
+    }
+  };
+  walk(copy);
+  return copy;
+}
+
 describe("normalizeDocument — real ROOK fixtures", () => {
   it("sleep summary", () => {
-    const r = normalizeDocument(sleep);
+    const r = normalizeDocument(singleSource(sleep));
     expect(r.ok).toBe(true);
     if (!r.ok || !r.summary) throw new Error("expected summary");
     expect(r.summary).toMatchObject({ pillar: "SLEEP", date: "2026-05-07", source: "Oura", documentVersion: 1 });
@@ -33,7 +50,7 @@ describe("normalizeDocument — real ROOK fixtures", () => {
   });
 
   it("physical summary", () => {
-    const r = normalizeDocument(physical);
+    const r = normalizeDocument(singleSource(physical));
     if (!r.ok || !r.summary) throw new Error("expected summary");
     expect(r.summary.pillar).toBe("PHYSICAL");
     expect(r.summary.date).toBe("2026-04-22");
@@ -43,7 +60,7 @@ describe("normalizeDocument — real ROOK fixtures", () => {
   });
 
   it("body summary", () => {
-    const r = normalizeDocument(body);
+    const r = normalizeDocument(singleSource(body));
     if (!r.ok || !r.summary) throw new Error("expected summary");
     expect(r.summary.metrics).toMatchObject({ weightKg: 84.82, bmi: 28.43, heightCm: 172, restingHr: 58 });
   });
@@ -119,5 +136,42 @@ describe("mock generator", () => {
     const dates = all.flatMap((r) => (r.ok && r.summary?.pillar === "SLEEP" ? [r.summary.date] : []));
     expect(new Set(dates).size).toBe(90);
     expect(dates.at(-1)).toBe("2026-12-01");
+  });
+});
+
+describe("resúmenes combinados de varias fuentes", () => {
+  const combined = (sources: string[]) => ({
+    data_structure: "physical_summary",
+    document_version: 3,
+    physical_health: {
+      summary: {
+        physical_summary: {
+          metadata: { datetime_string: "2026-12-08T00:00:00Z", sources_of_data_array: sources },
+          distance: { steps_int: 23825 },
+          heart_rate: { hrv_avg_rmssd_float: 14.5 },
+          non_structured_data: [
+            { source_of_data_string: "Apple Health", sources: [{ name: "iPhone de Ana" }] },
+            { source_of_data_string: "Google Health", hrv: { dataPoints: [{ dailyHeartRateVariability: { averageHeartRateVariabilityMilliseconds: 14.5 } }] } },
+            { source_of_data_string: "Google Health", height: { dataPoints: [{ height: { heightMillimeters: "1740" } }] } },
+          ],
+        },
+      },
+    },
+  });
+
+  it("no se atribuye a ningún dispositivo: solo rescata lo identificado por fuente", () => {
+    const r = normalizeDocument(combined(["Apple Health", "Google Health"]));
+    expect(r.ok && r.summary).toBe(null);
+    expect(r.ok && r.combined).toBe(true);
+    expect(r.ok && r.partials).toEqual([
+      { kind: "summary", pillar: "PHYSICAL", date: "2026-12-08", datetime: "2026-12-08T00:00:00Z", source: "Google Health", documentVersion: 0, metrics: { hrvRmssd: 14.5, heightCm: 174 }, partial: true },
+    ]);
+  });
+
+  it("un resumen de una sola fuente se procesa como siempre", () => {
+    const r = normalizeDocument(combined(["Google Health"]));
+    expect(r.ok && r.summary?.source).toBe("Google Health");
+    expect(r.ok && r.summary?.metrics.steps).toBe(23825);
+    expect(r.ok && r.partials).toBeUndefined();
   });
 });

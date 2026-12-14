@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { callAction } from "@/lib/actions/call";
 import {
   adminDeleteAccountAction,
+  importHistoryAction,
   reprocessRawAction,
   reprocessUserAction,
   resolveIncidentAction,
@@ -24,7 +25,8 @@ type Act =
   | { kind: "reconnect"; id: string }
   | { kind: "resolve"; id: string }
   | { kind: "reprocessRaw"; id: string }
-  | { kind: "reprocessUser"; id: string };
+  | { kind: "reprocessUser"; id: string }
+  | { kind: "importHistory"; id: string };
 
 function run(a: Act): Promise<AdminResult> {
   switch (a.kind) {
@@ -40,6 +42,8 @@ function run(a: Act): Promise<AdminResult> {
       return reprocessRawAction(a.id);
     case "reprocessUser":
       return reprocessUserAction(a.id);
+    case "importHistory":
+      return importHistoryAction(a.id);
   }
 }
 

@@ -80,6 +80,30 @@ export async function upsertEvent(profileId: string, ev: NormalizedEvent, rawPay
   }
 }
 
+/**
+ * Valores rescatados de un resumen combinado: rellenan las métricas que falten en el día de
+ * esa fuente, sin pisar nada. Si no hay fila, se crea con versión 0 para que cualquier
+ * resumen propio de la fuente (versión ≥ 1) la sustituya.
+ */
+export async function fillSummary(profileId: string, s: NormalizedSummary, rawPayloadId: string): Promise<UpsertOutcome> {
+  const key = { profileId, date: new Date(`${s.date}T00:00:00Z`), pillar: s.pillar, source: s.source };
+  const existing = await db.dailyMetric.findUnique({ where: { profileId_date_pillar_source: key }, select: { id: true, metrics: true } });
+  if (!existing) {
+    try {
+      await db.dailyMetric.create({ data: { ...key, documentVersion: 0, metrics: toJson(s.metrics), rawPayloadId } });
+      return "created";
+    } catch (e) {
+      if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") return fillSummary(profileId, s, rawPayloadId);
+      throw e;
+    }
+  }
+  const current = isObj(existing.metrics) ? existing.metrics : {};
+  const missing = Object.fromEntries(Object.entries(s.metrics).filter(([k]) => current[k] === undefined || current[k] === null));
+  if (!Object.keys(missing).length) return "skipped";
+  await db.dailyMetric.update({ where: { id: existing.id }, data: { metrics: toJson({ ...current, ...missing }) } });
+  return "updated";
+}
+
 /** Llegan datos de una fuente: actualiza `lastDataAt` y reactiva conexiones pendientes o paradas. */
 /** Une nombres de aparatos: los nuevos primero, sin repetir, máximo 5. */
 export function mergeDeviceNames(current: string[], incoming: string[]): string[] {
@@ -126,11 +150,16 @@ export async function ingestDocument(profileId: string, doc: unknown, rawPayload
     outcomes.push(await upsertSummary(profileId, n.summary, rawPayloadId));
     sources.add(n.summary.source);
   }
+  for (const s of n.partials ?? []) {
+    s.source = owner(s.source);
+    if (deviceBySource(s.source)) outcomes.push(await fillSummary(profileId, s, rawPayloadId));
+  }
   for (const ev of n.events) {
     outcomes.push(await upsertEvent(profileId, ev, rawPayloadId));
     sources.add(ev.source);
   }
-  const names = deviceNamesOf(doc);
+  // Un combinado mezcla aparatos de varias fuentes: sus nombres no describen ninguna
+  const names = n.combined ? [] : deviceNamesOf(doc);
   for (const s of sources) await touchConnection(profileId, s, names);
   return { ok: true, outcomes };
 }
