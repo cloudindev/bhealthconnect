@@ -2,7 +2,7 @@ import "server-only";
 import type { Connection, ConnectionStatus, Profile } from "@prisma/client";
 import { db } from "@/lib/db";
 import { appUrl } from "@/lib/env";
-import { APP_SOURCES, deviceBySource, enabledDevices, sourceVariants } from "@/lib/devices";
+import { APP_SOURCES, deviceBySource, enabledDevices, ownerSource, sourceVariants, twinOf } from "@/lib/devices";
 import { createAppBinding, getAuthorizedSources, getAuthorizer, revokeSource } from "@/lib/rook/client";
 import { isAuthorizerSource } from "@/lib/rook/config";
 import type { BindingResponse } from "@/lib/rook/schemas";
@@ -59,15 +59,21 @@ export async function syncConnectionsFromRook(profile: Pick<Profile, "id" | "roo
   const existing = await db.connection.findMany({ where: { profileId: profile.id } });
   const byName = new Map(existing.map((c) => [c.dataSource, c]));
   const newlyConnected: string[] = [];
+  const authorized = new Set(sources.filter((s) => s.authorized).map((s) => deviceBySource(s.data_source)?.dataSource ?? s.data_source));
 
   for (const s of sources) {
     const dev = deviceBySource(s.data_source);
     if (!dev) continue; // fuentes que no ofrecemos (p. ej. "Garmin Connect" duplicada)
+    // Fitbit ↔ Google Health: si el usuario ya tiene la pareja, esta autorización es la misma
+    if (ownerSource(dev.dataSource, byName.keys()) !== dev.dataSource) continue;
+    const twin = twinOf(dev.dataSource);
+    const isAuthorized = s.authorized || (twin !== null && authorized.has(twin) && byName.has(dev.dataSource));
     const current = byName.get(dev.dataSource);
-    if (s.authorized && current?.status !== "CONNECTED") {
-      await upsertStatus(profile.id, dev.dataSource, "CONNECTED");
+    if (isAuthorized && current?.status !== "CONNECTED") {
+      const c = await upsertStatus(profile.id, dev.dataSource, "CONNECTED");
+      byName.set(dev.dataSource, c);
       newlyConnected.push(dev.dataSource);
-    } else if (!s.authorized && current?.status === "CONNECTED" && !APP_SOURCES.includes(dev.dataSource)) {
+    } else if (!isAuthorized && current?.status === "CONNECTED" && !APP_SOURCES.includes(dev.dataSource)) {
       // ROOK ya no la tiene autorizada (revocada desde la app del fabricante)
       await upsertStatus(profile.id, dev.dataSource, "DISCONNECTED", "Autorización revocada en origen");
     }
@@ -102,10 +108,25 @@ async function ownedConnection(profileId: string, connectionId: string) {
   return c;
 }
 
+/**
+ * Fuentes a revocar en ROOK para una conexión: la suya y, si el usuario no tiene la pareja
+ * como conexión propia, también la pareja (Fitbit ↔ Google Health son la misma autorización).
+ */
+async function sourcesOf(profileId: string, dataSource: string): Promise<string[]> {
+  const twin = twinOf(dataSource);
+  if (!twin) return [dataSource];
+  const own = await db.connection.findUnique({ where: { profileId_dataSource: { profileId, dataSource: twin } }, select: { id: true } });
+  return own ? [dataSource] : [dataSource, twin];
+}
+
+async function revokeAll(rookUserId: string, sources: string[]) {
+  for (const s of sources) if (isAuthorizerSource(s) || APP_SOURCES.includes(s)) await revokeSource(rookUserId, s);
+}
+
 export async function disconnect(profile: Pick<Profile, "id" | "rookUserId">, connectionId: string) {
   const c = await ownedConnection(profile.id, connectionId);
   // Revocar en ROOK; si falla por la red, no marcamos como desconectada
-  if (isAuthorizerSource(c.dataSource) || APP_SOURCES.includes(c.dataSource)) await revokeSource(profile.rookUserId, c.dataSource);
+  await revokeAll(profile.rookUserId, await sourcesOf(profile.id, c.dataSource));
   await db.connection.update({ where: { id: c.id }, data: { status: "DISCONNECTED", isPrimary: false, lastError: null } });
   await db.auditLog.create({ data: { actorId: profile.id, action: "connection.disconnected", target: c.id, meta: { source: c.dataSource } } });
 }
@@ -116,8 +137,10 @@ export async function disconnect(profile: Pick<Profile, "id" | "rookUserId">, co
  */
 export async function removeConnection(profile: Pick<Profile, "id" | "rookUserId">, connectionId: string) {
   const c = await ownedConnection(profile.id, connectionId);
-  if (isAuthorizerSource(c.dataSource) || APP_SOURCES.includes(c.dataSource)) await revokeSource(profile.rookUserId, c.dataSource);
-  const source = { in: sourceVariants(c.dataSource) };
+  const sources = await sourcesOf(profile.id, c.dataSource);
+  await revokeAll(profile.rookUserId, sources);
+  // Los raws de la pareja (p. ej. "Google Health" de un Fitbit) también son de esta conexión
+  const source = { in: sources.flatMap(sourceVariants) };
   const [metrics, events, raws] = await db.$transaction([
     db.dailyMetric.deleteMany({ where: { profileId: profile.id, source } }),
     db.healthEvent.deleteMany({ where: { profileId: profile.id, source } }),

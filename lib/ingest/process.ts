@@ -1,7 +1,7 @@
 import "server-only";
 import { Prisma, type ConnectionStatus, type IncidentSeverity, type RawPayload } from "@prisma/client";
 import { db } from "@/lib/db";
-import { deviceBySource } from "@/lib/devices";
+import { deviceBySource, ownerSource } from "@/lib/devices";
 import { sendReconnectEmail } from "@/lib/notify/reconnect";
 import { canonicalSource, deviceNamesOf, normalizeDocument, parseRookDatetime, shouldOverwrite, type NormalizedEvent, type NormalizedSummary } from "@/lib/rook/normalize";
 import { documentDatetime } from "@/lib/rook/signature";
@@ -107,10 +107,19 @@ export async function touchConnection(profileId: string, source: string, deviceN
   }
 }
 
+/** Traduce la fuente de ROOK a la conexión del usuario (Fitbit ↔ Google Health, ver `ownerSource`). */
+export async function sourceMapper(profileId: string): Promise<(source: string) => string> {
+  const owned = (await db.connection.findMany({ where: { profileId, dataSource: { in: ["Fitbit", "Google Health"] } }, select: { dataSource: true } })).map((c) => c.dataSource);
+  return (source) => ownerSource(source, owned);
+}
+
 /** Normaliza un documento y lo aplica (idempotente por document_version). */
 export async function ingestDocument(profileId: string, doc: unknown, rawPayloadId: string): Promise<ProcessResult> {
   const n = normalizeDocument(doc);
   if (!n.ok) return { ok: false, error: n.error, outcomes: [] };
+  const owner = await sourceMapper(profileId);
+  if (n.summary) n.summary.source = owner(n.summary.source);
+  for (const ev of n.events) ev.source = owner(ev.source);
   const outcomes: UpsertOutcome[] = [];
   const sources = new Set<string>();
   if (n.summary) {

@@ -55,8 +55,8 @@ export const DEVICES: DeviceInfo[] = [
     kind: "band",
     pillars: ["sleep", "physical", "body"],
     provides: {
-      es: "Sueño por fases, pasos, minutos activos, FC en reposo, SpO2 y peso (con báscula Aria).",
-      en: "Sleep stages, steps, active minutes, resting HR, SpO2 and weight (with Aria scale).",
+      es: "Sueño por fases, pasos, minutos activos, FC en reposo, SpO2 y peso (con báscula Aria). Se conecta con tu cuenta de Google.",
+      en: "Sleep stages, steps, active minutes, resting HR, SpO2 and weight (with Aria scale). Connects with your Google account.",
     },
   },
   {
@@ -184,6 +184,30 @@ export function enabledDevices(flags: { FEATURE_WHOOP?: boolean; FEATURE_DEXCOM?
   return DEVICES.filter((d) => !d.flag || flags[d.flag]);
 }
 
+/**
+ * Fitbit y Google Health son, en ROOK, la misma cuenta de Google: al conectar Fitbit la
+ * autorización es de Google, ROOK marca las dos como autorizadas y los datos llegan
+ * etiquetados "Google Health". Para el usuario es una sola conexión: la que eligió.
+ */
+const TWINS: Record<string, string> = { Fitbit: "Google Health", "Google Health": "Fitbit" };
+
+export function twinOf(dataSource: string): string | null {
+  const dev = deviceBySource(dataSource);
+  return dev ? (TWINS[dev.dataSource] ?? null) : null;
+}
+
+/**
+ * Conexión a la que pertenecen los datos de `source`: la propia si el usuario la tiene;
+ * si no, su pareja si esa sí está conectada. `owned` = dataSource de sus conexiones.
+ */
+export function ownerSource(source: string, owned: Iterable<string>): string {
+  const dev = deviceBySource(source);
+  if (!dev) return source;
+  const twin = TWINS[dev.dataSource];
+  const has = new Set(owned);
+  return twin && !has.has(dev.dataSource) && has.has(twin) ? twin : source;
+}
+
 const KIND_LABEL: Record<DeviceInfo["kind"], string> = { watch: "Reloj", ring: "Anillo", band: "Pulsera", phone: "Móvil", scale: "Báscula", sensor: "Sensor" };
 
 /**
@@ -193,7 +217,11 @@ const KIND_LABEL: Record<DeviceInfo["kind"], string> = { watch: "Reloj", ring: "
  */
 export function hardwareOf(dataSource: string, deviceNames: string[] = []): string {
   const found = new Set<string>();
+  const dev = deviceBySource(dataSource);
   for (const n of deviceNames) {
+    // El nombre de un iPhone solo describe el aparato en las fuentes de la app (Apple Health);
+    // en una fuente por API indica, como mucho, el móvil donde está su app.
+    if (dev?.method !== "app" && /iphone|ipad/i.test(n)) continue;
     if (/pixel\s*watch/i.test(n)) found.add("Pixel Watch");
     else if (/galaxy\s*watch/i.test(n)) found.add("Galaxy Watch");
     else if (/fitbit/i.test(n)) found.add("Fitbit");
@@ -201,7 +229,6 @@ export function hardwareOf(dataSource: string, deviceNames: string[] = []): stri
     else if (/ipad/i.test(n)) found.add("iPad");
     else if (/iphone/i.test(n)) found.add("iPhone");
   }
-  const dev = deviceBySource(dataSource);
   if (!found.size) {
     if (dev?.id === "apple-health") found.add("iPhone");
     else if (dev?.id === "health-connect") found.add("Móvil Android");

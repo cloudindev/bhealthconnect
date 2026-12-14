@@ -3,7 +3,7 @@ import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { documentDatetime } from "@/lib/rook/signature";
 import { canonicalSource, deviceNamesOf, findField, normalizeDocument, parseRookDatetime, shouldOverwrite, type NormalizedEvent, type NormalizedSummary } from "@/lib/rook/normalize";
-import { touchConnection, upsertEvent, upsertSummary } from "./process";
+import { sourceMapper, touchConnection, upsertEvent, upsertSummary } from "./process";
 
 type Json = Record<string, unknown>;
 export type BulkStats = { created: number; updated: number; skipped: number; errors: number };
@@ -49,6 +49,7 @@ async function applyDocs(profileId: string, items: Array<{ doc: unknown; rawId: 
   const summaries: Array<{ s: NormalizedSummary; rawId: string }> = [];
   const events: Array<{ e: NormalizedEvent; rawId: string }> = [];
   const errored: string[] = [];
+  const owner = await sourceMapper(profileId);
   for (const { doc, rawId } of items) {
     const n = normalizeDocument(doc);
     if (!n.ok) {
@@ -56,6 +57,8 @@ async function applyDocs(profileId: string, items: Array<{ doc: unknown; rawId: 
       errored.push(rawId);
       continue;
     }
+    if (n.summary) n.summary.source = owner(n.summary.source);
+    for (const ev of n.events) ev.source = owner(ev.source);
     if (n.summary) summaries.push({ s: n.summary, rawId });
     const src = n.summary?.source ?? n.events[0]?.source;
     if (src) for (const d of deviceNamesOf(doc)) (names.get(src) ?? names.set(src, new Set()).get(src)!).add(d);
