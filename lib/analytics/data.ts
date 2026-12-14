@@ -71,6 +71,8 @@ export async function getDashboard(profile: Pick<Profile, "id" | "timeZone">, sp
       return g.length ? { groups: g, text: groupList(g), source } : null;
     },
     full,
+    /** Serie completa de una métrica de una fuente concreta (solo datos reales). */
+    fullFrom: (metric: NumericMetricKey, src: string): Point[] => combinedSeries(realRows, metric, prefs, src).map(({ date, value }) => ({ date, value })),
     inRange,
     stat,
     /** Filas del rango (para gráficos de varias métricas del mismo día, p. ej. fases de sueño). */

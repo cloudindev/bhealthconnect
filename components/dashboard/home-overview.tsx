@@ -15,7 +15,7 @@ type Tile = { value: string; delta: string | null; good: boolean | null; hint: s
 
 export type OverviewData = {
   figure: BodyFigure;
-  body: { heightCm: number | null; weightKg: number | null; bmi: number | null; height: string; weight: string; bmiText: string; sample: boolean };
+  body: { source: string | null; heightCm: number | null; weightKg: number | null; bmi: number | null; height: string; weight: string; bmiText: string; sample: boolean };
   sleep: Tile & { avgMin: number | null; goalMin: number; stages: Array<{ key: string; label: string; min: number; text: string; color: string }> };
   hr: Tile & { avg: number | null; min: number | null; max: number | null };
   hrv: Tile & { series: number[]; base: number | null; baseText: string };
@@ -220,6 +220,7 @@ export function HomeOverview({ data }: { data: OverviewData }) {
             ]}
           />
         </div>
+        {body.source && <p className="mt-2 text-[11px] text-muted-foreground">Medidas de {body.source}</p>}
       </section>
 
       {/* ── Widgets ── */}

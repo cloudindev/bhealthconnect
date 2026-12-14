@@ -49,15 +49,30 @@ export default async function AppHome({ searchParams }: { searchParams: Promise<
   const last = (k: Parameters<typeof d.full>[0]) => d.full(k).at(-1)?.value ?? null;
   const avg = (k: Parameters<typeof d.stat>[0]) => d.stat(k).cmp.current;
 
-  const weightKg = last("weightKg");
-  const bmi = last("bmi");
-  const heightCm = last("heightCm") ?? (weightKg && bmi ? Math.sqrt(weightKg / bmi) * 100 : null);
+  // Altura, peso e IMC siempre del mismo dispositivo (sus propias medidas): mezclar fuentes
+  // podría juntar la altura de una persona con el peso de otra. En la vista combinada se usa
+  // el dispositivo con medidas más completas y, a igualdad, más recientes.
+  const BODY = ["heightCm", "weightKg", "bmi"] as const;
+  const bodySource =
+    d.source ??
+    d.sources
+      .map((s) => {
+        const pts = BODY.map((k) => d.fullFrom(k, s).at(-1)).filter((p) => p !== undefined);
+        return { s, n: pts.length, date: pts.map((p) => p.date).sort().at(-1) ?? "" };
+      })
+      .filter((c) => c.n > 0)
+      .sort((a, b) => b.n - a.n || b.date.localeCompare(a.date))[0]?.s ??
+    null;
+  const bodyLast = (k: (typeof BODY)[number]) => (bodySource && !d.source ? (d.fullFrom(k, bodySource).at(-1)?.value ?? null) : last(k));
+  const weightKg = bodyLast("weightKg");
+  const bmi = bodyLast("bmi") ?? (weightKg && bodyLast("heightCm") ? weightKg / (bodyLast("heightCm")! / 100) ** 2 : null);
+  const heightCm = bodyLast("heightCm") ?? (weightKg && bmi ? Math.sqrt(weightKg / bmi) * 100 : null);
   const hrSeries = d.stat("restingHr").series.map((p) => p.value);
   const hrvStat = d.stat("hrvRmssd");
   const DAY = ["D", "L", "M", "X", "J", "V", "S"];
   const overview: OverviewData = {
     figure: (profile.bodyFigure as BodyFigure) ?? null,
-    body: { heightCm, weightKg, bmi, height: fmt("cm", heightCm), weight: fmt("kg", weightKg), bmiText: fmt("dec1", bmi), sample: sample("Cuerpo") },
+    body: { source: d.source ? null : bodySource, heightCm, weightKg, bmi, height: fmt("cm", heightCm), weight: fmt("kg", weightKg), bmiText: fmt("dec1", bmi), sample: sample("Cuerpo") },
     sleep: {
       ...tile("sleepTotalMin", "/app/sueno", "Sueño"),
       avgMin: avg("sleepTotalMin"),
